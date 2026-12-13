@@ -30,6 +30,7 @@ a{color:inherit}
 /* Trang trí con lân mini nhún nhảy sinh động */
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;color:var(--primary);text-decoration:none;line-height:1.2}
 .brand img{width:48px;height:48px;border-radius:50%;border:2px solid var(--primary);flex:none;object-fit:cover}
+.gallery-card img.img-gift-top{object-position:center 12%}
 .mini-lan{display:inline-block;font-size:1.25rem;animation:lanBounce 1.8s infinite ease-in-out}
 .mini-lan.right{animation-delay:0.3s}
 @keyframes lanBounce{0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-4px) rotate(8deg)}}
@@ -45,7 +46,7 @@ a{color:inherit}
 .book:hover{transform:translateY(-1px)}
 .book:focus-visible,.tab:focus-visible,summary:focus-visible,.icon-btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 
-.hero{position:relative;overflow:hidden;background:linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('background.jpg') center/cover no-repeat;color:#fff;padding:clamp(40px,8vw,70px) clamp(16px,4vw,40px) clamp(90px,12vw,130px)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('https://i.ibb.co/rKmjRdDF/images-1.jpg') center/cover no-repeat;color:#fff;padding:clamp(40px,8vw,70px) clamp(16px,4vw,40px) clamp(90px,12vw,130px)}
 .hero-in{max-width:1080px;margin:0 auto;position:relative;z-index:1}
 .hero h1{margin:0 0 12px;font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.15;font-weight:800;max-width:22ch}
 .hero p{margin:0 0 22px;max-width:65ch;font-size:1.05rem;color:#e3f6fc}
@@ -131,8 +132,8 @@ a{color:inherit}
 .lightbox-content{max-width:850px;width:100%;background:var(--surface);border-radius:16px;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,0.5);display:flex;flex-direction:column;align-items:center;position:relative;border:1px solid var(--line);transform:scale(0.9);transition:transform 0.3s ease}
 .lightbox-modal.active .lightbox-content{transform:scale(1)}
 
-.lightbox-slider{position:relative;width:100%;height:420px;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.lightbox-slider img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:opacity 0.5s ease-in-out}
+.lightbox-slider{position:relative;width:100%;height:min(62vh,520px);background:#111;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.lightbox-slider img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;transition:opacity 0.5s ease-in-out}
 
 .slider-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.5);color:#fff;border:none;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;z-index:5}
 .slider-btn:hover{background:var(--primary);color:#fff;scale:1.1}
@@ -289,11 +290,11 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 3
           <p data-i18n="img_1">Đền Công Đồng Bắc Lệ Linh Thiêng</p>
         </div>
 
-        <!-- Thẻ 2: Chầu Văn Album -->
+        <!-- Thẻ 2: Chầu Văn - Hát Then Album -->
         <div class="gallery-card" data-album="chau_van">
           <span class="badge-album">3 ảnh 📸</span>
           <div class="gallery-img-wrap">
-            <img src="https://i.ibb.co/S7V6x1Th/chau-van.jpg" alt="Chầu Văn">
+            <img src="https://i.ibb.co/VYp6xxPB/Nghi-L-R-c-R-Trong-i-n-G.png" alt="Chầu Văn">
           </div>
           <p data-i18n="img_2">Nghệ Thuật Hát Chầu Văn</p>
         </div>
@@ -302,7 +303,7 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 3
         <div class="gallery-card" data-album="gift_box">
           <span class="badge-album">3 ảnh 📸</span>
           <div class="gallery-img-wrap">
-            <img src="https://i.ibb.co/m5SYYRBH/Gift-Box.gif" alt="Chuỗi Gift Box Quà Tặng & Nông Sản QR">
+            <img class="img-gift-top" src="https://i.ibb.co/chdLW9Ss/848455552-122123548221465627-5352237090591166020-n.jpg" alt="Chuỗi Gift Box Quà Tặng & Nông Sản QR">
           </div>
           <p data-i18n="img_3">Chuỗi Gift Box Quà Tặng & Nông Sản QR</p>
         </div>
@@ -311,9 +312,9 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 3
         <div class="gallery-card" data-album="hat_then">
           <span class="badge-album">3 ảnh 📸</span>
           <div class="gallery-img-wrap">
-            <img src="https://i.ibb.co/bMcPBTym/H-t-Then.jpg" alt="Nghệ Thuật Hát Then">
+            <img src="https://i.ibb.co/LXWNNJzD/584978794-2520072608367581-4272092060825791819-n.jpg" alt="Lễ Hội Đền Công Đồng Bắc Lệ">
           </div>
-          <p data-i18n="img_4">Nghệ Thuật Hát Then</p>
+          <p data-i18n="img_4">Lễ Hội Đền Công Đồng Bắc Lệ</p>
         </div>
       </div>
     </div>
@@ -353,7 +354,7 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 3
       <div class="survey-card">
         <div>
           <h3 data-i18n="survey_pre_title">📋 Khảo Sát Trước Trải Nghiệm</h3>
-          <p data-i18n="survey_pre_desc">Dành cho du khách chuẩn bị ghé thăm. Giúp nhóm thấu hiểu nhu cầu và chuẩn bị đón tiếp chu đáo nhất!</p>
+          <p data-i18n="survey_pre_desc">Dành cho du khách chuẩn bị ghé thăm. Giúp admin thấu hiểu nhu cầu và chuẩn bị đón tiếp chu đáo nhất!</p>
         </div>
         <a class="btn-survey" href="https://forms.gle/gBGSanfJTKeCTQzd7" target="_blank">📝 <span data-i18n="btn_survey_pre">Làm Khảo Sát Trước</span></a>
       </div>
@@ -361,7 +362,7 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 3
       <div class="survey-card">
         <div>
           <h3 data-i18n="survey_post_title">⭐ Khảo Sát Sau Trải Nghiệm</h3>
-          <p data-i18n="survey_post_desc">Dành cho du khách đã tham gia tour/workshop. Hãy chia sẻ cảm nhận để tụi mình hoàn thiện hơn nhé!</p>
+          <p data-i18n="survey_post_desc">Dành cho du khách đã tham gia tour/workshop. Hãy chia sẻ cảm nhận để admin hoàn thiện hơn nhé!</p>
         </div>
         <a class="btn-survey" href="https://forms.gle/jdacYTpfHWSFN1Nt8" target="_blank">🌟 <span data-i18n="btn_survey_post">Làm Khảo Sát Sau</span></a>
       </div>
@@ -393,7 +394,7 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 3
 <section class="chat" id="chat" hidden aria-label="Trợ lý tư vấn Bắc Lệ Sacred Echo">
   <div class="ch"><img src="https://i.ibb.co/BK69d163/logo.jpg" alt="Logo Bot" onerror="this.src='https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=100&q=80'"><b><span data-i18n="bot_name">Trợ Lý Bắc Lệ Sacred Echo</span> 🌿<br><small style="font-weight:400" data-i18n="bot_sub">Kết nối văn hóa – Kiến tạo trải nghiệm</small></b><button id="cx" aria-label="Đóng">×</button></div>
   <div class="cl" id="cl" aria-live="polite"></div>
-  <form class="cf" id="cf"><input id="ci" placeholder="Hỏi gì cứ tự nhiên nhắn tụi mình nha..." autocomplete="off" aria-label="Câu hỏi"><button id="cs" type="submit" data-i18n="btn_send">Gửi</button></form>
+  <form class="cf" id="cf"><input id="ci" placeholder="Hỏi gì cứ tự nhiên nhắn admin nha..." autocomplete="off" aria-label="Câu hỏi"><button id="cs" type="submit" data-i18n="btn_send">Gửi</button></form>
 </section>
 
 <!-- THẺ AUDIO PHÁT NHẠC NỀN -->
@@ -434,7 +435,7 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 3
   var musicText = document.getElementById('music-text');
   var isPlaying = false;
 
-  audio.volume = 0.8; // Âm lượng 80% vang rộn rã
+  audio.volume = 0.8;
 
   function toggleMusic() {
     if (isPlaying) {
@@ -489,7 +490,10 @@ var i18nData = {
     day2_desc: "Tham quan vùng nông sản OCOP → Trải nghiệm bài thuốc tắm lá người Dao, gội đầu dưỡng sinh & ngâm chân thảo dược → Mua sắm bộ sản phẩm Gift Box & Food Box tích hợp QR.",
     day2_meal: "Ăn uống ẩm thực bản địa & Thư giãn",
     gallery_title: "Không Gian Văn Hóa & Trải Nghiệm Di Sản",
-    img_1: "Đền Mẫu Bắc Lệ Linh Thiêng", img_2: "Nghệ Thuật Hát Chầu Văn", img_3: "Chuỗi Gift Box Quà Tặng & Nông Sản QR", img_4: "Nghệ Thuật Hát Then",
+    img_1: "Đền Mẫu Bắc Lệ Linh Thiêng",
+    img_2: "Nghệ Thuật Hát Chầu Văn",
+    img_3: "Chuỗi Gift Box Quà Tặng & Nông Sản QR",
+    img_4: "Lễ Hội Đền Công Đồng Bắc Lệ",
     info_title: "Nội Dung Cốt Lõi Mô Hình Kinh Doanh (BMC)",
     tab_0: "1. Giải Pháp Giá Trị & Sản Phẩm", tab_1: "2. Phân Khúc Khách Hàng", tab_2: "3. Đối Tác & Tài Nguyên Chính", tab_3: "4. Doanh Thu & Tác Động Xã Hội",
     q1: "Giá trị cốt lõi của dự án Bắc Lệ Sacred Echo là gì?",
@@ -513,13 +517,13 @@ var i18nData = {
     q10: "Ý nghĩa tác động xã hội & sinh kế bền vững?",
     a10: "Bảo tồn và đưa di sản hát Then, Chầu văn vào đời sống thường nhật; Tạo công ăn việc làm, nâng cao thu nhập cho nghệ nhân và bà con nông dân xã Tân Thành; Đổi mới giáo dục liên môn và khơi dậy tinh thần yêu nước, khởi nghiệp cho thế hệ trẻ.",
     survey_pre_title: "📋 Khảo Sát Trước Trải Nghiệm",
-    survey_pre_desc: "Dành cho du khách chuẩn bị ghé thăm. Giúp nhóm thấu hiểu nhu cầu và chuẩn bị đón tiếp chu đáo nhất!",
+    survey_pre_desc: "Dành cho du khách chuẩn bị ghé thăm. Giúp admin thấu hiểu nhu cầu và chuẩn bị đón tiếp chu đáo nhất!",
     btn_survey_pre: "Làm Khảo Sát Trước",
     survey_post_title: "⭐ Khảo Sát Sau Trải Nghiệm",
-    survey_post_desc: "Dành cho du khách đã tham gia tour/workshop. Hãy chia sẻ cảm nhận để tụi mình hoàn thiện hơn nhé!",
+    survey_post_desc: "Dành cho du khách đã tham gia tour/workshop. Hãy chia sẻ cảm nhận để admin hoàn thiện hơn nhé!",
     btn_survey_post: "Làm Khảo Sát Sau",
     bot_name: "Trợ Lý Bắc Lệ Sacred Echo", bot_sub: "Kết nối văn hóa – Kiến tạo trải nghiệm",
-    btn_send: "Gửi", placeholder: "Hỏi gì cứ tự nhiên nhắn tụi mình nha...",
+    btn_send: "Gửi", placeholder: "Hỏi gì cứ tự nhiên nhắn admin nha...",
     default_chips: ['Đường đi Bắc Lệ 🗺️', 'Workshop di sản 🎶', 'Gift Box QR 📦', 'Liên hệ Fanpage FB 📞']
   },
   en: {
@@ -536,7 +540,10 @@ var i18nData = {
     day2_desc: "Visit OCOP local produce spots → Experience Dao herbal bath, wellness shampoo & herbal foot soak → Shop QR-integrated Gift Boxes & Food Boxes.",
     day2_meal: "Local culinary dining & Relaxation",
     gallery_title: "Cultural Space & Heritage Experience Gallery",
-    img_1: "Sacred Bac Le Mother Temple", img_2: "Art of Chau Van Rituals", img_3: "QR Heritage Gift Box & Food Box", img_4: "Traditional Then Singing Art",
+    img_1: "Sacred Bac Le Mother Temple",
+    img_2: "Art of Chau Van Rituals",
+    img_3: "QR Heritage Gift Box & Food Box",
+    img_4: "Traditional Then Singing Art",
     info_title: "Business Model Canvas (BMC) Core Highlights",
     tab_0: "1. Value Proposition & Products", tab_1: "2. Customer Segments", tab_2: "3. Key Partners & Resources", tab_3: "4. Revenue Streams & Impact",
     q1: "What is the core value proposition of Bac Le Sacred Echo?",
@@ -560,13 +567,13 @@ var i18nData = {
     q10: "What is the social impact and sustainability?",
     a10: "Preserving and bringing Then singing and Chau Van into daily community life; Generating stable jobs and income for artisans and Tan Thanh farmers; Transforming educational methods and fostering youth entrepreneurship.",
     survey_pre_title: "📋 Pre-Experience Survey",
-    survey_pre_desc: "For visitors planning a visit. Helps us understand your preferences and offer the best hospitality!",
+    survey_pre_desc: "For visitors planning a visit. Helps admin understand your preferences and offer the best hospitality!",
     btn_survey_pre: "Take Pre-Survey",
     survey_post_title: "⭐ Post-Experience Survey",
-    survey_post_desc: "For visitors who have completed the tour/workshop. Share your feedback to help us improve!",
+    survey_post_desc: "For visitors who have completed the tour/workshop. Share your feedback to help admin improve!",
     btn_survey_post: "Take Post-Survey",
     bot_name: "Bac Le Sacred Echo Assistant", bot_sub: "Connecting Cultures – Creating Experiences",
-    btn_send: "Send", placeholder: "Feel free to ask us anything...",
+    btn_send: "Send", placeholder: "Feel free to message admin...",
     default_chips: ['Đường đi Bắc Lệ 🗺️', 'Workshop di sản 🎶', 'Gift Box QR 📦', 'Liên hệ Fanpage FB 📞']
   }
 };
@@ -643,65 +650,65 @@ var albumData = {
       desc: "Tọa lạc trên một ngọn đồi yên tĩnh, bao bọc bởi nhiều cây cổ thụ, ngôi đền đã tạo nên một không gian linh thiêng, hài hòa với thiên nhiên. Đền là nơi thờ Tam tòa Thánh Mẫu, Công Đồng Chư thánh và Chầu Bé Bắc Lệ, ngôi đền giữ vai trò quan trọng trong tín ngưỡng Mẫu Tam phủ – Tứ phủ của người Việt. Giá trị này càng được nâng tầm kể từ khi Tín ngưỡng thờ Mẫu được UNESCO công nhận là Di sản Văn hóa phi vật thể của nhân loại vào năm 2016. Từ năm 1992, đền Bắc Lệ đã được công nhận là di tích cấp tỉnh."
     },
     {
-      url: "https://i.ibb.co/SD1q6rsN/den.jpg",
+      url: "https://i.ibb.co/QzbHP7J/huu1285-000413-178-073036.webp",
       title: "Không Gian Kiến Trúc Cổ Kính Đền Bắc Lệ (Ảnh 2/3)",
       desc: "Khuôn viên đền giữ trọn nét cổ kính thuần Việt, hài hòa cùng không gian Công viên Địa chất toàn cầu UNESCO Lạng Sơn."
     },
     {
-      url: "https://i.ibb.co/j9qFhQFz/le-hoi.jpg",
-      title: "Lễ Hội Văn Hóa Đền Bắc Lệ (Ảnh 3/3)",
+      url: "https://i.ibb.co/XxLfK1SC/images-2.jpg",
+      title: "Hoạt Động Lễ Hội Văn Hóa Đền Bắc Lệ (Ảnh 3/3)",
       desc: "Hàng năm du khách thập phương tụ hội về đây dâng hương chiêm bái, cầu bình an và hòa mình vào không gian di sản tâm linh độc đáo."
     }
   ],
   chau_van: [
     {
-      url: "https://i.ibb.co/S7V6x1Th/chau-van.jpg",
-      title: "Nghệ Thuật Hát Chầu Văn (Ảnh 1/3)",
+      url: "https://i.ibb.co/VYp6xxPB/Nghi-L-R-c-R-Trong-i-n-G.png",
+      title: "Nghệ Thuật Hát Chầu Văn - Hát Then (Ảnh 1/3)",
       desc: "Tín ngưỡng thờ Mẫu Tam phủ của người Việt được UNESCO công nhận là Di sản văn hóa phi vật thể đại diện của nhân loại."
     },
     {
-      url: "https://i.ibb.co/SkcCxgf/am-nhac-chau-van.jpg",
-      title: "Âm Nhạc Di Sản Chầu Văn Thực Cảnh (Ảnh 2/3)",
-      desc: "Tiếng đàn Nguyệt, nhịp phách cùng lời ca huyền ảo tái hiện lại những tích xưa về các vị Thánh Chầu uy nghi."
+      url: "https://i.ibb.co/bMGDMp3K/2aoborepd729lnwjyjc6c7f1bbxnxpfbvm2t6bli4.jpg",
+      title: "Âm Nhạc Di Sản Hát Then Đặc Sắc (Ảnh 2/3)",
+      desc: "Tiếng đàn Tính trong bộ áo trang phục truyền thống của người dân tộc Tày - Nùng"
     },
     {
-      url: "https://i.ibb.co/SD93vJ2Q/trang-phuc.jpg",
+      url: "https://i.ibb.co/Vc6Y7Jb0/N-l-ph-c-r-c-r-gi-a-kh-i-h-ng.png",
       title: "Trang Phục Hầu Đồng Tinh Tế (Ảnh 3/3)",
       desc: "Mỗi giá hầu mang sắc màu trang phục dân tộc riêng biệt, thể hiện sự tôn kính và nét nghệ thuật diễn xướng dân gian."
     }
   ],
   gift_box: [
     {
-      url: "https://i.ibb.co/m5SYYRBH/Gift-Box.gif",
-      title: "Chuỗi Gift Box & Food Box Nông Sản QR (Ảnh 1/3)",
-      desc: "Bộ quà tặng di sản độc đáo kết hợp giữa nông sản OCOP Lạng Sơn và thẻ công nghệ thuyết minh số mã QR đa ngôn ngữ."
+      url: "https://i.ibb.co/chdLW9Ss/848455552-122123548221465627-5352237090591166020-n.jpg",
+      title: "Đặc Sản Xứ Lạng – Quà Xinh Hộp Quà Di Sản (Ảnh 1/3)",
+      desc: "Bộ hộp quà & đặc sản Xứ Lạng được sắp đặt tinh tế, tích hợp thẻ thuyết minh mã QR để du khách khám phá câu chuyện văn hóa bản địa."
     },
     {
-      url: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80",
-      title: "Sản Phẩm Tinh Tế Mang Bản Sắc Bản Địa (Ảnh 2/3)",
-      desc: "Bên trong mỗi Gift Box bao gồm túi thơm thảo mộc, búp bê Tày-Nùng, đặc sản nông sản và postcard di sản số hóa."
+      url: "https://i.ibb.co/cRcKhnc/846927673-122123548317465627-4318215894653143113-n.jpg",
+      title: "Hộp Quà Thủ Công & Sản Phẩm Bản Địa (Ảnh 2/3)",
+      desc: "Các mẫu hộp quà kết hợp búp bê trang phục dân tộc, đồ thủ công và đặc sản địa phương phù hợp làm quà biếu tặng."
     },
     {
-      url: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=800&q=80",
-      title: "Trải Nghiệm Quét Mã QR Khám Phá Di Sản (Ảnh 3/3)",
-      desc: "Chỉ cần dùng điện thoại quét mã QR trên vỏ hộp, du khách sẽ được nghe thuyết minh đa ngôn ngữ và xem video tái hiện di sản."
+      url: "https://i.ibb.co/9kqWBWpB/846530348-122123548275465627-6789143431480006993-n.jpg",
+      title: "Một Số Sản Phẩm Thủ Công Khác (Ảnh 3/3)",
+      desc: "Sản phẩm thủ công chế tác tinh xảo, mang đậm chất bản sắc văn hóa dân tộc."
     }
   ],
   hat_then: [
     {
-      url: "https://i.ibb.co/bMcPBTym/H-t-Then.jpg",
-      title: "Nghệ Thuật Hát Then & Đàn Tính (Ảnh 1/3)",
-      desc: "Hát Then là điệu dân ca nghi lễ linh thiêng của người Tày - Nùng, kết hợp cùng tiếng Đàn Tính mộc mạc đi vào lòng người."
+      url: "https://i.ibb.co/LXWNNJzD/584978794-2520072608367581-4272092060825791819-n.jpg",
+      title: "Một Số Hình Ảnh Trong Lễ Hội Đền Bắc Lệ (Ảnh 1/3)",
+      desc: "Lễ hội chính của đền Bắc Lệ được tổ chức vào ngày 20 tháng 9 âm lịch hàng năm thu hút hàng ngàn người về hành lễ và thăm quan."
     },
     {
-      url: "https://i.ibb.co/B2kgC3DG/lam-dan-tinh.jpg",
-      title: "Workshop Chế Tác Đàn Tính Cùng Nghệ Nhân (Ảnh 2/3)",
-      desc: "Du khách được tự tay chế tác bầu đàn từ quả bầu khô và tự bấm những phím đàn Tính đầu tiên dưới sự hướng dẫn tỉ mỉ."
+      url: "https://i.ibb.co/svRmL5fd/586441063-2520072685034240-869230796342385038-n.jpg",
+      title: "Một Số Hình Ảnh Trong Lễ Hội Đền Bắc Lệ (Ảnh 2/3)",
+      desc: "Các kiệu có số lượng người khiêng, che tàn, lọng và cách ăn mặc giống rước kiệu long đình."
     },
     {
-      url: "https://i.ibb.co/Gv0JDRt8/trang-phuc-tay.jpg",
-      title: "Trải Nghiệm Mặc Trang Phục Dân Tộc Tày - Nùng (Ảnh 3/3)",
-      desc: "Khoác lên mình bộ trang phục thổ cẩm truyền thống, chụp ảnh lưu niệm và hòa mình vào làn điệu Then ngọt ngào."
+      url: "https://i.ibb.co/7x7tNK34/584984415-2520072105034298-5296352643529836499-n.jpg",
+      title: "Một Số Hình Ảnh Trong Lễ Hội Đền Bắc Lệ (Ảnh 3/3)",
+      desc: "Rước kiệu khởi hành từ Đền Bắc Lệ sang Đền Đèo Kẻng."
     }
   ]
 };
@@ -950,7 +957,7 @@ var albumData = {
       if (isEn) {
         var exEn = [
           [
-            "Thank you so much! 😊 Our student team put a lot of love into preserving Bac Le heritage.",
+            "Thank you so much! 😊 Admin puts a lot of love into preserving Bac Le heritage.",
             "Would you like to explore our Heritage Workshops or test a QR Gift Box sample?"
           ]
         ];
@@ -958,12 +965,12 @@ var albumData = {
       } else {
         var exVi = [
           [
-            "Dạ tụi em cảm ơn anh/chị nhiều lắm ạ! 🥰 Tụi em luôn mong muốn mang di sản Đền Bắc Lệ đến gần hơn với du khách theo cách tươi trẻ và sinh động nhất.",
+            "Dạ admin cảm ơn anh/chị nhiều lắm ạ! 🥰 Admin luôn mong muốn mang di sản Đền Bắc Lệ đến gần hơn với du khách theo cách tươi trẻ và sinh động nhất.",
             "Anh/Chị có muốn tìm hiểu thử xem Workshop làm nhạc cụ hay Chuỗi Gift Box QR độc đáo không ạ?"
           ],
           [
             "Dạ hihi, nghe hấp dẫn lắm đúng không ạ! 🎉 Trực tiếp ghé thăm Đền Mẫu Bắc Lệ (xã Tân Thành) và trải nghiệm mặc trang phục Tày Nùng, nghe hát Then còn tuyệt hơn nữa cơ.",
-            "Anh/Chị có cần em hướng dẫn chi tiết đường đi từ Hà Nội hay Lạng Sơn không ạ?"
+            "Anh/Chị có cần admin hướng dẫn chi tiết đường đi từ Hà Nội hay Lạng Sơn không ạ?"
           ]
         ];
         return { bubbles: getRandom(exVi), chips: ['Đường đi Bắc Lệ 🗺️', 'Đăng ký Workshop 🎶', 'Đặt mua Gift Box QR 📦', 'Liên hệ Fanpage 💬'] };
@@ -976,7 +983,7 @@ var albumData = {
         userSession.step = 'WAITING_DATE';
         var resp1 = [
           [
-            "Dạ tuyệt vời quá ạ! Với nhóm cá nhân hoặc gia đình, tụi mình có suất trải nghiệm làm nhạc cụ và khoác lên mình bộ trang phục Tày - Nùng chụp ảnh rất xinh xắn 📸.",
+            "Dạ tuyệt vời quá ạ! Với nhóm cá nhân hoặc gia đình, admin có suất trải nghiệm làm nhạc cụ và khoác lên mình bộ trang phục Tày - Nùng chụp ảnh rất xinh xắn 📸.",
             "Dự kiến anh/chị định ghé thăm Đền Bắc Lệ vào ngày nào hoặc dịp cuối tuần nào ạ?"
           ]
         ];
@@ -987,7 +994,7 @@ var albumData = {
         return {
           bubbles: [
             "Dạ tuyệt vời ạ! Dự án Bắc Lệ Sacred Echo được thiết kế chuẩn mô hình Giáo dục liên môn (STEM, Lịch sử, Văn hóa) rất thích hợp cho các trường học và đoàn học sinh 🎒.",
-            "Tụi mình sẽ chuẩn bị đầy đủ dụng cụ chế tác và nghệ nhân hướng dẫn riêng cho đoàn. Dự kiến thầy/cô hay nhà trường định tổ chức vào ngày nào ạ?"
+            "Admin sẽ chuẩn bị đầy đủ dụng cụ chế tác và nghệ nhân hướng dẫn riêng cho đoàn. Dự kiến thầy/cô hay nhà trường định tổ chức vào ngày nào ạ?"
           ],
           chips: ['Tháng này', 'Tháng sau', 'Liên hệ báo giá chi tiết']
         };
@@ -998,8 +1005,8 @@ var albumData = {
       userSession.step = 'IDLE';
       return {
         bubbles: [
-          "Dạ em đã ghi nhận thông tin dự kiến của anh/chị rồi ạ! 📝",
-          "Để tụi mình chủ động chuẩn bị chu đáo nhất, anh/chị có thể nhắn trực tiếp cho nhóm qua Fanpage <a href='https://web.facebook.com/share/19a5dty6Vb/' target='_blank'><b>\"Bắc Lệ Sacred Echo\"</b></a> nhé!"
+          "Dạ admin đã ghi nhận thông tin dự kiến của anh/chị rồi ạ! 📝",
+          "Để admin chủ động chuẩn bị chu đáo nhất, anh/chị có thể nhắn trực tiếp cho admin qua Fanpage <a href='https://web.facebook.com/share/19a5dty6Vb/' target='_blank'><b>\"Bắc Lệ Sacred Echo\"</b></a> nhé!"
         ],
         chips: ['Liên hệ Fanpage 💬', 'Đặt mua Gift Box QR 📦', 'Xem lại Workshop']
       };
@@ -1051,7 +1058,7 @@ var albumData = {
             "💡 **Lưu ý bãi đỗ xe:** Bãi đỗ xe Đền rất rộng rãi, xe máy, ô tô 4 chỗ hay xe khách 45 chỗ đều vào tận nơi dễ dàng ạ!"
           ],
           [
-            "🗺️ **ĐỂ TỤI MÌNH CHỈ ĐƯỜNG CHO BẠN GHÉ ĐỀN BẮC LỆ NHA:**",
+            "🗺️ **ĐỂ ADMIN CHỈ ĐƯỜNG CHO BẠN GHÉ ĐỀN BẮC LỆ NHA:**",
             "📍 **Tọa độ:** Đền Bắc Lệ nằm yên bình tại Xã Tân Thành, Tỉnh Lạng Sơn.",
             "🚗 **Di chuyển bằng Ô tô/Xe máy:** Bạn chạy dọc theo Quốc Lộ 1A (QL1A). Khi thấy biển báo đường vào Xã Tân Thành thì bạn rẽ vào, đi thêm 10 phút trên đường thảm nhựa siêu êm là tới ngay Đền.",
             "🚌 **Di chuyển bằng Xe khách:** Bắt các chuyến xe Hà Nội – Lạng Sơn chạy QL1A, bảo bác tài cho xuống lối rẽ Xã Tân Thành rồi đón taxi/xe ôm đi thêm 10km là tới đền nhé!"
@@ -1088,7 +1095,7 @@ var albumData = {
       var contactVi = [
         [
           "Dạ đây là thông tin kết nối chính thức của dự án BẮC LỆ - SACRED ECHO ạ 📞:",
-          "🏫 **Đơn vị thực hiện:** Nhóm học sinh Trường THPT Tân Thành (xã Tân Thành, Lạng Sơn).\n🌐 **Facebook Page:** <a href='https://web.facebook.com/share/19a5dty6Vb/' target='_blank'><b>Fanpage Bắc Lệ Sacred Echo</b></a>\n👩‍🎓 **Đại diện nhóm:** Phùng Diệu Anh (Lớp 12A1)."
+          "👤 **Đơn vị thực hiện:** admin dự án Bắc Lệ Sacred Echo (Trường THPT Tân Thành, xã Tân Thành, Lạng Sơn).\n🌐 **Facebook Page:** <a href='https://web.facebook.com/share/19a5dty6Vb/' target='_blank'><b>Fanpage Bắc Lệ Sacred Echo</b></a>\n👩‍🎓 **Đại diện nhóm:** Phùng Diệu Anh (Lớp 12A1)."
         ]
       ];
       return { bubbles: getRandom(contactVi), chips: ['Trải nghiệm ngay 📞', 'Đăng ký Workshop', 'Xem bộ Gift Box QR'] };
@@ -1097,8 +1104,8 @@ var albumData = {
     if (cleanInput.indexOf('xin chao') !== -1 || cleanInput.indexOf('chao') !== -1 || cleanInput.indexOf('hi') !== -1 || cleanInput.indexOf('hello') !== -1) {
       var greetings = [
         [
-          "Dạ em chào anh/chị ạ! 🌾",
-          "Tụi mình là nhóm học sinh thực hiện dự án BẮC LỆ - SACRED ECHO (Trường THPT Tân Thành, Lạng Sơn). Rất vui được hỗ trợ anh/chị!",
+          "Dạ admin chào anh/chị ạ! 🌾",
+          "admin dự án BẮC LỆ - SACRED ECHO (xã Tân Thành, Lạng Sơn) rất vui được hỗ trợ anh/chị!",
           "Anh/Chị muốn tìm hiểu về đường đi, Workshop di sản hay chuỗi Gift Box QR ạ?"
         ]
       ];
@@ -1107,8 +1114,8 @@ var albumData = {
 
     var defaultVi = [
       [
-        "Dạ em đã ghi nhận câu hỏi của anh/chị rồi ạ 🥰!",
-        "Để em giải đáp chuẩn nhất, anh/chị có thể bấm chọn nhanh các chủ đề hot bên dưới hoặc nhắn trực tiếp tới <a href='https://web.facebook.com/share/19a5dty6Vb/' target='_blank'><b>Fanpage \"Bắc Lệ Sacred Echo\"</b></a> nhé!"
+        "Dạ admin đã ghi nhận câu hỏi của anh/chị rồi ạ 🥰!",
+        "Để admin giải đáp chuẩn nhất, anh/chị có thể bấm chọn nhanh các chủ đề hot bên dưới hoặc nhắn trực tiếp tới <a href='https://web.facebook.com/share/19a5dty6Vb/' target='_blank'><b>Fanpage \"Bắc Lệ Sacred Echo\"</b></a> nhé!"
       ]
     ];
     return { bubbles: getRandom(defaultVi), chips: ['Đường đi Bắc Lệ 🗺️', 'Workshop di sản 🎶', 'Gift Box QR 📦', 'Liên hệ Fanpage FB 💬'] };
@@ -1128,10 +1135,10 @@ var albumData = {
     var welcomeBubbles = currentLang === 'en' 
       ? [
           "Hello! Welcome to Bac Le Sacred Echo 🌿.",
-          "How can we help you explore our living heritage project today?"
+          "Admin is here to help you explore our living heritage project today!"
         ]
       : [
-          "Dạ chào bạn! Tụi mình là nhóm học sinh thực hiện dự án BẮC LỆ - SACRED ECHO (xã Tân Thành, Lạng Sơn) 🌿.",
+          "Dạ chào bạn! admin dự án BẮC LỆ - SACRED ECHO (xã Tân Thành, Lạng Sơn) 🌿.",
           "Bạn đang quan tâm đến đường đi, Workshop di sản, bộ Gift Box QR hay liên hệ Page Facebook Bắc Lệ vậy ạ?"
         ];
 
