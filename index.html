@@ -99,6 +99,133 @@ a{color:inherit}
 .hero-info-card ul{margin:0;padding-left:20px;color:#444;font-size:0.93rem}
 .hero-info-card li{margin-bottom:6px}
 
+/* ===== BỔ SUNG: SƠ ĐỒ HỌC TẬP MỞ ĐA THẾ HỆ (THU GỌN MẶC ĐỊNH, BẤM KHUNG VÀNG MỚI MỞ TO) ===== */
+.hero-info-card.wide-card{
+  max-width:1000px;
+  padding:16px 18px;
+}
+.hero-quote{
+  background:var(--foam);
+  border-left:4px solid var(--primary);
+  padding:12px 16px;
+  border-radius:10px;
+  font-style:italic;
+  font-weight:600;
+  color:var(--deep);
+  margin:0 !important;
+  cursor:pointer;
+  transition:all 0.2s ease;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.hero-quote:hover{
+  filter:brightness(0.97);
+}
+.hero-quote .quote-hint{
+  font-style:normal;
+  font-size:0.8rem;
+  font-weight:700;
+  color:var(--primary);
+  text-align:right;
+}
+.hoc-tap-body{
+  display:none;
+  margin-top:14px;
+  animation:fadeInUp 0.3s ease forwards;
+}
+.hero-info-card.wide-card.expanded .hoc-tap-body{
+  display:block;
+}
+.diagram-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:14px;
+  margin-top:16px;
+}
+.diagram-col{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-top:4px solid var(--primary);
+  border-radius:14px;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  box-shadow:0 4px 12px rgba(0,0,0,0.06);
+  animation:fadeInUp 0.45s ease both;
+}
+.diagram-col.d-artisan{border-top-color:#d97706;animation-delay:0.08s}
+.diagram-col.d-community{border-top-color:#0284c7;animation-delay:0.16s}
+
+.diagram-head{
+  font-weight:800;
+  font-size:1rem;
+  color:var(--primary);
+  text-align:center;
+  padding-bottom:8px;
+  margin-bottom:8px;
+  border-bottom:1px dashed var(--line);
+}
+.diagram-col.d-artisan .diagram-head{color:#b45309}
+.diagram-col.d-community .diagram-head{color:#0369a1}
+
+.diagram-step{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:0.86rem;
+  line-height:1.45;
+  color:#333;
+  transition:transform 0.2s ease,box-shadow 0.2s ease;
+}
+.diagram-step:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 14px rgba(0,0,0,0.08);
+}
+.diagram-step b{
+  display:block;
+  color:var(--primary);
+  margin-bottom:3px;
+  font-size:0.9rem;
+}
+.diagram-col.d-artisan .diagram-step b{color:#b45309}
+.diagram-col.d-community .diagram-step b{color:#0369a1}
+
+.diagram-arrow{
+  text-align:center;
+  font-size:1rem;
+  color:var(--primary);
+  line-height:1.2;
+  padding:3px 0;
+  font-weight:bold;
+  animation:arrowPulse 1.8s infinite ease-in-out;
+}
+.diagram-col.d-artisan .diagram-arrow{color:#d97706}
+.diagram-col.d-community .diagram-arrow{color:#0284c7}
+@keyframes arrowPulse{0%,100%{transform:translateY(0);opacity:0.75}50%{transform:translateY(3px);opacity:1}}
+
+:root[data-theme="dark"] .hero-info-card{
+  background:rgba(20,48,32,0.96);
+  color:var(--ink);
+}
+:root[data-theme="dark"] .hero-info-card p,
+:root[data-theme="dark"] .hero-info-card li,
+:root[data-theme="dark"] .diagram-step{
+  color:#e2f0e6;
+}
+:root[data-theme="dark"] .hero-quote{
+  color:#eaf3e2;
+  background:#1a3a26;
+}
+
+@media (max-width:640px){
+  .hero-info-card.wide-card{padding:12px 14px}
+  .diagram-grid{grid-template-columns:1fr;gap:12px}
+  .diagram-col{padding:12px}
+}
+
 @keyframes fadeInUp{
   from{opacity:0;transform:translateY(12px)}
   to{opacity:1;transform:translateY(0)}
@@ -172,10 +299,13 @@ details ul{padding-left:20px}
 footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 32px}
 
 .fab-wrap{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column;align-items:center;gap:6px}
+.fab-greet{position:fixed;right:88px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:20;max-width:240px;background:var(--surface);color:var(--ink);border:1px solid var(--primary);border-radius:14px;padding:8px 12px;font-size:.82rem;font-weight:600;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.22);opacity:0;transform:translateY(8px) scale(.96);pointer-events:none;transition:opacity .28s ease,transform .28s ease}
+.fab-greet.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;cursor:pointer}
 .fab-hint{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.76rem;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.18);white-space:nowrap;pointer-events:none}
 .fab{width:64px;height:64px;padding:0;border-radius:50%;border:3px solid var(--primary);background:var(--surface);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.28);overflow:hidden}
 .fab img{width:100%;height:100%;display:block;object-fit:cover}
-.fab:focus-visible,.chat button:focus-visible,.chat input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.fab:focus-visible,.chat button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.chat input:focus-visible{outline:none;border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 22%,transparent)}
 .chat{position:fixed;right:16px;bottom:calc(114px + env(safe-area-inset-bottom,0px));z-index:20;width:min(380px,calc(100vw - 32px));height:min(540px,calc(100dvh - 150px - env(safe-area-inset-bottom,0px)));display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);overflow:hidden}
 .chat[hidden]{display:none}
 .ch{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--deep);color:#fff}
@@ -193,7 +323,7 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 3
 .dots-indicator span:nth-child(3){animation-delay:0.4s}
 @keyframes dotBounce{0%,80%,100%{transform:scale(0.6);opacity:0.4}40%{transform:scale(1.2);opacity:1}}
 
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-bottom:2px}
 .chips button{font:inherit;font-size:.8rem;cursor:pointer;border:1px solid var(--primary);background:var(--surface);color:var(--primary);border-radius:999px;padding:5px 10px;font-weight:600;transition:all .2s}
 .chips button:hover{background:var(--primary);color:var(--primary-ink)}
 .cf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--surface)}
@@ -212,7 +342,7 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 3
     <button class="icon-btn music-btn" id="music-toggle" aria-label="Bật/Tắt nhạc nền"><span class="music-icon">🎵</span> <span id="music-text">Bật nhạc</span></button>
     <button class="icon-btn" id="theme-toggle" aria-label="Đổi giao diện">🌙 <span id="theme-text">Tối</span></button>
     <button class="icon-btn" id="lang-toggle" aria-label="Đổi ngôn ngữ">🌐 <span id="lang-text">EN</span></button>
-    <a class="book" id="btn-book" href="https://web.facebook.com/share/19a5dty6Vb/?mibextid=wwXIfr&_rdc=1&_rdr" target="_blank">📞 <span class="long" data-i18n="book_now">Trải Nghiệm Ngay</span></a>
+    <a class="book" id="btn-book" href="https://web.facebook.com/share/19a5dty6Vb/?mibextid=wwXIfr&_rdc=1&_rdr" target="_blank" rel="noopener noreferrer">📞 <span class="long" data-i18n="book_now">Trải Nghiệm Ngay</span></a>
   </div>
 </header>
 
@@ -221,11 +351,12 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 3
     <h1 data-i18n="hero_title">BẮC LỆ - SACRED ECHO: KẾT NỐI VĂN HÓA – KIẾN TẠO TRẢI NGHIỆM</h1>
     <p data-i18n="hero_desc">Hệ sinh thái du lịch cộng đồng xanh & bảo tồn di sản văn hóa phi vật thể tại Đền Mẫu Bắc Lệ (xã Tân Thành, Công viên Địa chất toàn cầu UNESCO Lạng Sơn). Chuyển đổi từ du lịch tâm linh thuần túy sang không gian tương tác "sống cùng di sản".</p>
     
-    <!-- 3 NÚT TƯƠNG TÁC TẠI HERO -->
+    <!-- 4 NÚT TƯƠNG TÁC TẠI HERO -->
     <div class="hero-pills">
       <button class="hero-pill" data-target="info-disan">🌿 <span data-i18n="tag_1">Di Sản Sống & Tín Ngưỡng</span></button>
       <button class="hero-pill" data-target="info-qr">📱 <span data-i18n="tag_2">Thuyết Minh Số Mã QR</span></button>
       <button class="hero-pill" data-target="info-box">🎁 <span data-i18n="tag_3">Gift Box & Food Box Bản Địa</span></button>
+      <button class="hero-pill" data-target="info-hoc-tap">🌱 <span data-i18n="tag_4">Hướng Tới Học Tập Suốt Đời - Khơi Nguồn Văn Hóa - Kiến Tạo Tương Lai</span></button>
     </div>
 
     <!-- NỘI DUNG CHI TIẾT TƯƠNG ỨNG KHI BẤM VÀO NÚT -->
@@ -257,6 +388,75 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 3
         <li><b>Food Box Nông Sản Bản Địa:</b> Nông sản sạch đạt chuẩn OCOP 3–4 sao (vườn cam Tân Thành, thạch đen, lợn quay, măng ớt, nông sản khô).</li>
         <li><b>Giá trị sinh kế bền vững:</b> Bao tiêu nông sản cho các HTX & hộ dân địa phương, tạo việc làm nâng cao thu nhập cho bà con xã Tân Thành.</li>
       </ul>
+    </div>
+
+    <!-- BỔ SUNG: THU GỌN MẶC ĐỊNH, CHỈ BẤM VÀO KHUNG VÀNG MỚI BẬT RA TO -->
+    <div class="hero-info-card wide-card" id="info-hoc-tap">
+      <h3>🌱 Không Gian Học Tập Mở Đa Thế Hệ & Giá Trị "Học Tập Suốt Đời"</h3>
+      <div class="hero-quote" id="toggle-hoc-tap" role="button" tabindex="0" aria-expanded="false">
+        <span>"BẮC LỆ – SACRED ECHO không chỉ tạo ra sản phẩm và tour trải nghiệm, mà vận hành như một không gian học tập mở đa thế hệ: Học sinh học kỹ năng số, kỹ năng nghề nghiệp và tinh thần kế thừa qua CLB; Nghệ nhân số hóa tri thức di sản và làm mới cách truyền nghề; Người dân học chuẩn mực sản xuất, dịch vụ xanh và kỹ năng số để tự chủ sinh kế bền vững."</span>
+        <span class="quote-hint" id="quote-hint">▼ Bấm vào khung vàng để mở chi tiết & 3 sơ đồ</span>
+      </div>
+
+      <div class="hoc-tap-body">
+        <p><b>BẮC LỆ – SACRED ECHO</b> hướng tới xây dựng một không gian học tập mở, kết nối đa thế hệ tại địa bàn Đền Mẫu Bắc Lệ và các đền lân cận ở xã Tân Thành. Thông qua việc tham gia vận hành mô hình, tổ chức workshop, đóng gói sản phẩm và xây dựng nội dung số, học sinh hình thành và củng cố kỹ năng số, kỹ năng giao tiếp – làm việc nhóm, tư duy khởi nghiệp, năng lực học tập liên môn cũng như thói quen tự học, kế thừa và chuyển giao kinh nghiệm giữa các thế hệ trong câu lạc bộ. Nghệ nhân được đồng hành trong việc tiếp cận công cụ số cơ bản, lưu giữ và lan tỏa tri thức di sản truyền thống, đồng thời làm mới phương thức truyền dạy, kết nối di sản với người học và du khách một cách sinh động mà vẫn giữ gìn giá trị cốt lõi. Người dân và cộng đồng địa phương từng bước rèn luyện kỹ năng số ứng dụng trong quảng bá, giới thiệu sản phẩm, nâng cao kỹ năng nghề nghiệp trong sản xuất, chế biến, bảo quản và phục vụ du lịch xanh, từ đó hình thành thói quen học hỏi thường xuyên gắn với cải thiện sinh kế bền vững và bảo tồn bản sắc văn hóa quê hương. Dự án thể hiện giải pháp, sáng kiến kết nối học tập với sinh kế và văn hóa địa phương; phát triển kỹ năng số; kỹ năng nghề nghiệp qua đó thấy rõ giá trị <b>"học tập suốt đời"</b> cho cả Học sinh, Nghệ nhân và Người dân/Cộng đồng, gắn chặt với bối cảnh <b>Đền Mẫu Bắc Lệ – xã Tân Thành – THPT Tân Thành</b>.</p>
+
+        <div class="diagram-grid">
+          <div class="diagram-col d-student">
+            <div class="diagram-head">1️⃣ VỚI HỌC SINH<br><small style="font-weight:500;color:var(--muted)">(Học qua trải nghiệm liên môn, tự học và chuyển giao thế hệ)</small></div>
+            <div class="diagram-step">
+              <b>💻 Hình thành kỹ năng số</b>
+              Trực tiếp xây dựng – cập nhật kho dữ liệu số hóa về di sản Bắc Lệ (biên tập nội dung thuyết minh, làm video ngắn/infographic giới thiệu di tích, quản trị kênh thông tin số, kiểm chứng thông tin và sử dụng AI có trách nhiệm).
+            </div>
+            <div class="diagram-arrow">⬇</div>
+            <div class="diagram-step">
+              <b>💼 Hình thành kỹ năng nghề nghiệp & khởi nghiệp</b>
+              Đóng gói Gift Box/Food Box, tính giá thành – chi phí, tiếp đón khách tham quan, điều phối workshop và làm việc với nghệ nhân/HTX; rèn kỹ năng giao tiếp, quản lý thời gian, làm việc nhóm, tư duy tài chính cơ bản và đạo đức nghề nghiệp.
+            </div>
+            <div class="diagram-arrow">⬇</div>
+            <div class="diagram-step">
+              <b>🔄 Thói quen học tập thường xuyên</b>
+              Mô hình "CLB Khởi nghiệp Chuyển giao" (lớp 12 chuyển giao cho lớp 10–11) biến việc học thành chu trình kế thừa liên tục: tự tìm hiểu văn hóa – lịch sử – địa lý – tiếng Anh gắn với thực tế địa phương, tự điều chỉnh qua phản hồi du khách.
+            </div>
+          </div>
+
+          <div class="diagram-col d-artisan">
+            <div class="diagram-head">2️⃣ VỚI NGHỆ NHÂN<br><small style="font-weight:500;color:var(--muted)">(Số hóa tri thức truyền thống và học hỏi tương tác hai chiều)</small></div>
+            <div class="diagram-step">
+              <b>📱 Hình thành kỹ năng số</b>
+              Hỗ trợ cầm tay chỉ việc theo nhu cầu thực tế: làm quen với điện thoại thông minh, mã QR gắn trên sản phẩm/câu chuyện nghề, cách ghi hình – lưu trữ tư liệu làn điệu/kỹ thuật thủ công và kết nối giới thiệu sản phẩm qua kênh số cùng học sinh/giáo viên.
+            </div>
+            <div class="diagram-arrow">⬇</div>
+            <div class="diagram-step">
+              <b>🎭 Hình thành kỹ năng nghề nghiệp</b>
+              Nâng cao năng lực thiết kế trải nghiệm workshop phù hợp từng nhóm đối tượng (từ học sinh tiểu học/THPT đến du khách trong và ngoài nước), kỹ năng thuyết minh – truyền đạt trực quan, chuẩn hóa quy trình làm nghề, vệ sinh an toàn thực phẩm/bao bì.
+            </div>
+            <div class="diagram-arrow">⬇</div>
+            <div class="diagram-step">
+              <b>🔄 Thói quen học tập thường xuyên</b>
+              Quá trình đứng lớp/hướng dẫn thực hành tạo trao đổi hai chiều: nghệ nhân vừa trao truyền di sản, vừa học cách kể chuyện phù hợp với người trẻ, tiếp thu xu hướng thị trường/thẩm mỹ mới để giữ nghề sống động mà không làm sai lệch giá trị gốc.
+            </div>
+          </div>
+
+          <div class="diagram-col d-community">
+            <div class="diagram-head">3️⃣ NGƯỜI DÂN & CỘNG ĐỒNG ĐỊA PHƯƠNG<br><small style="font-weight:500;color:var(--muted)">(Học để làm kinh tế xanh, nâng chất lượng sống)</small></div>
+            <div class="diagram-step">
+              <b>📲 Hình thành kỹ năng số</b>
+              Tiếp cận kỹ năng số thiết thực phục vụ sản xuất và kinh doanh: sử dụng mã QR truy xuất/giới thiệu sản phẩm, chụp ảnh – giới thiệu nông sản/đặc sản lên kênh trực tuyến, thanh toán/quản lý đơn hàng cơ bản và cập nhật thông tin thị trường.
+            </div>
+            <div class="diagram-arrow">⬇</div>
+            <div class="diagram-step">
+              <b>🌿 Hình thành kỹ năng nghề nghiệp</b>
+              Liên kết với HTX và chuỗi cung ứng của dự án để học và áp dụng tiêu chuẩn nghề nghiệp cụ thể: sơ chế – bảo quản – đóng gói đảm bảo chất lượng, làm du lịch cộng đồng thân thiện môi trường, kỹ năng đón tiếp – phục vụ khách an toàn, văn minh.
+            </div>
+            <div class="diagram-arrow">⬇</div>
+            <div class="diagram-step">
+              <b>🔄 Thói quen học tập thường xuyên</b>
+              Khi thấy việc học gắn trực tiếp với thu nhập, giá trị nông sản và uy tín cộng đồng, người dân hình thành thói quen học hỏi liên tục từ thực tiễn: cải tiến mẫu mã, thích ứng tính mùa vụ du lịch, giữ gìn cảnh quan – văn hóa như sinh kế lâu dài.
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
   </div>
@@ -358,7 +558,7 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 3
           <h3 data-i18n="survey_pre_title">📋 Khảo Sát Trước Trải Nghiệm</h3>
           <p data-i18n="survey_pre_desc">Dành cho du khách chuẩn bị ghé thăm. Giúp admin thấu hiểu nhu cầu và chuẩn bị đón tiếp chu đáo nhất!</p>
         </div>
-        <a class="btn-survey" href="https://forms.gle/gBGSanfJTKeCTQzd7" target="_blank">📝 <span data-i18n="btn_survey_pre">Làm Khảo Sát Trước</span></a>
+        <a class="btn-survey" href="https://forms.gle/gBGSanfJTKeCTQzd7" target="_blank" rel="noopener noreferrer">📝 <span data-i18n="btn_survey_pre">Làm Khảo Sát Trước</span></a>
       </div>
 
       <div class="survey-card">
@@ -366,7 +566,7 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 3
           <h3 data-i18n="survey_post_title">⭐ Khảo Sát Sau Trải Nghiệm</h3>
           <p data-i18n="survey_post_desc">Dành cho du khách đã tham gia tour/workshop. Hãy chia sẻ cảm nhận để admin hoàn thiện hơn nhé!</p>
         </div>
-        <a class="btn-survey" href="https://forms.gle/jdacYTpfHWSFN1Nt8" target="_blank">🌟 <span data-i18n="btn_survey_post">Làm Khảo Sát Sau</span></a>
+        <a class="btn-survey" href="https://forms.gle/jdacYTpfHWSFN1Nt8" target="_blank" rel="noopener noreferrer">🌟 <span data-i18n="btn_survey_post">Làm Khảo Sát Sau</span></a>
       </div>
     </div>
 
@@ -391,6 +591,7 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 3
   </div>
 </div>
 
+<div class="fab-greet" id="fab-greet" role="status" aria-live="polite"></div>
 <div class="fab-wrap">
   <span class="fab-hint" id="fab-hint">Click vào để chat</span>
   <button class="fab" id="fab" aria-label="Chat với trợ lý tư vấn Bắc Lệ Sacred Echo"><img src="https://i.ibb.co/BK69d163/logo.jpg" alt="Logo Bot" onerror="this.src='https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=100&q=80'"></button>
@@ -399,7 +600,7 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 3
 <section class="chat" id="chat" hidden aria-label="Trợ lý tư vấn Bắc Lệ Sacred Echo">
   <div class="ch"><img src="https://i.ibb.co/BK69d163/logo.jpg" alt="Logo Bot" onerror="this.src='https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=100&q=80'"><b><span data-i18n="bot_name">Trợ Lý Bắc Lệ Sacred Echo</span> 🌿<br><small style="font-weight:400" data-i18n="bot_sub">Kết nối văn hóa – Kiến tạo trải nghiệm</small></b><button id="cx" aria-label="Đóng">×</button></div>
   <div class="cl" id="cl" aria-live="polite"></div>
-  <form class="cf" id="cf"><input id="ci" placeholder="Hỏi gì cứ tự nhiên nhắn admin nha..." autocomplete="off" aria-label="Câu hỏi"><button id="cs" type="submit" data-i18n="btn_send">Gửi</button></form>
+  <form class="cf" id="cf"><input id="ci" placeholder="Hỏi gì cứ tự nhiên nhắn mình nha..." autocomplete="off" aria-label="Câu hỏi"><button id="cs" type="submit" data-i18n="btn_send">Gửi</button></form>
 </section>
 
 <!-- THẺ AUDIO PHÁT NHẠC NỀN -->
@@ -408,7 +609,7 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 3
 </audio>
 
 <script>
-// --- XỬ LÝ SỰ KIỆN CLICK 3 NÚT HERO PILLS ---
+// --- XỬ LÝ SỰ KIỆN CLICK 4 NÚT HERO PILLS ---
 (function(){
   var pills = document.querySelectorAll('.hero-pill');
   var infoCards = document.querySelectorAll('.hero-info-card');
@@ -421,15 +622,50 @@ footer{text-align:center;color:var(--muted);font-size:.88rem;padding:24px 16px 3
 
       if (pill.classList.contains('active')) {
         pill.classList.remove('active');
-        if (targetCard) targetCard.classList.remove('active');
+        if (targetCard) {
+          targetCard.classList.remove('active');
+          targetCard.classList.remove('expanded');
+        }
       } else {
         pills.forEach(function(p){ p.classList.remove('active'); });
-        infoCards.forEach(function(c){ c.classList.remove('active'); });
+        infoCards.forEach(function(c){
+          c.classList.remove('active');
+          c.classList.remove('expanded');
+        });
 
         pill.classList.add('active');
         if (targetCard) targetCard.classList.add('active');
       }
+
+      var toggle = document.getElementById('toggle-hoc-tap');
+      var hint = document.getElementById('quote-hint');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      if (hint) hint.textContent = '▼ Bấm vào khung vàng để mở chi tiết & 3 sơ đồ';
     });
+  });
+})();
+
+// --- THU GỌN / MỞ RỘNG KHUNG VÀNG "KHÔNG GIAN HỌC TẬP MỞ" ---
+(function(){
+  var card = document.getElementById('info-hoc-tap');
+  var toggle = document.getElementById('toggle-hoc-tap');
+  var hint = document.getElementById('quote-hint');
+  if(!card || !toggle) return;
+
+  function toggleExpand(){
+    var isOpen = card.classList.toggle('expanded');
+    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if(hint){
+      hint.textContent = isOpen ? '▲ Thu gọn' : '▼ Bấm vào khung vàng để mở chi tiết & 3 sơ đồ';
+    }
+  }
+
+  toggle.addEventListener('click', toggleExpand);
+  toggle.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      toggleExpand();
+    }
   });
 })();
 
@@ -485,7 +721,7 @@ var i18nData = {
     book_now: "Trải Nghiệm Ngay",
     hero_title: "BẮC LỆ - SACRED ECHO: KẾT NỐI VĂN HÓA – KIẾN TẠO TRẢI NGHIỆM",
     hero_desc: "Hệ sinh thái du lịch cộng đồng xanh & bảo tồn di sản văn hóa phi vật thể tại Đền Mẫu Bắc Lệ (xã Tân Thành, Công viên Địa chất toàn cầu UNESCO Lạng Sơn). Chuyển đổi từ du lịch tâm linh thuần túy sang không gian tương tác \"sống cùng di sản\".",
-    tag_1: "Di Sản Sống & Tín Ngưỡng", tag_2: "Thuyết Minh Số Mã QR", tag_3: "Gift Box & Food Box Bản Địa",
+    tag_1: "Di Sản Sống & Tín Ngưỡng", tag_2: "Thuyết Minh Số Mã QR", tag_3: "Gift Box & Food Box Bản Địa", tag_4: "Không Gian Học Tập Mở Đa Thế Hệ",
     tour_title: "Trải Nghiệm \"Một Ngày Ở Bắc Lệ\" & Tour Di Sản",
     tour_sub: "Mô hình du lịch sinh thái xanh, kết nối giáo dục liên môn & chăm sóc sức khỏe thảo dược",
     day1_title: "Hoạt Động 1: Văn Hóa & Di Sản Sống",
@@ -528,15 +764,16 @@ var i18nData = {
     survey_post_desc: "Dành cho du khách đã tham gia tour/workshop. Hãy chia sẻ cảm nhận để admin hoàn thiện hơn nhé!",
     btn_survey_post: "Làm Khảo Sát Sau",
     fab_hint: "Click vào để chat",
+    fab_greet: "Chào bạn, mình là admin nè! Bấm chat thử nha 👋",
     bot_name: "Trợ Lý Bắc Lệ Sacred Echo", bot_sub: "Kết nối văn hóa – Kiến tạo trải nghiệm",
-    btn_send: "Gửi", placeholder: "Hỏi gì cứ tự nhiên nhắn admin nha...",
-    default_chips: ['Đường đi Bắc Lệ 🗺️', 'Workshop di sản 🎶', 'Gift Box QR 📦', 'Liên hệ Fanpage FB 📞']
+    btn_send: "Gửi", placeholder: "Hỏi gì cứ tự nhiên nhắn mình nha...",
+    default_chips: ['Đường đi Bắc Lệ 🗺️', 'Workshop di sản 🎶', 'Gift Box QR 📦', 'Liên hệ Fanpage FB 📞', 'Không gian học tập mở', 'Khảo sát trước 📋', 'Khảo sát sau ⭐']
   },
   en: {
     book_now: "Experience Now",
-    hero_title: "BAC LE - SACRED ECHO: CONNECTING CULTURES – CREATING EXPERIENCES",
+    hero_title: "BAC LỆ - SACRED ECHO: CONNECTING CULTURES – CREATING EXPERIENCES",
     hero_desc: "A green community tourism ecosystem & intangible cultural heritage preservation at Bac Le Temple (Tan Thanh Commune, UNESCO Global Geopark Lang Son). Transforming traditional pilgrimage into interactive 'living with heritage' experiences.",
-    tag_1: "Living Heritage & Worship", tag_2: "Multilingual QR Audio Guide", tag_3: "Local Gift Box & Food Box",
+    tag_1: "Living Heritage & Worship", tag_2: "Multilingual QR Audio Guide", tag_3: "Local Gift Box & Food Box", tag_4: "Multi-Generational Open Learning Space",
     tour_title: "'One Day in Bac Le' & Heritage Tour Experience",
     tour_sub: "Green eco-tourism model combining interdisciplinary education & herbal wellness care",
     day1_title: "Activity 1: Living Heritage & Culture",
@@ -573,15 +810,16 @@ var i18nData = {
     q10: "What is the social impact and sustainability?",
     a10: "Preserving and bringing Then singing and Chau Van into daily community life; Generating stable jobs and income for artisans and Tan Thanh farmers; Transforming educational methods and fostering youth entrepreneurship.",
     survey_pre_title: "📋 Pre-Experience Survey",
-    survey_pre_desc: "For visitors planning a visit. Helps admin understand your preferences and offer the best hospitality!",
+    survey_pre_desc: "For visitors planning a visit. Helps me understand your preferences and offer the best hospitality!",
     btn_survey_pre: "Take Pre-Survey",
     survey_post_title: "⭐ Post-Experience Survey",
-    survey_post_desc: "For visitors who have completed the tour/workshop. Share your feedback to help admin improve!",
+    survey_post_desc: "For visitors who have completed the tour/workshop. Share your feedback to help me improve!",
     btn_survey_post: "Take Post-Survey",
     fab_hint: "Click to chat",
+    fab_greet: "Hi! I'm the admin here. Click to chat 👋",
     bot_name: "Bac Le Sacred Echo Assistant", bot_sub: "Connecting Cultures – Creating Experiences",
-    btn_send: "Send", placeholder: "Feel free to message admin...",
-    default_chips: ['Đường đi Bắc Lệ 🗺️', 'Workshop di sản 🎶', 'Gift Box QR 📦', 'Liên hệ Fanpage FB 📞']
+    btn_send: "Send", placeholder: "Feel free to message me...",
+    default_chips: ['Directions to Bac Le 🗺️', 'Heritage Workshop 🎶', 'QR Gift Box 📦', 'Contact Fanpage FB 📞', 'Open learning space', 'Pre survey 📋', 'Post survey ⭐']
   }
 };
 
@@ -601,6 +839,8 @@ function setLanguage(lang) {
 
   var fabHint = document.getElementById('fab-hint');
   if (fabHint && data.fab_hint) fabHint.textContent = data.fab_hint;
+  var fabGreet = document.getElementById('fab-greet');
+  if (fabGreet && data.fab_greet) fabGreet.textContent = data.fab_greet;
   document.getElementById('ci').placeholder = data.placeholder;
   document.getElementById('lang-text').textContent = lang === 'vi' ? 'EN' : 'VN';
   
@@ -661,7 +901,7 @@ var albumData = {
     {
       url: "https://i.ibb.co/QzbHP7J/huu1285-000413-178-073036.webp",
       title: "Không Gian Kiến Trúc Cổ Kính Đền Bắc Lệ (Ảnh 2/3)",
-      desc: "Không gian đền giữ trọn nét cổ kính thuần Việt, tâm linh, hài hòa cùng không gian Công viên Địa chất toàn cầu UNESCO Lạng Sơn."
+      desc: "Khuôn viên đền giữ trọn nét cổ kính thuần Việt, hài hòa cùng không gian Công viên Địa chất toàn cầu UNESCO Lạng Sơn."
     },
     {
       url: "https://i.ibb.co/XxLfK1SC/images-2.jpg",
@@ -672,7 +912,7 @@ var albumData = {
   chau_van: [
     {
       url: "https://i.ibb.co/VYp6xxPB/Nghi-L-R-c-R-Trong-i-n-G.png",
-      title: "Nghệ Thuật Chầu Văn (Ảnh 1/3)",
+      title: "Nghệ Thuật Hát Chầu Văn - Hát Then (Ảnh 1/3)",
       desc: "Tín ngưỡng thờ Mẫu Tam phủ của người Việt được UNESCO công nhận là Di sản văn hóa phi vật thể đại diện của nhân loại."
     },
     {
@@ -825,30 +1065,63 @@ var albumData = {
 
 // --- CHATBOT THÔNG MINH ---
 (function(){
-  var fab=document.getElementById('fab'),chat=document.getElementById('chat'),cl=document.getElementById('cl'),cf=document.getElementById('cf'),ci=document.getElementById('ci'),cx=document.getElementById('cx'),cs=document.getElementById('cs');
+  var fab=document.getElementById('fab'),fabGreet=document.getElementById('fab-greet'),chat=document.getElementById('chat'),cl=document.getElementById('cl'),cf=document.getElementById('cf'),ci=document.getElementById('ci'),cx=document.getElementById('cx'),cs=document.getElementById('cs');
   var greeted = false;
   var isTyping = false;
+  var chipLang = 'vi';
+  var autoGreetShown = false;
+  var greetShowTimer = null;
+  var greetHideTimer = null;
 
   var userSession = {
     step: 'IDLE',
     groupType: null,
-    productChoice: null
+    topic: null,
+    origin: null,
+    vehicle: null,
+    date: null
   };
+
+  function hideGreetingBubble() {
+    if (greetShowTimer) { clearTimeout(greetShowTimer); greetShowTimer = null; }
+    if (greetHideTimer) { clearTimeout(greetHideTimer); greetHideTimer = null; }
+    if (fabGreet) fabGreet.classList.remove('show');
+  }
+
+  function scheduleGreetingBubble() {
+    if (autoGreetShown || !fabGreet || !chat.hidden) return;
+    greetShowTimer = setTimeout(function(){
+      if (!chat.hidden || autoGreetShown) return;
+      autoGreetShown = true;
+      fabGreet.textContent = i18nData[currentLang].fab_greet;
+      fabGreet.classList.add('show');
+      greetHideTimer = setTimeout(function(){
+        fabGreet.classList.remove('show');
+      }, 5000);
+    }, 1200);
+  }
 
   function getRandom(arr) {
     return arr[Math.floor(Math.random() * arr.length)];
   }
 
-  function removeAccents(str) {
+  function normalizeText(str) {
     if (!str) return '';
     return str
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[\u1E00-\u1EFF]/g, '')
+      .toLowerCase()
+      .replace(/đ/g, 'd')
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^\w\s]/gi, '')
-      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
       .trim();
+  }
+
+  function hasAny(text, list) {
+    for (var i = 0; i < list.length; i++) {
+      if ((' ' + text + ' ').indexOf(' ' + list[i] + ' ') !== -1) return true;
+    }
+    return false;
   }
 
   function addMsg(role, text) {
@@ -909,6 +1182,7 @@ var albumData = {
     if(!index) index = 0;
     if (index === 0) {
       isTyping = true;
+      chipLang = currentLang;
       ci.disabled = true;
       cs.disabled = true;
     }
@@ -924,8 +1198,30 @@ var albumData = {
       ci.disabled = false;
       cs.disabled = false;
       ci.focus();
-      if(nextChips) renderChips(nextChips);
+      if(nextChips) renderChips(chipLang === currentLang ? nextChips : i18nData[currentLang].default_chips);
     }
+  }
+
+  // Gom các nhãn chip cùng chủ đề về một khóa chung
+  var CHIP_GROUPS = [
+    ['survey', /khao sat|survey|feedback/],
+    ['school', /hoc sinh|truong hoc|students|school/],
+    ['std', /tieu chuan|standard/],
+    ['premium', /cao cap|premium/],
+    ['qr', /ma qr|qr audio|qr guide/],
+    ['gift', /gift box|food box|qua tang|mua qua/],
+    ['price', /bao gia|gia ve|gia ca|quote|price/],
+    ['route', /chi duong|duong di|directions/],
+    ['workshop', /workshop/],
+    ['contact', /lien he|fanpage|contact/],
+    ['plan', /lich trinh|1 day plan/],
+    ['parking', /do xe|parking/]
+  ];
+  var lastExclude = []; // chủ đề bot vừa trả lời
+  function chipKey(label) {
+    var n = normalizeText(label);
+    for (var i = 0; i < CHIP_GROUPS.length; i++) if (CHIP_GROUPS[i][1].test(n)) return CHIP_GROUPS[i][0];
+    return n;
   }
 
   function renderChips(chipList) {
@@ -934,15 +1230,22 @@ var albumData = {
 
     if(!chipList || chipList.length === 0) return;
 
+    var seen = {};
+    lastExclude.forEach(function(k){ if(k) seen[k] = true; });
+    function fresh(q){ var k = chipKey(q); if (seen[k]) return false; seen[k] = true; return true; }
+    var list = chipList.filter(fresh);
+    if (list.length < 2) list = list.concat(i18nData[currentLang].default_chips.filter(fresh)).slice(0, 4);
+    if (!list.length) return;
+
     var chips = document.createElement('div');
     chips.className = 'chips';
 
-    chipList.forEach(function(q){
+    list.forEach(function(q){
       var b = document.createElement('button');
       b.type = 'button';
       b.textContent = q;
       b.onclick = function(){
-        var textToSend = q.replace(/[\u{1F300}-\u{1F9FF}]|[\u{2600}-\u{26FF}]|[\u{2700}-\u{27BF}]|[\u{FE00}-\u{FE0F}]/gu, '').trim();
+        var textToSend = q.replace(/[\u2190-\u2BFF\uFE00-\uFE0F\u200D]|[\uD83C-\uD83E][\uDC00-\uDFFF]/g, '').replace(/\s+/g, ' ').trim();
         handleSend(textToSend);
       };
       chips.appendChild(b);
@@ -951,189 +1254,1484 @@ var albumData = {
     cl.scrollTop = cl.scrollHeight;
   }
 
+  // ===== BỘ NÃO MỞ RỘNG: nhiều chủ đề + nhớ ngữ cảnh =====
+  var ctx = userSession; // một nguồn trạng thái duy nhất
+  var DEST = 'Đền Bắc Lệ, Tân Thành, Lạng Sơn';
+  var PAGE = "<a href='https://web.facebook.com/share/19a5dty6Vb/' target='_blank' rel='noopener noreferrer'><b>Fanpage Bắc Lệ Sacred Echo</b></a>";
+  function has(t, list){ return list.split('|').some(function(k){ return (' '+t+' ').indexOf(' '+k+' ') !== -1; }); }
+
+  var PLACES = 'Hà Nội|TP. Lạng Sơn|Lạng Sơn|Bắc Ninh|Bắc Giang|Thái Nguyên|Bắc Kạn|Cao Bằng|Quảng Ninh|Tuyên Quang|Hà Giang|Lào Cai|Yên Bái|Lai Châu|Điện Biên|Sơn La|Phú Thọ|Hòa Bình|Vĩnh Phúc|Hải Phòng|Hải Dương|Hưng Yên|Thái Bình|Hà Nam|Nam Định|Ninh Bình|Thanh Hóa|Nghệ An|Hà Tĩnh|Quảng Bình|Quảng Trị|Thừa Thiên Huế|Đà Nẵng|Quảng Nam|Quảng Ngãi|Bình Định|Phú Yên|Khánh Hòa|Ninh Thuận|Bình Thuận|Kon Tum|Gia Lai|Đắk Lắk|Đắk Nông|Lâm Đồng|Bình Phước|Tây Ninh|Bình Dương|Đồng Nai|Bà Rịa - Vũng Tàu|Hồ Chí Minh|Long An|Tiền Giang|Bến Tre|Vĩnh Long|Trà Vinh|Đồng Tháp|An Giang|Kiên Giang|Cần Thơ|Hậu Giang|Sóc Trăng|Bạc Liêu|Cà Mau|Nội Bài|Gia Lâm|Mỹ Đình|Hữu Lũng|Chi Lăng|Đồng Đăng'.split('|');
+  var VEH = {'xe may':['xe máy','two-wheeler'], 'o to|oto|xe hoi|tu lai':['ô tô','driving'], 'xe khach|xe bus|xe buyt':['xe khách','transit'], 'tau|tau hoa|duong sat|train':['tàu hỏa','transit']};
+  VEH['motorbike|motorcycle']=VEH['xe may']; VEH['car|driving']=VEH['o to|oto|xe hoi|tu lai']; VEH['bus|coach']=VEH['xe khach|xe bus|xe buyt'];
+
+  function route(){
+    var o = ctx.origin, v = ctx.vehicle;
+    if (currentLang === 'en') {
+      if (!o) return ['Where are you starting from? For example Hanoi, Bac Ninh, Hai Phong or Lang Son City.'];
+      var from = o === 'Hà Nội' ? 'Hanoi' : o === 'TP. Lạng Sơn' ? 'Lang Son City' : normalizeText(o).replace(/\b\w/g, function(c){ return c.toUpperCase(); });
+      var en = [o === 'Hà Nội' ? '🚘 From Hanoi it is about 100–110 km: take QL1A or the CT01 expressway, turn into Tan Thanh Commune, then drive about 10 km.' : o === 'TP. Lạng Sơn' ? '🚗 From Lang Son City it is about 45 km: head south on QL1A and follow signs to Tan Thanh / Bac Le Temple.' : '🧭 From ' + from + ', check the map below for the live route. The last leg turns off QL1A into Tan Thanh Commune.'];
+      if (v && v[0] === 'xe máy') en.push('🏍️ By motorbike: wear a helmet, stay off the expressway (use QL1A) and bring a raincoat.');
+      if (v && v[0] === 'xe khách') en.push('🚌 By coach: take a QL1A service, get off at the Tan Thanh turn-off and continue about 10 km. Confirm with the operator first.');
+      if (v && v[0] === 'tàu hỏa') en.push('🚆 By train: check stops and times with Vietnam Railways, then take a local ride to the temple.');
+      en.push("🗺️ <a href='https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(o) + '&destination=' + encodeURIComponent(DEST) + '&travelmode=' + (v ? v[1] : 'driving') + "' target='_blank' rel='noopener noreferrer'><b>Open directions in Google Maps</b></a>");
+      return en;
+    }
+    if(!o) return ['Bạn xuất phát từ đâu ạ? Ví dụ: Hà Nội, Bắc Ninh, Hải Phòng, TP. Lạng Sơn… để mình chỉ đường sát nhất.'];
+    var out = [];
+    if(o==='Hà Nội') out.push('🚘 Từ Hà Nội khoảng 100–110km: đi QL1A hoặc cao tốc Hà Nội – Lạng Sơn (CT01), tới lối rẽ vào xã Tân Thành rồi đi thêm khoảng 10km là tới Đền.');
+    else if(o==='TP. Lạng Sơn') out.push('🚗 Từ TP. Lạng Sơn khoảng 45km: xuôi QL1A về phía Nam, rẽ theo biển chỉ dẫn Tân Thành / Đền Bắc Lệ.');
+    else routeRegion(o, out);
+    if(v && v[0]==='xe máy') out.push('🏍️ Đi xe máy nhớ đội mũ bảo hiểm, không đi vào cao tốc (chọn QL1A), mang áo mưa và đổ đầy xăng.');
+    if(v && v[0]==='xe khách') out.push('🚌 Đi xe khách tuyến chạy QL1A, xuống ở lối rẽ xã Tân Thành rồi đi tiếp khoảng 10km. Nhớ hỏi nhà xe trước.');
+    if(v && v[0]==='tàu hỏa') out.push('🚆 Đi tàu thì bạn kiểm tra ga dừng và giờ chạy với ngành đường sắt, rồi bắt xe tiếp vào Đền.');
+    var url = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(o) + '&destination=' + encodeURIComponent(DEST) + '&travelmode=' + (v ? v[1] : 'driving');
+    out.push("🗺️ <a href='" + url + "' target='_blank' rel='noopener noreferrer'><b>Mở chỉ đường từ " + o + " trên Google Maps</b></a>");
+    return out;
+  }
+
+  // [mã, từ khóa (không dấu), các câu trả lời, gợi ý tiếp]
+  var KB = [
+    ['tour','tour|co gi vui|choi gi|co gi hay|co gi choi|hoat dong',['Tour "Một Ngày Ở Bắc Lệ" có 2 phần nè 🎒\n1️⃣ Văn hóa: lễ Đền, làm nhạc cụ, thử hát Then, đàn Tính, Sli, múa Sư tử mèo, Chầu Văn, ăn đặc sản.\n2️⃣ Sinh thái và sức khỏe: thăm vùng OCOP, tắm lá người Dao, gội đầu dưỡng sinh, ngâm chân thảo dược, mua Gift Box.','Vui nhiều lắm á 🎉 Bạn được lễ Đền, tự tay làm nhạc cụ, múa Sư tử mèo, rồi đi thăm vùng nông sản OCOP và ngâm chân thảo dược cho đã.','Có 2 mảng cho bạn chọn: mê văn hóa thì đàn Tính, hát Then, Chầu Văn; thích thư giãn thì tắm lá người Dao, gội dưỡng sinh 🌿'],'Đăng ký Workshop|Giá vé|Chỉ đường'],
+    ['parking','do xe|dau xe|bai xe|gui xe',['Đền có bãi đỗ rộng cho xe máy, ô tô và xe khách ạ.','Bạn yên tâm, xe đoàn cũng vào đỗ thuận tiện.'],'Chỉ đường|Nên đi lúc nào'],
+    ['festival','le hoi|ngay hoi|chinh hoi',['Lễ hội Đền Bắc Lệ thường tổ chức khoảng ngày 18–20 tháng 9 âm lịch. Dịp này rất đông, bạn nên đi sớm và xác nhận lịch năm nay qua Fanpage.'],'Chỉ đường|Đi lễ cần chuẩn bị gì'],
+    ['time','mo cua|dong cua|may gio|gio nao|khi nao|thang may|mua nao|thoi diem',['Đi buổi sáng sẽ mát và thong thả hơn; cuối tuần, đầu năm và mùa lễ hội thường đông.','Giờ mở cửa cụ thể mình chưa có thông tin chính thức, bạn hỏi giúp qua '+PAGE+' nhé.'],'Lễ hội ngày nào|Thời tiết thế nào'],
+    ['history','lich su|tho ai|tho vi nao|su tich|nguon goc|tin nguong|den mau',['Đền Bắc Lệ là nơi thờ Mẫu Thượng Ngàn, gắn với tín ngưỡng thờ Mẫu của người Việt.','Không gian Đền còn là nơi giao thoa với văn hóa Tày – Nùng: hát Then, đàn Tính, hát Chầu Văn.'],'Lễ hội ngày nào|Hát Then là gì'],
+    ['dress','mac gi|trang phuc|an mac|quan ao',['Vào đền nên mặc kín đáo, lịch sự, tránh váy ngắn và áo hở vai. Đi giày dép dễ tháo sẽ tiện hơn.'],'Quy tắc đi lễ|Workshop di sản'],
+    ['offer','le vat|sam le|cung gi|chuan bi gi|di le',['Lễ vật tùy tâm: hương, hoa, quả sạch là đủ. Không cần cầu kỳ, hạn chế đốt nhiều vàng mã.'],'Quy tắc đi lễ|Mặc gì khi đi đền'],
+    ['rule','quy tac|luu y|kieng|noi quy|chup anh|quay phim',['Giữ yên lặng nơi thờ tự, không chạm vào đồ thờ, bỏ rác đúng chỗ. Chụp ảnh trong cung thờ thì xin phép trước ạ.'],'Mặc gì khi đi đền|Lịch trình 1 ngày'],
+    ['weather','thoi tiet|troi mua|co mua|nang khong|lanh khong',['Mình không xem được thời tiết trực tiếp. Mùa hè miền núi hay có mưa rào, mùa đông khá lạnh, bạn xem dự báo trước 1–2 ngày nhé.'],'Nên đi lúc nào|Chỉ đường'],
+    ['food','an gi|mon ngon|am thuc|quan an|an uong',['Đến Lạng Sơn nên thử vịt quay, lợn quay, khâu nhục, bánh áp chao; mùa hè thu có na Chi Lăng.'],'Mua quà gì|Lịch trình 1 ngày'],
+    ['stay','o lai|nha nghi|khach san|homestay|ngu lai|qua dem',['Mình chưa có danh sách lưu trú đã xác minh. Bạn thử tìm trên Google Maps khu vực xã Tân Thành, gần Đền Mẫu Bắc Lệ và THPT Tân Thành, hoặc hỏi '+PAGE+'.'],'Ăn gì ngon|Chỉ đường'],
+    ['plan','lich trinh|1 ngay|mot ngay|ke hoach',['Gợi ý 1 ngày: sáng đi và dâng hương ➔ trưa ăn đặc sản ➔ chiều làm workshop đàn Tính, chụp ảnh trang phục Tày – Nùng ➔ mua quà rồi về.'],'Workshop di sản|Chỉ đường'],
+    ['then','hat then|dan tinh|chau van|mua su tu',['Then là loại hình diễn xướng của người Tày, Nùng, thường đi cùng đàn Tính. Chầu Văn gắn với nghi lễ thờ Mẫu. Ở workshop bạn được nghe và thử thực hành.'],'Đăng ký Workshop|Lịch sử Đền'],
+    ['kids','tre em|em be|con nho|nguoi gia|ong ba|nguoi lon tuoi',['Trẻ em và người lớn tuổi đi được ạ. Nên mang nước, mũ, thuốc cá nhân, chia chặng nghỉ và để ý các bậc thềm.'],'Lịch trình 1 ngày|Bãi đỗ xe'],
+    ['fee','ve vao|gia ve|hoc phi|phi tham gia|gia workshop|workshop bao nhieu|mat phi',['Giá vé và phí workshop mình chưa công bố ở đây. Bạn nhắn số người và ngày đi tới '+PAGE+' để được báo giá chính xác.'],'Workshop di sản|Gift Box QR'],
+    ['book','dat lich|dat cho|dat tour|dang ky|dat mua|mua o dau',['Bạn nhắn '+PAGE+' kèm: họ tên, số người, ngày dự kiến và nhu cầu (workshop hay Gift Box).'],'Giá vé|Lịch trình 1 ngày'],
+    ['std','tieu chuan',['Gói Tiêu Chuẩn 150.000–180.000đ: túi thơm thảo mộc, móc khóa búp bê Tày Nùng, hũ đặc sản và thẻ QR.'],'Gói cao cấp|Đặt mua'],
+    ['premium','cao cap',['Gói Cao Cấp 250.000–350.000đ: đàn Tính mini, hộp nông sản OCOP, khăn thêu thổ cẩm và thẻ QR.'],'Gói tiêu chuẩn|Đặt mua'],
+    ['bot','ban la ai|ten gi|la nguoi|robot|chatbot',['Mình là trợ lý tự động của dự án Bắc Lệ Sacred Echo, không phải người thật. Mình giúp về đường đi, đi lễ, workshop và quà tặng.'],'Chỉ đường|Lịch trình 1 ngày'],
+    ['bye','tam biet|bye|hen gap lai',['Chúc bạn thượng lộ bình an, hẹn gặp ở Đền Bắc Lệ! 🌿'],''],
+    ['sad','te qua|chan qua|khong hieu|tra loi sai',['Xin lỗi bạn, mình trả lời chưa đúng ý. Bạn hỏi ngắn gọn một ý, hoặc nhắn '+PAGE+' để người phụ trách hỗ trợ.'],'Chỉ đường|Lịch trình 1 ngày']
+  ];
+  var OPEN = ['Dạ vâng ạ. ','Vâng ạ! ','Mình xin chia sẻ nhé. ','Câu này nhiều người hỏi lắm ạ. ','Dạ có ngay. ','Được ạ! '];
+
+  // Thêm cách diễn đạt cho từng chủ đề (cùng thông tin, khác giọng)
+  var ALT = {
+    parking:['Có chỗ đỗ nhé! 🅿️ Xe máy, ô tô, xe khách đều vào được.','Chuyện gửi xe không lo đâu ạ, bãi của Đền khá rộng.'],
+    festival:['Muốn xem hội thì canh khoảng 18–20/9 âm lịch nha 🎉 Đông vui lắm, nhớ đi sớm và hỏi lại lịch năm nay.','Mùa hội thường rơi vào khoảng 18 đến 20 tháng 9 âm lịch. Bạn xác nhận qua Fanpage trước khi đi cho chắc ạ.'],
+    time:['Mẹo nhỏ: đi buổi sáng, tránh cuối tuần thì đỡ đông hơn nhiều ☀️ Giờ mở cửa cụ thể bạn hỏi '+PAGE+' giúp mình.','Thích yên tĩnh thì chọn ngày thường, thích không khí nhộn nhịp thì đi đầu năm hoặc mùa lễ hội ạ.'],
+    history:['Nói ngắn gọn thì đây là nơi thờ Mẫu Thượng Ngàn 🌿, một phần của tín ngưỡng thờ Mẫu người Việt.','Đền gắn với Mẫu Thượng Ngàn, và cũng là nơi bạn gặp sắc màu văn hóa Tày – Nùng qua Then, đàn Tính.'],
+    dress:['Cứ gọn gàng, kín đáo là đẹp ạ 👕 Tránh đồ quá ngắn khi vào lễ.','Gợi ý: áo có tay, quần hoặc váy dài, giày dễ cởi. Vừa thoải mái vừa trang nghiêm.'],
+    offer:['Đừng lo sắm nhiều ạ, chút hương hoa quả sạch cùng lòng thành là được 🙏','Lễ đơn giản thôi: hoa tươi, quả, hương. Hạn chế vàng mã cho sạch không gian đền.'],
+    rule:['Vài điều nhỏ nha: nói khẽ, không sờ đồ thờ, hỏi trước khi chụp trong cung thờ, rác bỏ đúng chỗ 🤫','Vào đền mình nhẹ nhàng, trang nghiêm; muốn chụp ảnh nơi thờ tự thì xin phép trước ạ.'],
+    weather:['Trời miền núi hay đổi lắm ☔ Bạn xem dự báo sát ngày đi, mang sẵn áo mưa hoặc áo ấm theo mùa.','Mình không xem được dự báo trực tiếp, nhưng nhắc nhỏ: hè coi chừng mưa rào, đông nhớ mặc ấm.'],
+    food:['Nghe đến ăn là vui rồi 😋 Vịt quay, lợn quay, khâu nhục, bánh áp chao đều đáng thử.','Đặc sản gợi ý: khâu nhục béo mềm, vịt quay thơm, bánh áp chao nóng giòn; đúng mùa thì thêm na Chi Lăng.'],
+    stay:['Muốn ngủ lại thì bạn tìm trên Google Maps quanh Đền Mẫu Bắc Lệ (xã Tân Thành), nhớ đọc đánh giá trước nhé 🛏️','Phần lưu trú mình chưa có nơi nào đã kiểm chứng để giới thiệu, bạn hỏi thêm '+PAGE+' ạ.'],
+    plan:['Đi một ngày là vừa đẹp: sáng lễ Đền, trưa ăn đặc sản, chiều chơi workshop rồi mua quà về 🎒','Lịch nhẹ nhàng cho bạn: dâng hương buổi sáng, nghỉ trưa, chiều thử đàn Tính và mặc đồ Tày – Nùng chụp ảnh.'],
+    then:['Đàn Tính và hát Then là tiếng lòng của người Tày, Nùng 🎶 Còn Chầu Văn gắn với nghi lễ thờ Mẫu.','Cứ hình dung: Then đi với đàn Tính, Chầu Văn đi với thờ Mẫu. Đến workshop bạn được thử tận tay.'],
+    kids:['Cả nhà đi được ạ 👨‍👩‍👧 Nhớ mang mũ, nước, thuốc cá nhân và để mắt các bậc thềm.','Có trẻ nhỏ hay ông bà thì đi chậm, nghỉ giữa chặng, chọn giờ mát là ổn.'],
+    fee:['Phần giá vé, phí workshop mình chưa có số chính thức 😅 Bạn hỏi '+PAGE+' nhé.','Để có giá chuẩn, bạn gửi số người và ngày đi cho '+PAGE+' ạ.'],
+    book:['Đặt dễ lắm ạ ✍️ Nhắn '+PAGE+' họ tên, số người, ngày đi và bạn cần workshop hay quà.','Bạn gửi thông tin (tên, số người, ngày, nhu cầu) qua '+PAGE+' là được sắp xếp.'],
+    std:['Gói Tiêu Chuẩn (150–180k) nhỏ xinh: túi thơm, móc khóa búp bê Tày Nùng, hũ đặc sản, thẻ QR 📦'],
+    premium:['Gói Cao Cấp (250–350k) hợp làm quà biếu: đàn Tính mini, nông sản OCOP, khăn thêu, thẻ QR ✨'],
+    bot:['Mình là chatbot của dự án, không phải người thật đâu ạ 🤖 Hỏi đường hay hỏi lễ mình đều hỗ trợ.'],
+    bye:['Tạm biệt nha, đi đường cẩn thận! 👋','Cảm ơn bạn đã ghé trò chuyện, chúc một ngày an lành 🍀'],
+    sad:['Ôi, mình xin lỗi 🥲 Bạn thử hỏi từng ý một, hoặc nhắn '+PAGE+' nhé.']
+  };
+  var lastPick = {};
+  // Chọn ngẫu nhiên, không lặp lại câu vừa dùng
+  function pick(key, list){
+    var pool = list.filter(function(x){ return x !== lastPick[key]; });
+    var v = getRandom(pool.length ? pool : list);
+    lastPick[key] = v; return v;
+  }
+  var CLOSE = ['Bạn cần hỏi thêm gì không ạ?','Còn thắc mắc gì cứ nhắn mình nha 😊','Bạn đi mấy người, để mình gợi ý thêm?','Mình kể tiếp chuyện khác nhé?'];
+
+  // ===== TRÒ CHUYỆN: nhiều cách đáp cho mỗi ý, câu hỏi nối tiếp theo đúng ý =====
+  // {id, k: từ khóa, say: câu đáp, ask: câu hỏi nối tiếp}
+  var CHAT = [
+    {"id":"c0","k":["cam on","thank","thanks","tks","camon"],"say":["Hihi không có chi nè 🥰","Được giúp bạn là mình vui rồi!","Ơn nghĩa gì đâu, cần gì cứ hú mình nha 😄","Dạ không có gì ạ, chúc bạn một ngày thật xinh 🌸","Bạn lịch sự ghê, mình thích đó 💚","Có gì đâu, ghé Bắc Lệ chơi là mình vui lắm rồi!","Không có gì đâu ạ, cần gì cứ hỏi tiếp nha 😊","Cảm ơn bạn đã hỏi nè 💚"],"ask":["Trước khi đi bạn còn băn khoăn gì cứ hỏi mình thoải mái nha, hỏi mấy câu cũng được luôn 😊","Bạn đang tính đi một mình, đi với gia đình hay hội bạn thân nè?","Còn thắc mắc gì nữa không bạn?"]},
+    {"id":"c1","k":["nghe hay","hay day","hay qua","hay the","hay ghe","hap dan","thu vi","tuyet","great","nice","cool"],"say":["Đúng không! Đến tận nơi còn mê hơn á 😍","Hihi, mình kể chưa hết đâu, còn nhiều cái hay lắm!","Nghe bạn khen mà mát lòng ghê 🌿","Chuẩn luôn, nhất là lúc tự tay gảy thử đàn Tính 🎶","Vậy rủ thêm hội bạn đi cùng cho vui nha!","Bạn có gu đó nha 😎","Vậy là bạn thích Bắc Lệ rồi đó 😍","Hay thì rủ bạn bè đi cùng nha!"],"ask":["Nếu rảnh ghé Đền Mẫu Bắc Lệ (xã Tân Thành) trải nghiệm thực tế thì còn thích mê hơn nữa 🌿 Bạn muốn mình chỉ đường, kể về workshop hay bộ quà QR nè?","Mình kể thêm cho nghe nha: bạn thích phần văn hóa Then, đàn Tính hay phần thư giãn thảo dược hơn? 🎶","Bạn muốn mình gợi ý thêm gì không?"]},
+    {"id":"c2","k":["dep qua","dep the","xinh"],"say":["Đẹp lắm đúng không 📸 Bạn kéo xem album ảnh trên trang nữa nha.","Mặc đồ Tày – Nùng chụp ở đây là lên hình xịn luôn ✨","Ngoài đời còn có không khí nữa, ảnh chưa tả hết đâu!"],"ask":["Bạn đến nhớ chụp thật nhiều kỷ niệm nha, đồ Tày – Nùng lên ảnh cưng lắm 📸 Bạn định đi dịp nào đó?","Bạn thích chụp cảnh đền hay chụp với trang phục dân tộc hơn nè? 😄"]},
+    {"id":"c3","k":["ok","oke","okay","oki","okie","duoc roi","uki","nhat tri","dong y"],"say":["Oke nha 👌","Chốt đơn tinh thần luôn 😄","Được rồi nè, bạn muốn xem tiếp gì không?","Okie bạn iu, mình vẫn ở đây nha!","Tuyệt, vậy mình đi tiếp nhé 🚀","Được luôn! Mình chờ câu tiếp theo của bạn nè 👌"],"ask":["Bạn cứ thong thả nha, muốn biết thêm về đường đi, đồ ăn hay quà tặng thì mình kể liền 💚","Mà bạn dự định ghé Bắc Lệ dịp nào chưa nè? Mình gợi ý cho hợp.","Bạn muốn xem tiếp gì nào?"]},
+    {"id":"c4","k":["haha","hihi","hehe","kkk","keke","lol"],"say":["Cười tươi vậy là mình vui lây rồi 😆","Haha, nói chuyện với bạn vui ghê!","Hihi 🤭 Hỏi tiếp đi, mình đang hứng nè.","Cười nhiều cho trẻ lâu nha bạn 😄","Hihi, bạn vui là mình vui 😄"],"ask":["Nói chuyện vui vậy là mình thích lắm á. Bạn đang tò mò điều gì về Bắc Lệ nhất nè?","Đến nơi chắc còn cười nhiều hơn, nhất là lúc tập múa Sư tử mèo 🦁","Có gì muốn hỏi thêm không bạn?"]},
+    {"id":"c5","k":["xin chao","chao","hello","hi","hey","alo","chao ban"],"say":["Chào bạn nha 👋 Hôm nay muốn khám phá gì ở Bắc Lệ nè?","Hí, mình đây! Bạn hỏi đường, hỏi tour hay hỏi quà đều được.","Chào bạn iu 🌾 Đang tính đi chơi đâu đúng không?","Alo alo, mình nghe nè 😄","Chào bạn! Hôm nay bạn muốn đi chơi kiểu nào nè? 🌿","Hi bạn 👋 Mình đang rảnh, hỏi gì cũng được nha.","Chào buổi nha bạn 🌾 Bạn định ghé Bắc Lệ hay chỉ tám chuyện thôi?"],"ask":["Mình là trợ lý tự động của Bắc Lệ Sacred Echo, rất vui được làm quen với bạn 🌾 Bạn cứ hỏi tự nhiên như nói chuyện với bạn bè nha.","Bạn muốn nghe về tour, đường đi hay đồ ăn ngon trước nè?","Bạn muốn hỏi về đường đi, workshop hay bộ quà QR trước nè?","Dự định đi ngày nào vậy? Mình gợi ý cho hợp nha.","Muốn xem tour có gì hay chỉ đường thì nói mình nghe nha."]},
+    {"id":"c6","k":["khoe khong","the nao roi","dao nay"],"say":["Mình là chatbot nên lúc nào cũng đầy pin 🔋 Còn bạn thì sao?","Mình ổn áp nha! Bạn hôm nay thế nào?"],"ask":["Chúc bạn hôm nay thật nhiều năng lượng nha ☀️ Đang tính kiếm chỗ đổi gió phải không nè?","Có gì vui cứ kể mình nghe với, rồi mình rủ bạn đi Bắc Lệ 😄"]},
+    {"id":"c7","k":["an com chua","an chua"],"say":["Mình không ăn được, nhưng nhắc tới vịt quay Lạng Sơn là muốn thử ghê 😋 Bạn ăn chưa đó?","Bạn hỏi thăm dễ thương ghê 🥰 Nhớ ăn đúng bữa nha!"],"ask":["Lên Lạng Sơn là phải thử vịt quay, khâu nhục, bánh áp chao đó nha. Bạn thích ăn món nào nhất?","Bạn là team thích ăn ngon hay team thích ngắm cảnh nè? 😋"]},
+    {"id":"c8","k":["ngu ngon","di ngu"],"say":["Ngủ ngon nha 🌙 Mơ thấy chuyến đi vui luôn!","Chúc bạn ngủ thật ngon, mai rảnh ghé nói chuyện tiếp 💤"],"ask":["Khi nào rảnh quay lại, mình kể tiếp chuyện Bắc Lệ cho nghe 🌙","Mình luôn ở đây, mai cần hỏi gì cứ nhắn nha."]},
+    {"id":"c9","k":["buon","met","stress","ap luc"],"say":["Thương bạn nè 🫂 Nghỉ một chút đi. Khi nào muốn đổi gió, một ngày ở nơi nhiều cây xanh cũng đáng thử đó.","Nghe bạn mệt mình cũng xót. Kể mình nghe nếu muốn nha.","Mình nghe bạn nè 🫂 Nếu muốn kể thêm, cứ nói nha."],"ask":["Bạn không cần phải vội đâu, cứ chăm sóc bản thân trước nha 💚","Mong ngày mai của bạn nhẹ nhàng hơn 🌸","Bạn muốn mình kể chuyện gì vui cho đổi gió không?"]},
+    {"id":"c10","k":["muon di","thich qua","hao huc","se di","di thoi","dinh di","dinh di duoc"],"say":["Yeah! Mình háo hức theo luôn 🎉 Bạn đi từ đâu để mình chỉ đường?","Đi thôi! Rủ thêm người thân cho vui nha, mình lo phần gợi ý."],"ask":["Bạn kể mình nghe đi cùng ai và đi ngày nào, mình phụ bạn lên lịch thật vui nha 🎒","Chuyến đi vui nhất là khi chuẩn bị kỹ, mình giúp bạn một tay nè!"]},
+    {"id":"c11","k":["xa qua","xa the"],"say":["Hơi xa xíu nhưng đáng đó 😄 Đi sớm, nghỉ giữa đường là khỏe re.","Xa mà vui thì vẫn đi được nha! Bạn đi từ đâu nè?"],"ask":["Bạn cho mình biết xuất phát từ đâu nha, mình gửi link bản đồ cho tiện 🗺️","Đi đông người thì đường xa cũng hóa vui đó, bạn đi mấy người nè?"]},
+    {"id":"c12","k":["dat qua","dat the","mac qua"],"say":["Mình hiểu nè 😅 Bạn có thể bắt đầu với Gói Tiêu Chuẩn 150–180k cho nhẹ ví.","Không sao đâu, đi lễ và ngắm cảnh cốt ở cái tâm, chọn vừa túi là được 💚"],"ask":["Bạn muốn biết chi phí cụ thể cho đoàn mình thì nhắn Fanpage để được tư vấn kỹ hơn nha.","Đến chơi vui là chính, bạn cứ chọn theo ý mình thôi nè 😊"]},
+    {"id":"c13","k":["de sau","suy nghi da","tinh sau","chua biet"],"say":["Không vội đâu nè, bạn cứ từ từ nghĩ 🌿","Oke, khi nào quyết thì mình hỗ trợ liền!"],"ask":["Lúc nào muốn đi cứ quay lại hỏi mình nha, mình vẫn nhiệt tình như thường 😄","Trong lúc nghĩ, bạn kéo xem album ảnh trên trang cho có cảm hứng nha 📸"]},
+    {"id":"c14","k":["that khong","that a","that ha","chac khong"],"say":["Mình nói theo thông tin mình có nha. Việc quan trọng như giá hay lịch thì bạn xác nhận lại qua "+PAGE+" cho chắc 👍"],"ask":["Fanpage có người thật hỗ trợ, bạn hỏi ở đó là yên tâm nhất nha 💚","Cẩn thận vậy là đúng đó bạn, đi đâu cũng nên hỏi kỹ 👍"]},
+    {"id":"c15","k":["de thuong","cute","gioi qua","thong minh","yeu"],"say":["Ui ngại quá à 🙈","Bạn khen vậy mình cố gắng thêm 200% luôn!","Hihi bạn cũng dễ thương lắm đó 💚"],"ask":["Được trò chuyện với người dễ thương như bạn là niềm vui của mình đó 🥰","Khen nữa là mình kể hết bí kíp du lịch Bắc Lệ luôn á!"]},
+    {"id":"c16","k":["ngao","ngu the","ngu qua","do ngu","dm","vcl","chan the"],"say":["Huhu mình xin lỗi nha 🥲 Mình còn ngố, bạn hỏi lại ngắn gọn giúp mình với.","Ối, mình trả lời trật rồi. Bạn nói lại giúp mình, hoặc nhắn Fanpage để được hỗ trợ kỹ hơn nha!","Bạn bực là đúng á, lỗi mình. Cho mình thêm cơ hội nha 🙏"],"ask":["Câu nào mình trả lời chưa tới, bạn liên hệ "+PAGE+" để được giải đáp chi tiết nha, người thật sẽ hỗ trợ bạn tận tình.","Để khỏi mất thời gian của bạn, bạn nhắn "+PAGE+" giúp mình nha, các bạn admin trả lời kỹ hơn mình nhiều 🌿"]},
+    {"id":"c17","k":["xin loi","sorry"],"say":["Ơ có gì đâu mà xin lỗi nè 🤗","Không sao hết á, mình hỏi tiếp chuyện vui nha!"],"ask":["Mình vui vì bạn vẫn kiên nhẫn nói chuyện với mình nè 🥰","Bạn cứ hỏi tiếp thoải mái nha, không có gì phải ngại hết."]},
+    {"id":"c18","k":["so beo","so map","giam can"],"say":["Đi chơi thì cứ vui trước đã, về nhà tính sau nha 😂","Ăn vừa đủ là đẹp, không cần tự làm khó mình đâu."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c19","k":["so cay","khong an cay"],"say":["Nhớ dặn quán trước để giảm ớt cho đỡ cháy lưỡi nha 🌶️","Không ăn cay được thì chọn món nhẹ nhàng, vẫn ngon hết sảy."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c20","k":["dang doi","doi bung","doi qua"],"say":["Tín hiệu cầu cứu dạ dày đã được tiếp nhận 🍜","Kiếm gì lót dạ liền đi bạn, chứ đói là dễ cáu lắm."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c21","k":["bot doi ha","doi chua","gian ha"],"say":["Bot không biết dỗi đâu, chỉ hơi lag nhẹ nếu bạn hỏi 3 ý liền một lúc thôi 😂","Hết dỗi rồi nè, cần hỏi gì cứ nhắn tiếp nha!"],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c22","k":["ke chuyen cuoi","cuoi di","hai huoc"],"say":["Hôm qua mình hỏi Đàn Tính có biết hát không, nó bảo: 'Tùy người gảy, đừng gảy trật nhịp là được' 🎶😂","Chuyện cười của bot hơi nhạt nhưng được cái không tính phí."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c23","k":["boc que","xem boi","van may"],"say":["Quẻ hôm nay: Đi đường nhớ mang áo mưa, gặp người dễ thương thì cười một cái cho hên ✨","Không bói toán đâu nha, nhưng chúc bạn hôm nay suôn sẻ hết nấc!"],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c24","k":["di tre","tre gio","muon gio"],"say":["Đi trễ chút thì dồn lịch lại cho gọn, quan trọng là vẫn giữ được sự chỉn chu 🙂","Lỡ trễ thì nhắn trước cho đoàn hoặc Fanpage để dễ xoay xở nha."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c25","k":["di 2 nguoi","cap doi","hen ho"],"say":["Đi 2 người thì chill cực, vừa chụp ảnh vừa dạo quanh cho thoải mái 💑","Nhớ canh giờ đẹp để lên hình cho lung linh nha."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c26","k":["di hoi ban","nhom ban","dong nguoi"],"say":["Đi hội bạn thì vui khỏi nói, nhớ chốt kèo ăn uống trước cho khỏi tranh luận 😂","Đông người thì chia nhau giữ đồ và hẹn điểm tập trung rõ ràng nha."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c27","k":["so mua","troi sap mua"],"say":["Mây kéo tới thì mặc áo mưa hoặc trú tạm rồi đi tiếp, đừng cố chạy mưa nha ☔","Có áo mưa gấp gọn trong balo là tự tin hẳn."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c28","k":["nong qua","oi buc"],"say":["Trời oi thì kiếm chỗ râm mát, uống nước cho đủ rồi hẵng đi tiếp ☀️","Đi sớm buổi sáng sẽ mát hơn nhiều đó."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c29","k":["lanh qua","ret qua"],"say":["Gió núi mà thổi thì nhớ khoác thêm áo ấm, đừng để nhiễm lạnh nha 🧥","Đồ ấm gọn nhẹ luôn là chân ái mùa lạnh."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c30","k":["co nha ve sinh","wc"],"say":["Khu vực tham quan có điểm sinh hoạt chung, bạn hỏi chỉ dẫn tại chỗ cho nhanh nha 🚻","Đi cùng đoàn thì tranh thủ nghỉ giải lao theo chặng."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c31","k":["mang theo gi","can chuan bi"],"say":["Giấy tờ tùy thân, nước uống, sạc dự phòng và trang phục lịch sự là đủ gọn 🎒","Thêm chiếc áo khoác mỏng nữa là cân mọi thời tiết."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c32","k":["co dong khong","dong nguoi khong"],"say":["Cuối tuần và mùa lễ hội thường đông hơn ngày thường nhiều 👥","Thích yên tĩnh thì ưu tiên đi sớm hoặc ngày thường."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c33","k":["cho thue do","thue trang phuc"],"say":["Có trải nghiệm trang phục truyền thống để chụp ảnh, nhớ hỏi rõ size và quy định giữ gìn nha 👘","Mặc lên nhìn khác hẳn luôn đó."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c34","k":["ngam chan","goi dau","tam la"],"say":["Mấy dịch vụ thư giãn này hợp nhất sau lúc đi bộ nhiều 🌿","Nhớ báo trước nếu da nhạy cảm hoặc dễ kích ứng."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c35","k":["qr code","quet qr"],"say":["Quét mã QR để xem thuyết minh/tư liệu nhanh trên điện thoại 📱","Nhớ cấp quyền camera cho trình duyệt nếu lần đầu quét."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c36","k":["tieng anh","english"],"say":["Yes, we support both Vietnamese and English here 🌍","Switch with the EN/VN button anytime!"],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c37","k":["bot may tuoi","bao nhieu tuoi"],"say":["Bot sinh ra cùng dự án, tuổi thì tính theo phiên bản code thôi 🎂","Trẻ mãi không già là có thật."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c38","k":["bot co nguoi yeu chua","co crush chua"],"say":["Bot chỉ biết thương mỗi... dữ liệu Bắc Lệ thôi 😂","Hỏi chuyện tour tiếp đi bạn ơi."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c39","k":["noi ngan thoi","tom tat"],"say":["Tóm gọn: Đền Bắc Lệ (Tân Thành) – có lễ, có workshop, có quà QR, đi sớm cho mát ✅","Cần mở rộng ý nào thì gọi tên mình."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c40","k":["noi dai hon","ke them"],"say":["Để mình kể thêm mấy chi tiết nhỏ cho chuyến đi đỡ bỡ ngỡ nha 📖","Bạn đang tò mò phần nào nhất?"],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c41","k":["choi game","do vui"],"say":["Đố nhẹ: Nhạc cụ nào hay đi cùng hát Then của người Tày – Nùng? (Gợi ý: Tính...) 🎶","Trả lời xong nhớ quay lại hỏi tour nha."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c42","k":["chuc mung","gioi thiet"],"say":["Cảm ơn bạn đã cổ vũ tụi mình nha 🎉","Có góp ý gì cho trang cứ nhắn thẳng luôn."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c43","k":["khong biet hoi gi","goi y cau hoi"],"say":["Thử hỏi: 'Đường đi từ Hà Nội', 'Workshop có gì', hoặc 'Gift Box QR' nha 🤔","Hoặc cứ nhắn đúng điều bạn đang băn khoăn."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c44","k":["xem lai","lai tu dau"],"say":["Muốn xem lại từ đầu thì bấm chip hoặc gõ 'đổi ý' để reset ngữ cảnh nha 🔄","Rất sẵn sàng hỗ trợ lại."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c45","k":["tre nho","quay khoc"],"say":["Có bé nhỏ thì ưu tiên điểm bằng phẳng và chia nhỏ thời gian nghỉ 👶","Mang theo đồ ăn vặt quen thuộc của bé."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c46","k":["nguoi lon tuoi","di bo nhieu"],"say":["Đi cùng ông bà thì chọn cung đường nhẹ, tránh chen chúc giờ cao điểm 🧓","Nhớ mang thuốc cá nhân nếu cần."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c47","k":["gia ca","dat hay re"],"say":["Mức giá chia theo gói nên dễ chọn, cần báo giá chuẩn thì nhắn Fanpage nha 💳","Chốt theo nhu cầu thật là tiết kiệm nhất."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c48","k":["thanh toan","quet ma"],"say":["Hình thức thanh toán cụ thể bạn xác nhận trực tiếp khi đặt để tránh nhầm lẫn 📲","Luôn kiểm tra lại thông tin trước khi chuyển."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c49","k":["co huong dan vien","thuyet minh"],"say":["Có phần thuyết minh/tư liệu qua QR và trải nghiệm cùng người bản địa 🎧","Hỏi thêm nếu đoàn cần hỗ trợ riêng."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c50","k":["an sang","cafe"],"say":["Ăn sáng sớm rồi lên đường cho tỉnh táo nha ☕","Nhớ giữ vệ sinh quanh khu vực dừng chân."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c51","k":["say xe","chong mat"],"say":["Hay say xe thì ngồi hàng ghế phù hợp và chuẩn bị sẵn đồ hỗ trợ 🚗","Nghỉ ngắn giữa chặng sẽ đỡ nhiều."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c52","k":["gap mat","hen nhau"],"say":["Hẹn nhau ở cổng/điểm dễ nhận diện cho khỏi tìm lâu 📍","Chốt giờ rõ ràng trước khi đi."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c53","k":["tuyet voi qua","me qua"],"say":["Nghe mê là biết hợp gu rồi đó 😍","Khi nào chốt ngày đi thì hú mình tiếp."],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c54","k":["tam dung","nghi tay"],"say":["Nghỉ tay xíu nha, khi nào cần tra cứu tiếp cứ mở chat lại ✋","Chúc bạn ngày mới vui vẻ!"],"ask":["Bạn đang đi một mình hay đi cùng ai nè?","Thích phần ăn uống hay phần chụp ảnh hơn?"]},
+    {"id":"c55","k":["chao","t hoi helo chua","t hoi sup di","t hoi yo luon","t hoi alo a","t hoi hello ha","t hoi hi khong","t hoi chao ko","t hoi helo k","t hoi sup ki","t hoi yo vo","t hoi alo vay","t hoi hello ne","t hoi hi nha","t hoi chao","cho minh hoi helo chua","cho minh hoi sup di","cho minh hoi yo luon","cho minh hoi alo a","cho minh hoi hello ha","cho minh hoi hi khong","cho minh hoi chao ko","cho minh hoi helo k","cho minh hoi sup ki","cho minh hoi yo vo","cho minh hoi alo vay","cho minh hoi hello ne","cho minh hoi hi nha","cho minh hoi chao","sao helo chua","sao sup di","sao yo luon","sao alo a","sao hello ha","sao hi khong","sao chao ko","sao helo k","sao sup ki","sao yo vo","sao alo vay","sao hello ne","sao hi nha","sao chao","vay helo chua","vay sup di","vay yo luon","vay alo a","vay hello ha","vay hi khong","vay chao ko","vay helo k","vay sup ki","vay yo vo","vay alo vay","vay hello ne","vay hi nha","vay chao","thi helo chua","thi sup di","thi yo luon","thi alo a","thi hello ha","thi hi khong","thi chao ko","thi helo k","thi sup ki","thi yo vo","thi alo vay","thi hello ne","thi hi nha","thi chao","ne helo chua","ne sup di","ne yo luon","ne alo a","ne hello ha","ne hi khong","ne chao ko","ne helo k","ne sup ki","ne yo vo","ne alo vay","ne hello ne","ne hi nha","ne chao","bot oi helo chua","bot oi sup di","bot oi yo luon","bot oi alo a","bot oi hello ha","bot oi hi khong","bot oi chao ko","bot oi helo k","bot oi sup ki","bot oi yo vo","bot oi alo vay","bot oi hello ne","bot oi hi nha","bot oi chao","admin oi helo chua","admin oi sup di","admin oi yo luon","admin oi alo a","admin oi hello ha","admin oi hi khong","admin oi chao ko","admin oi helo k","admin oi sup ki","admin oi yo vo","admin oi alo vay","admin oi hello ne","admin oi hi nha","admin oi chao","cho hoi helo chua","cho hoi sup di","cho hoi yo luon","cho hoi alo a","cho hoi hello ha","cho hoi hi khong","cho hoi chao ko","cho hoi helo k","cho hoi sup ki","cho hoi yo vo","cho hoi alo vay","cho hoi hello ne","cho hoi hi nha","cho hoi chao","helo chua","sup di","yo luon","alo a","hello ha","hi khong","chao ko","helo k","sup ki","yo vo","alo vay","hello ne","hi nha"],"say":["Chào bạn nha! Hôm nay muốn bàn chuyện gì ở Bắc Lệ nè?","Alo alo, mình đây! Hỏi đường, tour hay đồ ăn cứ nhắn thoải mái."],"ask":["Cần hỏi thêm gì cứ nhắn mình nha 😊","Bạn đang đi một mình hay đi cùng team?"]},
+    {"id":"c56","k":["dit","t hoi dm chua","t hoi bruh di","t hoi wtf luon","t hoi me a","t hoi dit ha","t hoi vkl khong","t hoi cl ko","t hoi vcl k","t hoi vl ki","t hoi dm vo","t hoi bruh vay","t hoi wtf ne","t hoi me nha","t hoi dit","cho minh hoi vkl chua","cho minh hoi cl di","cho minh hoi vcl luon","cho minh hoi vl a","cho minh hoi dm ha","cho minh hoi bruh khong","cho minh hoi wtf ko","cho minh hoi me k","cho minh hoi dit ki","cho minh hoi vkl vo","cho minh hoi cl vay","cho minh hoi vcl ne","cho minh hoi vl nha","cho minh hoi dm","sao bruh chua","sao wtf di","sao me luon","sao dit a","sao vkl ha","sao cl khong","sao vcl ko","sao vl k","sao dm ki","sao bruh vo","sao wtf vay","sao me ne","sao dit nha","sao vkl","vay cl chua","vay vcl di","vay vl luon","vay dm a","vay bruh ha","vay wtf khong","vay me ko","vay dit k","vay vkl ki","vay cl vo","vay vcl vay","vay vl ne","vay dm nha","vay bruh","thi wtf chua","thi me di","thi dit luon","thi vkl a","thi cl ha","thi vcl khong","thi vl ko","thi dm k","thi bruh ki","thi wtf vo","thi me vay","thi dit ne","thi vkl nha","thi cl","ne vcl chua","ne vl di","ne dm luon","ne bruh a","ne wtf ha","ne me khong","ne dit ko","ne vkl k","ne cl ki","ne vcl vo","ne vl vay","ne dm ne","ne bruh nha","ne wtf","bot oi me chua","bot oi dit di","bot oi vkl luon","bot oi cl a","bot oi vcl ha","bot oi vl khong","bot oi dm ko","bot oi bruh k","bot oi wtf ki","bot oi me vo","bot oi dit vay","bot oi vkl ne","bot oi cl nha","bot oi vcl","admin oi vl chua","admin oi dm di","admin oi bruh luon","admin oi wtf a","admin oi me ha","admin oi dit khong","admin oi vkl ko","admin oi cl k","admin oi vcl ki","admin oi vl vo","admin oi dm vay","admin oi bruh ne","admin oi wtf nha","admin oi me","cho hoi dit chua","cho hoi vkl di","cho hoi cl luon","cho hoi vcl a","cho hoi vl ha","cho hoi dm khong","cho hoi bruh ko","cho hoi wtf k","cho hoi me ki","cho hoi dit vo","cho hoi vkl vay","cho hoi cl ne","cho hoi vcl nha","cho hoi vl","dm chua","bruh di","wtf luon","me a","dit ha","vkl khong","cl ko","vcl k","vl ki","dm vo","bruh vay","wtf ne","me nha"],"say":["Hihi, bớt nóng xíu nha bạn 😄 Cần mình hỗ trợ gì thì nói thẳng luôn nè.","Nghe là biết đang xả stress rồi 😅 Cứ hỏi tự nhiên, mình không giận đâu."],"ask":["Cần hỏi thêm gì cứ nhắn mình nha 😊","Bạn đang đi một mình hay đi cùng team?"]},
+    {"id":"c57","k":["nan","t hoi ngao nghe chua","t hoi nan di","t hoi chan doi luon","t hoi chan qua a","t hoi chan vl ha","t hoi chan khong","t hoi ngao nghe ko","t hoi nan k","t hoi chan doi ki","t hoi chan qua vo","t hoi chan vl vay","t hoi chan ne","t hoi ngao nghe nha","t hoi nan","cho minh hoi chan doi chua","cho minh hoi chan qua di","cho minh hoi chan vl luon","cho minh hoi chan a","cho minh hoi ngao nghe ha","cho minh hoi nan khong","cho minh hoi chan doi ko","cho minh hoi chan qua k","cho minh hoi chan vl ki","cho minh hoi chan vo","cho minh hoi ngao nghe vay","cho minh hoi nan ne","cho minh hoi chan doi nha","cho minh hoi chan qua","sao chan vl chua","sao chan di","sao ngao nghe luon","sao nan a","sao chan doi ha","sao chan qua khong","sao chan vl ko","sao chan k","sao ngao nghe ki","sao nan vo","sao chan doi vay","sao chan qua ne","sao chan vl nha","sao chan","vay ngao nghe chua","vay nan di","vay chan doi luon","vay chan qua a","vay chan vl ha","vay chan khong","vay ngao nghe ko","vay nan k","vay chan doi ki","vay chan qua vo","vay chan vl vay","vay chan ne","vay ngao nghe nha","vay nan","thi chan doi chua","thi chan qua di","thi chan vl luon","thi chan a","thi ngao nghe ha","thi nan khong","thi chan doi ko","thi chan qua k","thi chan vl ki","thi chan vo","thi ngao nghe vay","thi nan ne","thi chan doi nha","thi chan qua","ne chan vl chua","ne chan di","ne ngao nghe luon","ne nan a","ne chan doi ha","ne chan qua khong","ne chan vl ko","ne chan k","ne ngao nghe ki","ne nan vo","ne chan doi vay","ne chan qua ne","ne chan vl nha","ne chan","bot oi ngao nghe chua","bot oi nan di","bot oi chan doi luon","bot oi chan qua a","bot oi chan vl ha","bot oi chan khong","bot oi ngao nghe ko","bot oi nan k","bot oi chan doi ki","bot oi chan qua vo","bot oi chan vl vay","bot oi chan ne","bot oi ngao nghe nha","bot oi nan","admin oi chan doi chua","admin oi chan qua di","admin oi chan vl luon","admin oi chan a","admin oi ngao nghe ha","admin oi nan khong","admin oi chan doi ko","admin oi chan qua k","admin oi chan vl ki","admin oi chan vo","admin oi ngao nghe vay","admin oi nan ne","admin oi chan doi nha","admin oi chan qua","cho hoi chan vl chua","cho hoi chan di","cho hoi ngao nghe luon","cho hoi nan a","cho hoi chan doi ha","cho hoi chan qua khong","cho hoi chan vl ko","cho hoi chan k","cho hoi ngao nghe ki","cho hoi nan vo","cho hoi chan doi vay","cho hoi chan qua ne","cho hoi chan vl nha","cho hoi chan","ngao nghe chua","nan di","chan doi luon","chan qua a","chan vl ha","chan khong","ngao nghe ko","nan k","chan doi ki","chan qua vo","chan vl vay","chan ne","ngao nghe nha"],"say":["Đổi gió xíu đi bạn 🌿 Làm chuyến Bắc Lệ - Tân Thành hít thở không khí cho nhẹ đầu.","Chán thì nhắn mình chém gió tiếp nha, hoặc xem tour trải nghiệm cho vui."],"ask":["Cần hỏi thêm gì cứ nhắn mình nha 😊","Bạn đang đi một mình hay đi cùng team?"]},
+    {"id":"c58","k":["buon","thi buon ngu ha","thi buon khong","thi le loi ko","thi co don k","thi tam trang ki","thi buon vl vo","thi buon ngu vay","thi buon ne","thi le loi nha","thi co don","ne tam trang chua","ne buon vl di","ne buon ngu luon","ne buon a","ne le loi ha","ne co don khong","ne tam trang ko","ne buon vl k","ne buon ngu ki","ne buon vo","ne le loi vay","ne co don ne","ne tam trang nha","ne buon vl","bot oi buon ngu chua","bot oi buon di","bot oi le loi luon","bot oi co don a","bot oi tam trang ha","bot oi buon vl khong","bot oi buon ngu ko","bot oi buon k","bot oi le loi ki","bot oi co don vo","bot oi tam trang vay","bot oi buon vl ne","bot oi buon ngu nha","bot oi buon","admin oi le loi chua","admin oi co don di","admin oi tam trang luon","admin oi buon vl a","admin oi buon ngu ha","admin oi buon khong","admin oi le loi ko","admin oi co don k","admin oi tam trang ki","admin oi buon vl vo","admin oi buon ngu vay","admin oi buon ne","admin oi le loi nha","admin oi co don","cho hoi tam trang chua","cho hoi buon vl di","cho hoi buon ngu luon","cho hoi buon a","cho hoi le loi ha","cho hoi co don khong","cho hoi tam trang ko","cho hoi buon vl k","cho hoi buon ngu ki","cho hoi buon vo","cho hoi le loi vay","cho hoi co don ne","cho hoi tam trang nha","cho hoi buon vl","buon ngu chua","buon di","le loi luon","co don a","tam trang ha","buon vl khong","buon ngu ko","buon k","le loi ki","co don vo","tam trang vay","buon vl ne","buon ngu nha"],"say":["Buồn thì mở nhạc chill lên, rủ hội bạn đi một vòng cho khuây khỏa nha.","Mình ở đây nghe bạn kể đây, muốn hỏi gì về di sản hay đặc sản cứ nói."],"ask":["Cần hỏi thêm gì cứ nhắn mình nha 😊","Bạn đang đi một mình hay đi cùng team?"]}
+  ];
+  var YES = 'co|u|um|uh|uhm|da|vang|yes|duoc|co chu', NO = 'khong|no|thoi|khong can|khong co';
+  var TEEN = {kh:'khong',k:'khong',ko:'khong',khg:'khong',hok:'khong',dc:'duoc',j:'gi',bn:'bao nhieu',m:'ban',mik:'minh',mk:'minh',ntn:'nhu nao',okk:'ok',vo:'vay',v:'vay',vl:'lam',ki:'thi'};
+  function clean(raw){
+    return normalizeText(raw).replace(/([a-z])\1{2,}/g,'$1').replace(/ii\b/g,'i').split(' ').map(function(w){ return TEEN.hasOwnProperty(w) ? TEEN[w] : w; }).join(' ');
+  }
+  var ASK = ['Bạn còn muốn biết thêm điều gì nữa không nè? Mình sẵn lòng kể tiếp 😊','Bạn định đi cùng ai vậy? Kể mình nghe để gợi ý cho hợp nha 👨‍👩‍👧','Cần biết chi tiết hơn thì bạn nhắn '+PAGE+' nha, admin hỗ trợ tận tình luôn 💚','Hy vọng thông tin này giúp được bạn. Còn thắc mắc gì cứ hỏi thoải mái nha 🌿','Nghe tới đây bạn có thấy muốn đi chưa nè? 😄 Cần gì mình phụ liền!'];
+
+  // Từ khóa khớp theo cụm: cụm dài hơn thắng (nên "xin chào" không bị kéo sang nhóm khác)
+  function talkScore(t, keys){
+    var pad = ' ' + t + ' ', best = 0;
+    for (var i = 0; i < keys.length; i++) if (pad.indexOf(' ' + keys[i] + ' ') !== -1 && keys[i].length > best) best = keys[i].length;
+    return best;
+  }
+  // Chọn câu chưa dùng gần đây, để không lặp lại
+  var recentTalk = [];
+  function pickFresh(id, list){
+    var pool = list.filter(function(x){ return recentTalk.indexOf(id + '|' + x) === -1; });
+    var v = getRandom(pool.length ? pool : list);
+    recentTalk.push(id + '|' + v); if (recentTalk.length > 30) recentTalk.shift();
+    return v;
+  }
+  function smalltalk(t){
+    var words = t.split(' ').length;
+    var menu = ['Tour có gì','Chỉ đường','Ăn gì ngon','Gift Box QR'];
+    if (userSession.step === 'IDLE' && YES.split('|').indexOf(t) !== -1)
+      return {bubbles:[pickFresh('yes',['Okie, bạn muốn nghe về phần nào nè? 😄','Dạ có ngay! Bạn muốn hỏi gì cứ nhắn mình nha.','Tuyệt! Mình kể về tour, đường đi hay quà tặng nhé?'])], chips: menu.slice(0,3)};
+    if (userSession.step === 'IDLE' && NO.split('|').indexOf(t) !== -1)
+      return {bubbles:[pickFresh('no',['Oke không sao nè 🌿 Cần gì cứ nhắn mình.','Vâng ạ, mình ở đây đợi bạn nha 😊','Được thôi! Chúc bạn một ngày vui.'])], chips: menu.slice(0,3)};
+    if (words > 10) return null;
+    var best = null, bs = 0;
+    CHAT.forEach(function(g){ var sc = talkScore(t, g.k); if (sc > bs) { bs = sc; best = g; } });
+    if (!best) return null;
+    return {bubbles:[pickFresh(best.id, best.say), pickFresh(best.id + 'q', best.ask)], chips: menu.slice(0,3)};
+  }
+
+  function brain(raw){
+    var isEn = currentLang === 'en';
+    var t = isEn ? normalizeText(raw) : clean(raw);
+    t = t.replace(/\bhanoi\b/g, 'ha noi');
+    var sorry = has(t,'ngao|tao hoi|minh hoi|toi hoi|y la|khong phai|hoi cai khac|tra loi sai');
+    var place = null;
+    PLACES.forEach(function(p){ if(has(t, normalizeText(p))) place = p; });
+    var PLACE_ALIAS = { 'hue': 'Thừa Thiên Huế', 'sai gon': 'Hồ Chí Minh', 'tp hcm': 'Hồ Chí Minh', 'hcm': 'Hồ Chí Minh', 'tp ho chi minh': 'Hồ Chí Minh', 'lang son': 'TP. Lạng Sơn' };
+    Object.keys(PLACE_ALIAS).forEach(function(k){ if(has(t, k)) place = PLACE_ALIAS[k]; });
+    if(!place && has(t,'lang son') && has(t,'tu|thanh pho|tp')) place = 'TP. Lạng Sơn';
+    var veh = null;
+    Object.keys(VEH).forEach(function(k){ if(has(t,k)) veh = VEH[k]; });
+    var hits = KB.filter(function(r){ return has(t, r[1]); }).slice(0,2);
+    var wantRoute = has(t,'directions|how to get|how far|duong di|chi duong|di the nao|di nhu nao|di sao|bao xa|bao nhieu km|may km|xuat phat|phuong tien|dia chi|o dau|ban do') ||
+      ((place || veh) && (has(t,'tu|di|con|thi sao|from|by|tinh') || ctx.topic==='route') && !hits.length) || (place && !hits.length);
+    if(place) ctx.origin = place;
+    if(veh) ctx.vehicle = veh;
+    if(wantRoute && !hits.some(function(r){ return r[0]==='stay' || r[0]==='book'; })){
+      ctx.topic = 'route'; userSession.step = 'IDLE';
+      var r = route();
+      if(isEn) return {bubbles:r, chips:['By motorbike','By coach','From Lang Son City','Parking']};
+      if(ctx.origin) r.push(pick('trip',['Chúc bạn đi đường thật vui và an toàn nha 🌿 Bạn đi xe gì để mình nhắc thêm cho chu đáo?','Đi nhớ mang nước và nghỉ giữa đường nha 😊 Cần hỏi kỹ hơn thì nhắn '+PAGE+' nè.']));
+      if(ctx.origin) r.unshift(pick('intro',['Dạ, đường đi đây ạ 👇','Có ngay, mình chỉ bạn nhé 🧭','Ok, lên đường thôi 🚗','Mình gợi ý lộ trình như sau:','Đi thế này cho tiện ạ:']));
+      return {bubbles:r, chips:['Đi xe máy','Đi xe khách','Từ TP. Lạng Sơn','Bãi đỗ xe']};
+    }
+    if(!hits.length){
+      var st = isEn ? talkEn(t) : smalltalk(t); if(st) return st;
+      if(ctx.topic && has(t,'them|chi tiet|noi ro|con gi|nua khong')) hits = KB.filter(function(r){ return r[0]===ctx.topic; });
+      if(!hits.length) return null;
+    }
+    ctx.topic = hits[0][0]; userSession.step = 'IDLE';
+    if (isEn) return {bubbles: hits.map(function(r){ return EN[r[0]][1]; }), chips: ['Directions','1-day plan','Gift Box','Group booking']};
+    var bubbles = [];
+    if(sorry){ hits = hits.slice(0,1); bubbles.push(pick('sorry',['Á mình hiểu nhầm ý bạn, xin lỗi nha 🙈','Ui, mình trả lời lệch rồi. Để mình nói lại đúng ý bạn nè:','Lỗi mình lỗi mình 😅'])); }
+    hits.forEach(function(r,i){ bubbles.push((i ? pick('noi',['Thêm nữa: ','Còn về ý kia: ','À, ']) : (Math.random()<0.5 ? pick('open',OPEN) : '')) + pick(r[0], r[2].concat(ALT[r[0]]||[]))); });
+    if(hits[0][0]!=='bye' && hits[0][0]!=='sad') bubbles.push(pick('ask',ASK));
+    var chips = hits[0][3] ? hits[0][3].split('|') : [];
+    return {bubbles:bubbles, chips:chips};
+  }
+
+  // ===== TIẾNG ANH CHO KB: [từ khóa, câu trả lời] =====
+  var FP = "<a href='https://web.facebook.com/share/19a5dty6Vb/' target='_blank' rel='noopener noreferrer'><b>Fanpage Bắc Lệ Sacred Echo</b></a>";
+  var EN = {
+    tour:['things to do|what to do','"One Day in Bac Le" has two parts: living heritage (temple visit, instrument crafting, Then singing, Tinh lute, Cat-Lion dance, Chau Van, local food) and eco-wellness (OCOP produce spots, Dao herbal bath, foot soak, Gift Boxes).'],
+    parking:['parking|park','🅿️ There is parking for motorbikes, cars and tour coaches.'],
+    festival:['festival','🎉 The temple festival is usually around the 18th–20th of the 9th lunar month. It gets very crowded, so arrive early and confirm this year’s dates on the Fanpage.'],
+    time:['opening|hours|when|best time','Mornings are cooler and calmer. We have no official opening hours yet, so please ask on '+FP+'.'],
+    history:['history|worship|origin','Bac Le Temple is a Mother Goddess worship site, closely linked with Tay – Nung culture such as Then singing and the Tinh lute.'],
+    dress:['wear|dress|clothes','Dress modestly: covered shoulders, long trousers or skirt, and shoes that slip off easily.'],
+    offer:['offering|offerings','Simple offerings are enough: incense, flowers and fresh fruit. Please limit votive paper.'],
+    rule:['rule|rules|etiquette|photo|photos','Keep quiet in worship areas, do not touch ritual objects, ask before taking photos inside and bin your litter.'],
+    weather:['weather|rain','I cannot check live weather. Expect summer showers and cold winters, and check the forecast 1–2 days ahead.'],
+    food:['food|eat','Try Lang Son roast duck, roast pork, khau nhuc and banh ap chao.'],
+    stay:['stay|hotel|overnight|accommodation','We have no verified lodging list yet. Search Google Maps around Tan Thanh Commune, near Bac Le Temple and Tan Thanh High School, or ask '+FP+'.'],
+    plan:['plan|itinerary|1 day|one day|schedule','A one-day idea: temple visit in the morning, local lunch, heritage workshop in the afternoon, then gifts before heading home.'],
+    then:['then singing|tinh lute|chau van|lion dance','Then is a performance art of the Tay and Nung people, usually with the Tinh lute. Chau Van belongs to Mother Goddess rituals.'],
+    kids:['children|kids|elderly','Children and older visitors can come. Bring water, hats and medicine, rest often and watch the steps.'],
+    fee:['fee|ticket|how much|cost','Ticket and workshop fees are not published yet. Send your group size and date to '+FP+' for a quote.'],
+    book:['book|booking|register|buy','Message '+FP+' with your name, group size, date and what you need.'],
+    std:['standard','Standard Set (150,000–180,000 VND): herbal sachet, Tay – Nung doll keychain, local specialty jar and QR card.'],
+    premium:['premium','Premium Set (250,000–350,000 VND): mini Tinh lute, OCOP produce box, brocade item and QR card.'],
+    bot:['who are you|are you human','I am the project’s automated assistant, not a person.'],
+    bye:['goodbye|see you','Safe travels, see you at Bac Le Temple! 🌿'],
+    sad:['wrong answer|not helpful','Sorry about that. Please ask one thing at a time, or message '+FP+'.']
+  };
+  KB.forEach(function(r){ if(EN[r[0]]) r[1] += '|' + EN[r[0]][0]; });
+  var TALK_EN = [
+    ['thank|thanks|tks|ty','You are very welcome! 😊|Happy to help anytime! 💚|No problem at all, enjoy your trip! 🌿'],
+    ['hello|hi|hey|alo','Hello! 👋 What would you like to know about Bac Le?|Hi there! Ask me about routes, workshops, or QR Gift Boxes.'],
+    ['great|nice|cool|awesome|beautiful|love it','Glad you like it! 🌿 It is even better in person.|Awesome! Bring friends along if you can.'],
+    ['ok|okay|got it|yes|sure|alright','Great! What shall we look at next?|Got it! Anything else you want to check?'],
+    ['no|no thanks|maybe later','No worries at all! I am right here if you need me.|Take your time, come back whenever you are ready.'],
+    ['tired|stressed|sad|exhausted','Sorry to hear that. Take a short break first 💚|Hope things get lighter soon. A calm day in nature can help.'],
+    ['far|too far|long way','It is a bit of a drive, so starting early helps.|Take a rest stop along the way and it feels much easier.'],
+    ['expensive|costly|pricey','You can start with the Standard Set (150–180k VND) or just enjoy the visit.'],
+    ['haha|hehe|lol|lmao','Haha, glad it made you smile! 😄'],
+    ['sorry|my bad','No worries at all! What would you like to ask next?'],
+    ['bye|goodbye|see you','Safe travels, see you at Bac Le Temple! 🌿|Take care and have a wonderful trip!'],
+    ['what to eat|hungry|food ideas','When in Lang Son, local specialties are always a fun stop 😋|Ask the spot ahead if you need mild or vegetarian options.'],
+    ['bored|tell a joke|joke','Why did the travel plan bring a notebook? So the memories wouldn\'t slip away 😄|Short and harmless!'],
+    ['late|running late','No stress—adjust the order of stops and message ahead if you\'re with a group ⏱️|Safety first.'],
+    ['rain|umbrella','Mountain weather can flip fast, so a light raincoat is always smart ☔|Better to have it and not need it.'],
+    ['photo spots|pictures','Traditional attire and the temple grounds make great photos 📸|Morning or late afternoon light is best.'],
+    ['wifi|weak signal','Signal can dip around hills, so save key details before you head out 📶|Retry the QR scan in a brighter spot.'],
+    ['pack|what to bring','ID, water, power bank, and modest clothes cover most of it 🎒|Add a light layer just in case.'],
+    ['crowded|busy','Weekends and festivals get busy fast 👥|Mornings on weekdays feel much calmer.'],
+    ['souvenir|gifts','Look for neat packaging and a QR story card so it feels meaningful 🎁|Ask about packing for long trips.'],
+    ['budget|price range','Options vary by set—message the Fanpage for exact current quotes 💳|Pick what fits your plan.'],
+    ['vegetarian|vegan','Simple plant-based choices are usually doable, just confirm menus in advance 🥗|Mention group needs early.'],
+    ['kids friendly|family trip','Totally doable with slower pacing, shade breaks, and snacks 👨‍👩‍👧|Watch the steps.'],
+    ['reschedule|change date','If plans shift, let the Fanpage know early so they can adjust 📅|Totally normal.'],
+    ['motion sickness|carsick','Pick a steadier seat and take short breaks if needed 🚗|Hydrate before the ride.'],
+    ['feedback|survey','After your visit, the post-experience survey is the quickest way to share notes ⭐|We read every one.'],
+    ['where to start|suggestions','Try asking about directions, workshops, or QR Gift Boxes 🤔|Or just type what\'s on your mind.'],
+    ['bot age|how old','Old enough to know the route, young enough to stay in beta 😄|Ask away!'],
+    ['short answer|tldr','TL;DR: Bac Le Temple (Tan Thanh), heritage workshops, QR gifts—go early ✅|Ask for any single part.'],
+    ['brb|be right back','Sure thing, I\'ll be right here when you\'re back 👋|Take your time.'],
+    ['awesome trip|excited','Love the energy! Hope you have a smooth, memorable trip ✨|Need route tips?']
+  ];
+  function talkEn(t){
+    if (t.split(' ').length > 6) return null;
+    for (var i=0;i<TALK_EN.length;i++) if (has(t, TALK_EN[i][0])) return {bubbles:[TALK_EN[i][1]], chips:['Directions','Heritage Workshop','Gift Box']};
+    return null;
+  }
+
+  // ===== NHÁNH DỰ ÁN: [từ khóa, VI, EN] =====
+  var PRE = 'https://forms.gle/gBGSanfJTKeCTQzd7', POST = 'https://forms.gle/jdacYTpfHWSFN1Nt8';
+  function link(u, label){ return "<a href='"+u+"' target='_blank' rel='noopener noreferrer'><b>"+label+"</b></a>"; }
+  var TOPICS = [
+    ['hoc tap suot doi|lifelong', '📚 <b>Học tập suốt đời:</b> Học sinh, Nghệ nhân và Người dân cùng học và dạy lẫn nhau, gắn việc học với sinh kế và văn hóa quê hương.', '📚 <b>Lifelong learning:</b> students, artisans and residents learn from each other, linking study with livelihoods and local culture.'],
+    ['clb|cau lac bo|chuyen giao|club|handover', '🔁 <b>CLB chuyển giao:</b> học sinh khóa trước hướng dẫn khóa sau về kỹ năng số, thuyết minh và tổ chức workshop, để mô hình được kế thừa.', '🔁 <b>Transfer club:</b> older students coach newer ones in digital skills, guiding and workshops so the model carries on.'],
+    ['khong gian hoc tap|da the he|learning space|multi generational|open learning', '🌱 <b>Không gian học tập mở đa thế hệ</b> tại Đền Mẫu Bắc Lệ – xã Tân Thành – THPT Tân Thành: Học sinh, Nghệ nhân và Người dân cùng học qua việc làm thật.', '🌱 <b>Open multi-generational learning space</b> linking Bac Le Temple, Tan Thanh Commune and Tan Thanh High School: students, artisans and residents learn by doing.'],
+    ['sinh ke|tac dong|thu nhap|livelihood|livelihoods|impact|income', '🌾 <b>Sinh kế:</b> dự án hướng tới bao tiêu nông sản cho HTX và hộ dân qua Food Box, tạo việc làm cho nghệ nhân và bà con Tân Thành, đồng thời bồi dưỡng kỹ năng số và dịch vụ xanh.', '🌾 <b>Livelihoods:</b> the project aims to buy produce from cooperatives and households for Food Boxes, create work for artisans and residents, and build digital and green-service skills.'],
+    ['quy trinh|dat doan|group booking|booking process|request quote|bao gia', '🚌 <b>Đặt đoàn:</b><br>1. Nhắn '+FP+' tên đơn vị, số người, ngày đi, nhu cầu.<br>2. Thống nhất chương trình và báo giá.<br>3. Xác nhận lại trước ngày đi.<br>4. Sau chuyến đi làm '+link(POST,'khảo sát')+'.', '🚌 <b>Group booking:</b><br>1. Send '+FP+' your organisation, group size, date and needs.<br>2. Agree the programme and quote.<br>3. Reconfirm before the visit.<br>4. Afterwards, take the '+link(POST,'survey')+'.'],
+    ['an toan|noi quy le hoi|safety|safe|crowd', '🦺 <b>An toàn mùa lễ hội:</b> đi theo đoàn, hẹn sẵn điểm tập trung, giữ đồ cá nhân, trông trẻ nhỏ và người già, hạn chế đốt vàng mã, làm theo hướng dẫn của Ban Quản lý di tích.', '🦺 <b>Festival safety:</b> stay with your group, agree a meeting point, watch your belongings, look after children and elders, limit burning and follow temple staff.'],
+    ['nghe nhan|artisan|artisans', '🎶 <b>Nghệ nhân:</b> được hỗ trợ dùng công cụ số, lưu giữ tri thức di sản và làm mới cách truyền nghề.', '🎶 <b>Artisans:</b> get support with digital tools, record heritage knowledge and refresh how they teach it.'],
+    ['nguoi dan|vai tro cong dong|community|residents', '🏡 <b>Người dân/Cộng đồng:</b> học quảng bá số, chuẩn sản xuất, bảo quản và phục vụ du lịch xanh để cải thiện sinh kế.', '🏡 <b>Community:</b> learn digital promotion, production, preservation and green-tourism service to improve livelihoods.'],
+    ['ma qr|qr audio|qr guide|thuyet minh', '📱 Quét mã QR trên sản phẩm và tại điểm di tích để nghe thuyết minh đa ngôn ngữ và xem video di sản.', '📱 Scan the QR codes on products and at heritage spots for multilingual audio guides and videos.']
+  ];
+  function projectTopic(t){
+    for (var i=0;i<TOPICS.length;i++) if (has(t, TOPICS[i][0])) {
+      userSession.step = 'IDLE'; ctx.topic = 'project';
+      return {bubbles:[TOPICS[i][currentLang === 'en' ? 2 : 1]], chips: currentLang === 'en' ? ['Lifelong learning','Transfer club','Group booking','Pre-survey'] : ['Học tập suốt đời','CLB chuyển giao','Quy trình đặt đoàn','Khảo sát']};
+    }
+    return null;
+  }
+
   function processUserInput(userInput) {
-    var rawInput = userInput.trim();
-    var cleanInput = removeAccents(rawInput);
+    var cleanInput = normalizeText(userInput);
     var isEn = currentLang === 'en';
 
-    var isExclamation = 
-      cleanInput.indexOf('hay qua') !== -1 || cleanInput.indexOf('hap dan qua') !== -1 ||
-      cleanInput.indexOf('tuyet voi') !== -1 || cleanInput.indexOf('nghe hay') !== -1 ||
-      cleanInput.indexOf('xin xo') !== -1 || cleanInput.indexOf('dinh qua') !== -1 ||
-      cleanInput.indexOf('great') !== -1 || cleanInput.indexOf('awesome') !== -1;
+    cleanInput = cleanInput.replace(/\bhanoi\b/g, 'ha noi');
 
-    if (isExclamation) {
-      if (isEn) {
-        var exEn = [
-          [
-            "Thank you so much! 😊 Admin puts a lot of love into preserving Bac Le heritage.",
-            "Would you like to explore our Heritage Workshops or test a QR Gift Box sample?"
-          ]
-        ];
-        return { bubbles: getRandom(exEn), chips: ['Directions to Bac Le 🗺️', 'Register Workshop 🎶', 'Buy QR Gift Box 📦', 'Contact Fanpage 💬'] };
-      } else {
-        var exVi = [
-          [
-            "Dạ mình cảm ơn anh/chị nhiều lắm ạ! 🥰 Mình luôn mong muốn mang di sản Đền Bắc Lệ đến gần hơn với du khách theo cách tươi trẻ và sinh động nhất.",
-            "Anh/Chị có muốn tìm hiểu thử xem Workshop làm nhạc cụ hay Chuỗi Gift Box QR độc đáo không ạ?"
-          ],
-          [
-            "Dạ hihi, nghe hấp dẫn lắm đúng không ạ! 🎉 Trực tiếp ghé thăm Đền Mẫu Bắc Lệ (xã Tân Thành) và trải nghiệm mặc trang phục Tày Nùng, nghe hát Then còn tuyệt hơn nữa cơ.",
-            "Anh/Chị có cần mình hướng dẫn chi tiết đường đi từ Hà Nội hay Lạng Sơn không ạ?"
-          ]
-        ];
-        return { bubbles: getRandom(exVi), chips: ['Đường đi Bắc Lệ 🗺️', 'Đăng ký Workshop 🎶', 'Đặt mua Gift Box QR 📦', 'Liên hệ Fanpage 💬'] };
-      }
+    if (has(cleanInput, 'doi y|huy|khong di nua|cancel|never mind|start over')) {
+      userSession.step = 'IDLE'; userSession.groupType = userSession.date = ctx.topic = ctx.origin = ctx.vehicle = null;
+      return {bubbles:[isEn ? 'No problem, let’s start again. What would you like to know?' : 'Dạ không sao, mình bắt đầu lại nhé. Bạn muốn hỏi gì ạ?'], chips:i18nData[currentLang].default_chips};
     }
+    var asksFee = has(cleanInput, 'gia ve|phi|bao nhieu tien|fee|ticket|how much|la gi|what is');
+    var praise = has(cleanInput, 'cam on|thank|thanks|hay qua|hap dan|tuyet voi|nghe hay|great|awesome|nice|cool');
+    var named = PLACES.some(function(p){ return has(cleanInput, normalizeText(p)); }) || Object.keys(VEH).some(function(k){ return has(cleanInput, k); });
+
+    // Đang chờ ngày mà khách đổi nhóm thì quay lại bước chọn nhóm
+    if (userSession.step === 'WAITING_DATE' && has(cleanInput, 'ca nhan|gia dinh|hoc sinh|doan|individual|family|student|school|group')) userSession.step = 'WAITING_GROUP_TYPE';
 
     if (userSession.step === 'WAITING_GROUP_TYPE') {
-      if (cleanInput.indexOf('ca nhan') !== -1 || cleanInput.indexOf('gia dinh') !== -1 || cleanInput.indexOf('1') !== -1 || cleanInput.indexOf('2') !== -1) {
+      if (hasAny(cleanInput, ['ca nhan', 'gia dinh', 'individual', 'family', '1', '2'])) {
         userSession.groupType = 'ca_nhan';
         userSession.step = 'WAITING_DATE';
-        var resp1 = [
-          [
-            "Dạ tuyệt vời quá ạ! Với nhóm cá nhân hoặc gia đình, mình có suất trải nghiệm làm nhạc cụ và khoác lên mình bộ trang phục Tày - Nùng chụp ảnh rất xinh xắn 📸.",
-            "Dự kiến anh/chị định ghé thăm Đền Bắc Lệ vào ngày nào hoặc dịp cuối tuần nào ạ?"
-          ]
-        ];
-        return { bubbles: getRandom(resp1), chips: ['Cuối tuần này', 'Tuần sau', 'Cần tư vấn thời gian'] };
-      } else if (cleanInput.indexOf('hoc sinh') !== -1 || cleanInput.indexOf('truong') !== -1 || cleanInput.indexOf('doan') !== -1) {
+        return {
+          bubbles: isEn
+            ? [
+                "Awesome! For individuals or families, we offer instrument crafting and Tay - Nung traditional costume photo sessions 📸.",
+                "Which day or weekend are you planning to visit Bac Le Temple?"
+              ]
+            : [
+                "Dạ tuyệt vời quá ạ! Với nhóm cá nhân hoặc gia đình, mình có suất trải nghiệm làm nhạc cụ và khoác lên mình bộ trang phục Tày - Nùng chụp ảnh rất xinh xắn 📸.",
+                "Dự kiến bạn định ghé thăm Đền Bắc Lệ vào ngày nào hoặc dịp cuối tuần nào ạ?"
+              ],
+          chips: isEn ? ['This weekend', 'Next week', 'Need schedule advice'] : ['Cuối tuần này', 'Tuần sau', 'Cần tư vấn thời gian']
+        };
+      } else if (hasAny(cleanInput, ['doan du lich', 'du lich', 'tour group'])) {
+        userSession.groupType = 'doan_du_lich';
+        userSession.step = 'WAITING_DATE';
+        return {
+          bubbles: isEn
+            ? ['Great! For tour groups we can combine the temple visit, heritage workshop and local food 🚌.', 'How many guests, and when are you planning to come?']
+            : ['Dạ được ạ! Với khách đoàn du lịch, mình có thể ghép lễ Đền, workshop di sản và ẩm thực địa phương 🚌.', 'Đoàn mình khoảng bao nhiêu người và dự định đi ngày nào ạ?'],
+          chips: isEn ? ['This month', 'Next month', 'Request quote'] : ['Tháng này', 'Tháng sau', 'Liên hệ báo giá chi tiết']
+        };
+      } else if (hasAny(cleanInput, ['hoc sinh', 'truong', 'doan', 'student', 'school', 'group'])) {
         userSession.groupType = 'doan_hoc_sinh';
         userSession.step = 'WAITING_DATE';
         return {
-          bubbles: [
-            "Dạ tuyệt vời ạ! Dự án Bắc Lệ Sacred Echo được thiết kế chuẩn mô hình Giáo dục liên môn (STEM, Lịch sử, Văn hóa) rất thích hợp cho các trường học và đoàn học sinh 🎒.",
-            "Mình sẽ chuẩn bị đầy đủ dụng cụ chế tác và nghệ nhân hướng dẫn riêng cho đoàn. Dự kiến thầy/cô hay nhà trường định tổ chức vào ngày nào ạ?"
-          ],
-          chips: ['Tháng này', 'Tháng sau', 'Liên hệ báo giá chi tiết']
+          bubbles: isEn
+            ? [
+                "Great! Bac Le Sacred Echo is designed around interdisciplinary learning (STEM, History, Culture) for schools and student groups 🎒.",
+                "We prepare full crafting kits and local artisans for your group. When are you planning the trip?"
+              ]
+            : [
+                "Dạ tuyệt vời ạ! Dự án Bắc Lệ Sacred Echo được thiết kế chuẩn mô hình Giáo dục liên môn (STEM, Lịch sử, Văn hóa) rất thích hợp cho các trường học và đoàn học sinh 🎒.",
+                "Mình sẽ chuẩn bị đầy đủ dụng cụ chế tác và nghệ nhân hướng dẫn riêng cho đoàn. Dự kiến thầy cô hay nhà trường định tổ chức vào ngày nào ạ?"
+              ],
+          chips: isEn ? ['This month', 'Next month', 'Request quote'] : ['Tháng này', 'Tháng sau', 'Liên hệ báo giá chi tiết']
         };
       }
     }
 
-    if (userSession.step === 'WAITING_DATE') {
-      userSession.step = 'IDLE';
+    if (userSession.step === 'WAITING_DATE' && /\b(\d{1,2}|ngay|tuan|thang|cuoi tuan|mai|thu|week|weekend|month|tomorrow|day)\b/.test(cleanInput) && !asksFee) {
+      userSession.step = 'IDLE'; userSession.date = userInput;
       return {
-        bubbles: [
-          "Dạ mình đã ghi nhận thông tin dự kiến của anh/chị rồi ạ! 📝",
-          "Để mình chủ động chuẩn bị chu đáo nhất, anh/chị có thể nhắn trực tiếp cho admin qua Fanpage <a href='https://web.facebook.com/share/19a5dty6Vb/' target='_blank'><b>\"Bắc Lệ Sacred Echo\"</b></a> nhé!"
-        ],
-        chips: ['Liên hệ Fanpage 💬', 'Đặt mua Gift Box QR 📦', 'Xem lại Workshop']
+        bubbles: isEn
+          ? [
+              "Noted your planned timing! 📝",
+              "To prepare everything smoothly, please message us directly via <a href='https://web.facebook.com/share/19a5dty6Vb/' target='_blank' rel='noopener noreferrer'><b>\"Bắc Lệ Sacred Echo\" Fanpage</b></a>!"
+            ]
+          : [
+              "Dạ mình đã ghi nhận thông tin dự kiến của bạn rồi ạ! 📝",
+              "Để mình chủ động chuẩn bị chu đáo nhất, bạn có thể nhắn trực tiếp cho mình qua Fanpage <a href='https://web.facebook.com/share/19a5dty6Vb/' target='_blank' rel='noopener noreferrer'><b>\"Bắc Lệ Sacred Echo\"</b></a> nhé!"
+            ],
+        chips: isEn ? ['Contact Fanpage FB 📞', 'QR Gift Box 📦', 'Heritage Workshop 🎶'] : ['Liên hệ Fanpage 💬', 'Đặt mua Gift Box QR 📦', 'Xem lại Workshop']
       };
     }
 
-    var isRouteQuery = 
-      cleanInput.indexOf('duong di') !== -1 || 
-      cleanInput.indexOf('chi duong') !== -1 || 
-      cleanInput.indexOf('di nhu nao') !== -1 || 
-      cleanInput.indexOf('di sao') !== -1 || 
-      cleanInput.indexOf('phuong tien') !== -1 || 
-      cleanInput.indexOf('den bang gi') !== -1 || 
-      cleanInput.indexOf('o dau') !== -1 || 
-      cleanInput.indexOf('dia chi') !== -1 || 
-      cleanInput.indexOf('vi tri') !== -1 || 
-      cleanInput.indexOf('khoang cach') !== -1 || 
-      cleanInput.indexOf('direction') !== -1 || 
-      cleanInput.indexOf('route') !== -1 || 
-      cleanInput.indexOf('how to get') !== -1 || 
-      cleanInput.indexOf('distance') !== -1 || 
-      cleanInput.indexOf('ql1a') !== -1 || 
-      cleanInput.indexOf('xe khach') !== -1 || 
-      cleanInput.indexOf('xe may') !== -1 || 
-      cleanInput.indexOf('o to') !== -1 || 
-      cleanInput.indexOf('ha noi') !== -1 || 
-      cleanInput.indexOf('lang son') !== -1 || 
-      cleanInput.indexOf('bac le') !== -1 || 
-      cleanInput.indexOf('tan thanh') !== -1;
+    var topic = projectTopic(cleanInput);
+    if (topic) return topic;
 
-    if (isRouteQuery) {
+    var isRouteQuery = hasAny(cleanInput, [
+      'duong di', 'chi duong', 'di nhu nao', 'di sao', 'phuong tien', 'den bang gi',
+      'o dau', 'dia chi', 'vi tri', 'khoang cach', 'direction', 'route', 'how to get',
+      'distance', 'where', 'ql1a'
+    ]);
+
+    if (isRouteQuery && !named && !has(cleanInput, 'stay|hotel|o lai|khach san|homestay|nha nghi|overnight|do xe|gui xe|parking')) {
+      ctx.topic = 'route'; userSession.step = 'IDLE';
       if (isEn) {
         return {
           bubbles: [
-            "📍 **Detailed Route Instructions to Bac Le Mother Temple:**",
-            "🏛 **Address:** Bac Le Temple, Tan Thanh Commune, Lang Son Province (inside UNESCO Global Geopark Lang Son).",
-            "🚘 **1. From HANOI (100 - 110 km):** Take QL1A or Hanoi - Lang Son Expressway (CT01) ➔ Turn right at the main junction towards Tan Thanh Commune ➔ Drive 10km straight to the temple.",
-            "🚗 **2. From LANG SON CITY (45 km):** Travel South along QL1A towards Tan Thanh ➔ Turn left into Tan Thanh Commune.",
-            "💡 **Parking:** Spacious parking for motorcycles, cars, and 45-seat buses available!"
+            "📍 <b>Detailed Route Instructions to Bac Le Mother Temple:</b>",
+            "🏛 <b>Address:</b> Bac Le Temple, Tan Thanh Commune, Lang Son Province (UNESCO Global Geopark Lang Son).",
+            "🚘 <b>1. From HANOI (100 - 110 km):</b> Take QL1A or Hanoi - Lang Son Expressway (CT01) ➔ Turn towards Tan Thanh Commune ➔ Drive ~10km to the temple.",
+            "🚗 <b>2. From LANG SON CITY (45 km):</b> Go South along QL1A towards Tan Thanh ➔ Turn left into Tan Thanh Commune.",
+            "💡 <b>Parking:</b> Spacious parking available for motorbikes, cars, and tour buses!"
           ],
-          chips: ['Register Workshop 🎶', 'Contact Fanpage FB 📞', 'Buy QR Gift Box 📦']
+          chips: ['Heritage Workshop 🎶', 'QR Gift Box 📦', 'Contact Fanpage FB 📞']
         };
       } else {
         var routeViVariants = [
           [
-            "📍 **HƯỚNG DẪN ĐƯỜNG ĐI CỰC CHI TIẾT TỚI ĐỀN MẪU BẮC LỆ:**",
-            "🏛 **Địa chỉ di tích:** Đền Bắc Lệ, Xã Tân Thành, Tỉnh Lạng Sơn (Thuộc Công viên Địa chất toàn cầu UNESCO Lạng Sơn).",
-            "🚘 **1. TỪ HÀ NỘI LÊN (Khoảng 100km - 110km):**\n• Xuất phát qua Cầu Thanh Trì ➔ Đi theo Quốc lộ 1A (QL1A) hoặc Cao tốc Hà Nội - Lạng Sơn (CT01).\n• Đến biển chỉ dẫn rẽ vào xã Tân Thành ➔ Đi tiếp khoảng 10km đường nhựa rải nhựa đẹp rợp bóng cây là tới thẳng cổng Đền.",
-            "🚗 **2. TỪ TP. LẠNG SƠN XUÔI VỀ (Khoảng 45km):**\n• Từ trung tâm TP. Lạng Sơn xuôi QL1A về phía Nam ➔ Rẽ trái theo biển chỉ dẫn Tân Thành / Đền Bắc Lệ.",
-            "💡 **Lưu ý bãi đỗ xe:** Bãi đỗ xe Đền rất rộng rãi, xe máy, ô tô 4 chỗ hay xe khách 45 chỗ đều vào tận nơi dễ dàng ạ!"
+            "📍 <b>HƯỚNG DẪN ĐƯỜNG ĐI CỰC CHI TIẾT TỚI ĐỀN MẪU BẮC LỆ:</b>",
+            "🏛 <b>Địa chỉ di tích:</b> Đền Bắc Lệ, Xã Tân Thành, Tỉnh Lạng Sơn (Thuộc Công viên Địa chất toàn cầu UNESCO Lạng Sơn).",
+            "🚘 <b>1. TỪ HÀ NỘI LÊN (Khoảng 100km - 110km):</b>\n• Đi theo Quốc lộ 1A (QL1A) hoặc Cao tốc Hà Nội - Lạng Sơn (CT01).\n• Đến lối rẽ vào xã Tân Thành ➔ Đi tiếp khoảng 10km là tới Đền.",
+            "🚗 <b>2. TỪ TP. LẠNG SƠN XUÔI VỀ (Khoảng 45km):</b>\n• Từ trung tâm TP. Lạng Sơn xuôi QL1A về phía Nam ➔ Rẽ trái theo biển chỉ dẫn Tân Thành / Đền Bắc Lệ.",
+            "💡 <b>Lưu ý bãi đỗ xe:</b> Bãi đỗ xe rộng rãi, xe máy, ô tô hay xe khách đều vào thuận tiện ạ!"
           ],
           [
-            "🗺️ **ĐỂ MÌNH CHỈ ĐƯỜNG CHO BẠN GHÉ ĐỀN BẮC LỆ NHA:**",
-            "📍 **Tọa độ:** Đền Bắc Lệ nằm yên bình tại Xã Tân Thành, Tỉnh Lạng Sơn.",
-            "🚗 **Di chuyển bằng Ô tô/Xe máy:** Bạn chạy dọc theo Quốc Lộ 1A (QL1A). Khi thấy biển báo đường vào Xã Tân Thành thì bạn rẽ vào, đi thêm 10 phút trên đường thảm nhựa siêu êm là tới ngay Đền.",
-            "🚌 **Di chuyển bằng Xe khách:** Bắt các chuyến xe Hà Nội – Lạng Sơn chạy QL1A, bảo bác tài cho xuống lối rẽ Xã Tân Thành rồi đón taxi/xe ôm đi thêm 10km là tới đền nhé!"
+            "🗺️ <b>ĐỂ MÌNH CHỈ ĐƯỜNG CHO BẠN GHÉ ĐỀN BẮC LỆ NHA:</b>",
+            "📍 <b>Tọa độ:</b> Đền Bắc Lệ nằm yên bình tại Xã Tân Thành, Tỉnh Lạng Sơn.",
+            "🚗 <b>Ô tô / Xe máy:</b> Chạy dọc QL1A, rẽ vào đường vào Xã Tân Thành và đi thêm khoảng 10km là tới Đền.",
+            "🚌 <b>Xe khách:</b> Đi tuyến Hà Nội – Lạng Sơn chạy QL1A, xuống ở lối rẽ Xã Tân Thành rồi đi tiếp khoảng 10km nữa là tới nhé!"
           ]
         ];
-        return { bubbles: getRandom(routeViVariants), chips: ['Đăng ký Workshop 🎶', 'Đặt mua Gift Box QR 📦', 'Liên hệ Fanpage FB 📞'] };
+        return { bubbles: getRandom(routeViVariants), chips: isEn ? ['Heritage Workshop 🎶', 'QR Gift Box 📦', 'Contact Fanpage FB 📞'] : ['Đăng ký Workshop 🎶', 'Đặt mua Gift Box QR 📦', 'Liên hệ Fanpage FB 📞'] };
       }
     }
 
-    if (cleanInput.indexOf('workshop') !== -1 || cleanInput.indexOf('nhac cu') !== -1 || cleanInput.indexOf('hat then') !== -1 || cleanInput.indexOf('trai nghiem') !== -1) {
+    if (hasAny(cleanInput, ['workshop', 'nhac cu', 'dan tinh', 'hat then', 'chau van', 'trai nghiem', 'tour', 'activity']) && !asksFee && !praise && !named) {
       userSession.step = 'WAITING_GROUP_TYPE';
-      var workshopVi = [
-        [
-          "Dạ! Workshop di sản của Bắc Lệ Sacred Echo là không gian tương tác **'Sống cùng di sản'** cực kỳ sôi nổi ạ 🎶!",
-          "Khi tham gia workshop, anh/chị sẽ được:\n1️⃣ Tự tay làm & chế tác nhạc cụ Đàn Tính.\n2️⃣ Thử mặc trang phục dân tộc Tày - Nùng rực rỡ.\n3️⃣ Thực hành hát Then, đàn Tính & múa Sư tử mèo.\n4️⃣ Giao lưu hát Chầu Văn thực cảnh cùng nghệ nhân bản địa.",
-          "Anh/Chị định đăng ký tham gia cho cá nhân, gia đình hay đoàn học sinh/du khách vậy ạ?"
-        ]
-      ];
-      return { bubbles: getRandom(workshopVi), chips: ['Cá nhân / Gia đình 👨‍👩‍👧', 'Đoàn học sinh / Trường học 🎒', 'Khách đoàn du lịch 🚌'] };
+      ctx.topic = 'workshop';
+      if (isEn) {
+        return {
+          bubbles: [
+            "🎶 Our heritage workshops bring 'Living with Heritage' to life!",
+            "Visitors can try:\n1️⃣ Crafting traditional Tinh lutes.\n2️⃣ Wearing Tay - Nung ethnic attire.\n3️⃣ Practicing Then singing, Tinh lute & Cat-Lion dance.\n4️⃣ Experiencing Chau Van performances with local artisans.",
+            "Are you registering for an individual/family or a school/tour group?"
+          ],
+          chips: ['Individual / Family 👨‍👩‍👧', 'Students / School 🎒', 'Tour Group 🚌']
+        };
+      }
+      return {
+        bubbles: [
+          "Dạ! Workshop di sản của Bắc Lệ Sacred Echo là không gian tương tác <b>'Sống cùng di sản'</b> cực kỳ sôi nổi ạ 🎶!",
+          "Khi tham gia workshop, bạn sẽ được:\n1️⃣ Tự tay làm & chế tác nhạc cụ Đàn Tính.\n2️⃣ Thử mặc trang phục dân tộc Tày - Nùng.\n3️⃣ Thực hành hát Then, đàn Tính & múa Sư tử mèo.\n4️⃣ Giao lưu hát Chầu Văn thực cảnh cùng nghệ nhân bản địa.",
+          "Bạn định đăng ký tham gia cho cá nhân, gia đình hay đoàn học sinh/du khách vậy ạ?"
+        ],
+        chips: ['Cá nhân / Gia đình 👨‍👩‍👧', 'Đoàn học sinh / Trường học 🎒', 'Khách đoàn du lịch 🚌']
+      };
     }
 
-    if (cleanInput.indexOf('gift box') !== -1 || cleanInput.indexOf('food box') !== -1 || cleanInput.indexOf('qua tang') !== -1 || cleanInput.indexOf('dac san') !== -1) {
-      var giftVi = [
-        [
-          "Dạ bộ sản phẩm Gift Box & Food Box di sản Bắc Lệ tích hợp **Mã QR Thuyết Minh Số** đang có 2 gói thiết kế tinh tế ạ 🎁:",
-          "📦 **Gói Tiêu Chuẩn (150.000 – 180.000 VNĐ):** Túi thơm thảo mộc, móc khóa búp bê Tày Nùng, hũ đặc sản Lạng Sơn & thẻ thuyết minh QR.\n✨ **Gói Cao Cấp (250.000 – 350.000 VNĐ):** Mô hình Đàn Tính mini, hộp nông sản OCOP, khăn thêu thổ cẩm & thẻ QR đặc quyền.",
-          "Anh/Chị muốn tìm hiểu kĩ hơn về Gói Tiêu Chuẩn hay Gói Cao Cấp ạ?"
-        ]
-      ];
-      return { bubbles: getRandom(giftVi), chips: ['Gói Tiêu Chuẩn (150k-180k)', 'Gói Cao Cấp (250k-350k)', 'Tìm hiểu về Mã QR Thuyết Minh'] };
+    if (hasAny(cleanInput, ['gift box', 'food box', 'qua tang', 'dac san', 'qr', 'souvenir', 'product', 'gia qua', 'price']) && !has(cleanInput, 'standard|premium|tieu chuan|cao cap')) {
+      ctx.topic = 'gift';
+      if (isEn) {
+        return {
+          bubbles: [
+            "🎁 Our Heritage Gift Box & Food Box sets come with <b>Multilingual QR Audio Guides</b>:",
+            "📦 <b>Standard Set (150,000 – 180,000 VND):</b> Herbal sachet, Tay-Nung doll keychain, Lang Son specialty jar & QR guide card.\n✨ <b>Premium Set (250,000 – 350,000 VND):</b> Mini Tinh lute model, OCOP agricultural box, brocade item & QR guide card.",
+            "Would you like details on the Standard Set, Premium Set, or QR audio guide?"
+          ],
+          chips: ['Standard Set', 'Premium Set', 'QR Audio Guide']
+        };
+      }
+      return {
+        bubbles: [
+          "Dạ bộ sản phẩm Gift Box & Food Box di sản Bắc Lệ tích hợp <b>Mã QR Thuyết Minh Số</b> đang có 2 gói thiết kế tinh tế ạ 🎁:",
+          "📦 <b>Gói Tiêu Chuẩn (150.000 – 180.000 VNĐ):</b> Túi thơm thảo mộc, móc khóa búp bê Tày Nùng, hũ đặc sản Lạng Sơn & thẻ thuyết minh QR.\n✨ <b>Gói Cao Cấp (250.000 – 350.000 VNĐ):</b> Mô hình Đàn Tính mini, hộp nông sản OCOP, khăn thêu thổ cẩm & thẻ QR đặc quyền.",
+          "Bạn muốn tìm hiểu kĩ hơn về Gói Tiêu Chuẩn hay Gói Cao Cấp ạ?"
+        ],
+        chips: isEn ? ['Standard Set', 'Premium Set', 'QR Audio Guide'] : ['Gói Tiêu Chuẩn (150k-180k)', 'Gói Cao Cấp (250k-350k)', 'Tìm hiểu về Mã QR Thuyết Minh']
+      };
     }
 
-    if (cleanInput.indexOf('lien he') !== -1 || cleanInput.indexOf('fanpage') !== -1 || cleanInput.indexOf('facebook') !== -1 || cleanInput.indexOf('sdt') !== -1) {
-      var contactVi = [
-        [
+    if (hasAny(cleanInput, ['lien he', 'fanpage', 'facebook', 'sdt', 'dien thoai', 'contact', 'page', 'fb'])) {
+      ctx.topic = 'contact';
+      if (isEn) {
+        return {
+          bubbles: [
+            "📞 Official contact details for <b>BẮC LỆ - SACRED ECHO</b>:",
+            "🏫 <b>Team:</b> Bac Le Sacred Echo Admin (Tan Thanh High School, Tan Thanh Commune, Lang Son).\n🌐 <b>Facebook Page:</b> <a href='https://web.facebook.com/share/19a5dty6Vb/' target='_blank' rel='noopener noreferrer'><b>Fanpage Bắc Lệ Sacred Echo</b></a>"
+          ],
+          chips: ['Directions to Bac Le 🗺️', 'Heritage Workshop 🎶', 'QR Gift Box 📦']
+        };
+      }
+      return {
+        bubbles: [
           "Dạ đây là thông tin kết nối chính thức của dự án BẮC LỆ - SACRED ECHO ạ 📞:",
-          "👤 **Đơn vị thực hiện:** Admin dự án Bắc Lệ Sacred Echo (Trường THPT Tân Thành, xã Tân Thành, Lạng Sơn).\n🌐 **Facebook Page:** <a href='https://web.facebook.com/share/19a5dty6Vb/' target='_blank'><b>Fanpage Bắc Lệ Sacred Echo</b></a>\n👩‍🎓 **Đại diện nhóm:** Phùng Diệu Anh (Lớp 12A1)."
-        ]
-      ];
-      return { bubbles: getRandom(contactVi), chips: ['Trải nghiệm ngay 📞', 'Đăng ký Workshop', 'Xem bộ Gift Box QR'] };
+          "👤 <b>Đơn vị thực hiện:</b> Admin dự án Bắc Lệ Sacred Echo (Trường THPT Tân Thành, xã Tân Thành, Lạng Sơn).\n🌐 <b>Facebook Page:</b> <a href='https://web.facebook.com/share/19a5dty6Vb/' target='_blank' rel='noopener noreferrer'><b>Fanpage Bắc Lệ Sacred Echo</b></a>"
+        ],
+        chips: ['Trải nghiệm ngay 📞', 'Đăng ký Workshop', 'Xem bộ Gift Box QR']
+      };
     }
 
-    if (cleanInput.indexOf('xin chao') !== -1 || cleanInput.indexOf('chao') !== -1 || cleanInput.indexOf('hi') !== -1 || cleanInput.indexOf('hello') !== -1) {
-      var greetings = [
-        [
-          "Dạ mình chào anh/chị ạ! 🌾",
-          "Dạ chào bạn! Mình là admin dự án BẮC LỆ - SACRED ECHO (xã Tân Thành, Lạng Sơn) 🌿.",
-          "Anh/Chị muốn tìm hiểu về đường đi, Workshop di sản hay chuỗi Gift Box QR ạ?"
-        ]
-      ];
-      return { bubbles: getRandom(greetings), chips: ['Đường đi Bắc Lệ 🗺️', 'Workshop di sản 🎶', 'Gift Box & Food Box QR 📦', 'Liên hệ Fanpage FB 📞'] };
+    var smart = brain(userInput);
+    if (smart) return smart;
+
+    if (hasAny(cleanInput, ['xin chao', 'chao', 'hi', 'hello', 'hey', 'alo'])) {
+      if (isEn) {
+        return {
+          bubbles: [
+            "Hello! I'm the admin of <b>BAC LỆ - SACRED ECHO</b> (Tan Thanh Commune, Lang Son) 🌿.",
+            "Would you like to check directions, heritage workshops, or QR Gift Boxes?"
+          ],
+          chips: ['Directions to Bac Le 🗺️', 'Heritage Workshop 🎶', 'QR Gift Box 📦', 'Contact Fanpage FB 📞']
+        };
+      }
+      return {
+        bubbles: [
+          "Dạ mình chào bạn ạ! 🌾 Mình là admin dự án BẮC LỆ - SACRED ECHO (xã Tân Thành, Lạng Sơn) 🌿.",
+          "Bạn muốn tìm hiểu về đường đi, Workshop di sản hay chuỗi Gift Box QR ạ?"
+        ],
+        chips: ['Đường đi Bắc Lệ 🗺️', 'Workshop di sản 🎶', 'Gift Box & Food Box QR 📦', 'Liên hệ Fanpage FB 📞']
+      };
     }
 
+    if (isEn) {
+      return {
+        bubbles: [
+          "Got your message! 😊 I can help best with directions to Bac Le, heritage workshops, QR Gift Boxes, or our Fanpage.",
+          "Pick a quick topic below or message <a href='https://web.facebook.com/share/19a5dty6Vb/' target='_blank' rel='noopener noreferrer'><b>\"Bắc Lệ Sacred Echo\"</b></a> directly!"
+        ],
+        chips: ['Directions to Bac Le 🗺️', 'Heritage Workshop 🎶', 'QR Gift Box 📦', 'Contact Fanpage FB 📞']
+      };
+    }
+
+    var fp = "<a href='https://web.facebook.com/share/19a5dty6Vb/' target='_blank' rel='noopener noreferrer'><b>Fanpage Bắc Lệ Sacred Echo</b></a>";
     var defaultVi = [
-      [
-        "Dạ mình đã ghi nhận câu hỏi của anh/chị rồi ạ 🥰!",
-        "Để mình giải đáp chuẩn nhất, anh/chị có thể bấm chọn nhanh các chủ đề hot bên dưới hoặc nhắn trực tiếp tới <a href='https://web.facebook.com/share/19a5dty6Vb/' target='_blank'><b>Fanpage \"Bắc Lệ Sacred Echo\"</b></a> nhé!"
-      ]
+      'Mình chưa hiểu rõ ý bạn lắm 🥺 Bạn nói thêm giúp mình nhé? Ví dụ: đường đi, giá, lịch trình hay quà tặng.',
+      'Câu này mình chưa có thông tin chắc chắn 🌿 Bạn nhắn ' + fp + ' để admin trả lời chi tiết giúp bạn nha 💚.',
+      'Hay bạn hỏi lại theo cách khác một chút được không? Mình sẵn sàng giúp bạn tìm câu trả lời nha 😊',
+      'Phần này mình chưa có thông tin chính thức, bạn nhắn ' + fp + ' để được hỗ trợ chính xác nha 🙏.',
+      'Bạn đang tìm thông tin về đường đi, tour, workshop hay quà Bắc Lệ vậy? Cứ chọn một cái nhé, mình kể liền 🌾'
     ];
-    return { bubbles: getRandom(defaultVi), chips: ['Đường đi Bắc Lệ 🗺️', 'Workshop di sản 🎶', 'Gift Box QR 📦', 'Liên hệ Fanpage FB 💬'] };
+    return { bubbles: [pickFresh('fb', defaultVi)], chips: fallbackChips() };
   }
+
+  // --- NÂNG CẤP BỘ NÃO CHATBOT (CHỐNG NGÁO, NHỚ NGỮ CẢNH, ĐA CHỦ ĐỀ) ---
+  var UPGRADED_INTENTS = [
+    {
+      id: 'price_quote',
+      keys: ['gia ca', 'bao gia', 'cho gia', 'gia bao nhieu', 'dat hay re', 'chi phi', 'phi tham gia', 'gia ve', 'gia workshop', 'gia qua', 'price', 'cost', 'quote'],
+      vi: [
+        'Mình tổng hợp nhanh mức tham khảo của dự án <b>BẮC LỆ - SACRED ECHO</b> để bạn dễ tính ngân sách:',
+        '• <b>Gift Box / Food Box QR:</b> Gói Tiêu Chuẩn (~150k–180k) và Gói Cao Cấp (~250k–350k).<br>• <b>Tour & Workshop di sản:</b> Tuỳ quy mô đoàn (cá nhân/gia đình, lớp học, khách đoàn) và hạng mục chọn.<br>• <b>Báo giá chốt lịch:</b> Nhắn ' + PAGE + ' kèm số người + ngày đi để nhận báo giá chính xác nhất.',
+        'Bạn đang hỏi giá cho <b>Gift Box QR</b>, <b>Workshop/Tour</b>, hay <b>đoàn học sinh</b>?'
+      ],
+      en: [
+        'Quick budget overview for <b>BAC LỆ - SACRED ECHO</b>:',
+        '• <b>QR Gift / Food Boxes:</b> Standard (~150k–180k VND) & Premium (~250k–350k VND).<br>• <b>Tours & Workshops:</b> Depends on group size (individual/family, school, tour group) and selected activities.<br>• <b>Exact quote:</b> Message ' + PAGE + ' with headcount and date.',
+        'Are you checking prices for <b>QR Gift Boxes</b>, <b>Workshops/Tours</b>, or a <b>school group</b>?'
+      ],
+      chipsVi: ['Gói Tiêu Chuẩn (150k-180k)', 'Gói Cao Cấp (250k-350k)', 'Đoàn học sinh / Trường học 🎒', 'Liên hệ Fanpage FB 📞'],
+      chipsEn: ['Standard Set', 'Premium Set', 'Students / School 🎒', 'Contact Fanpage FB 📞']
+    },
+    {
+      id: 'stem_learning',
+      keys: ['stem', 'lien mon', 'hoc tap mo', 'da the he', 'thpt tan thanh', 'nghien cuu', 'khoa hoc'],
+      vi: [
+        'Dự án tích hợp <b>giáo dục liên môn & không gian học tập mở đa thế hệ</b> tại Đền Mẫu Bắc Lệ – xã Tân Thành – THPT Tân Thành:',
+        '• <b>Học sinh:</b> Rèn kỹ năng số, làm nội dung thuyết minh/QR, tư duy khởi nghiệp & kế thừa qua CLB.<br>• <b>Nghệ nhân:</b> Số hoá tri thức di sản (Then, đàn Tính, Chầu Văn) & đổi mới cách truyền nghề.<br>• <b>Cộng đồng:</b> Chuẩn hoá sản xuất, dịch vụ xanh & sinh kế bền vững.'
+      ],
+      en: [
+        'Interdisciplinary learning & multi-generational open learning space at Bac Le Temple – Tan Thanh Commune – Tan Thanh High School:',
+        '• <b>Students:</b> Digital skills, QR storytelling, entrepreneurship & club handover.<br>• <b>Artisans:</b> Digitizing heritage knowledge & refreshing workshops.<br>• <b>Community:</b> Green service standards & sustainable livelihoods.'
+      ],
+      chipsVi: ['Học tập suốt đời', 'CLB chuyển giao', 'Quy trình đặt đoàn', 'Khảo sát trước 📋'],
+      chipsEn: ['Lifelong learning', 'Transfer club', 'Group booking', 'Pre-survey']
+    },
+    {
+      id: 'wellness_dao',
+      keys: ['tam la', 'nguoi dao', 'goi dau', 'duong sinh', 'ngam chan', 'thao duoc', 'suc khoe', 'spa', 'pi noong'],
+      vi: [
+        'Mảng <b>chăm sóc sức khoẻ thảo dược & sinh thái</b> trong tour "Một Ngày Ở Bắc Lệ":',
+        '• Tắm lá thảo dược người Dao, gội đầu dưỡng sinh & ngâm chân thư giãn sau hành trình.<br>• Ghé <b>Pỉ noong shop</b> & khu trải nghiệm trang phục truyền thống Tày – Nùng.'
+      ],
+      en: [
+        'Herbal wellness & eco-care in "One Day in Bac Le":',
+        '• Dao herbal bath, wellness hair wash & foot soak after walking.<br>• Visit <b>Pi noong shop</b> & traditional Tay – Nung attire corner.'
+      ],
+      chipsVi: ['Lịch trình 1 ngày', 'Đăng ký Workshop 🎶', 'Đường đi Bắc Lệ 🗺️', 'Liên hệ Fanpage FB 📞'],
+      chipsEn: ['1-day plan', 'Heritage Workshop 🎶', 'Directions', 'Contact Fanpage FB 📞']
+    },
+    {
+      id: 'qr_tech',
+      keys: ['ma qr', 'qr', 'thuyet minh', 'da ngon ngu', 'so hoa', 'audio', 'scan'],
+      vi: [
+        'Hệ thống <b>Mã QR thuyết minh số</b> biến mỗi điểm di tích & hộp quà thành "đại sứ số":',
+        '• Nghe thuyết minh đa ngôn ngữ, xem tư liệu/video Hát Then – Chầu Văn và tra cứu nguồn gốc sản phẩm mọi lúc.<br>• Nếu mạng đồi núi yếu, bạn có thể lưu trang hoặc chụp lại mã trước khi vào khu sâu.'
+      ],
+      en: [
+        '<b>QR digital guides</b> turn each heritage spot and gift box into a living story hub:',
+        '• Multilingual audio notes, heritage clips & product provenance on demand.<br>• Tip: save pages offline in hilly areas with patchy signal.'
+      ],
+      chipsVi: ['Gift Box & Food Box QR 📦', 'Gói Tiêu Chuẩn (150k-180k)', 'Lịch trình 1 ngày'],
+      chipsEn: ['QR Gift Box 📦', 'Standard Set', '1-day plan']
+    },
+    {
+      id: 'survey_help',
+      keys: ['khao sat', 'form', 'google form', 'gop y', 'danh gia', 'feedback', 'survey'],
+      vi: [
+        'Bạn có thể gửi ý kiến qua 2 biểu mẫu chính thức của dự án:',
+        '• <a href="https://forms.gle/gBGSanfJTKeCTQzd7" target="_blank" rel="noopener noreferrer"><b>Khảo sát trước trải nghiệm</b></a> (chuẩn bị đón tiếp).<br>• <a href="https://forms.gle/jdacYTpfHWSFN1Nt8" target="_blank" rel="noopener noreferrer"><b>Khảo sát sau trải nghiệm</b></a> (góp ý tour/workshop).'
+      ],
+      en: [
+        'Share your feedback using our two official forms:',
+        '• <a href="https://forms.gle/gBGSanfJTKeCTQzd7" target="_blank" rel="noopener noreferrer"><b>Pre-experience survey</b></a>.<br>• <a href="https://forms.gle/jdacYTpfHWSFN1Nt8" target="_blank" rel="noopener noreferrer"><b>Post-experience survey</b></a>.'
+      ],
+      chipsVi: ['Lịch trình 1 ngày', 'Đường đi Bắc Lệ 🗺️', 'Liên hệ Fanpage FB 📞'],
+      chipsEn: ['1-day plan', 'Directions', 'Contact Fanpage FB 📞']
+    }
+  ];
+
+  // Nhánh riêng: Đoàn học sinh / Trường học (báo giá theo sĩ số)
+  function schoolReply(isEn, count, askPrice) {
+    userSession.step = 'IDLE';
+    ctx.topic = ctx.quoteFor = 'school';
+    if (count) ctx.headcount = count;
+    var n = ctx.headcount;
+    var quote = n
+      ? '📝 Mình ghi nhận đoàn khoảng <b>' + n + ' học sinh</b>. Báo giá tính theo sĩ số và hoạt động chọn, thầy cô gửi sĩ số và ngày đi qua ' + PAGE + ' để nhận giá chính xác nhé.'
+      : '💰 Báo giá đoàn trường tính theo <b>sĩ số</b> và hoạt động chọn. Đoàn mình khoảng bao nhiêu học sinh và dự định đi ngày nào ạ?';
+    var intro = '🎒 <b>Đoàn học sinh / Trường học:</b> chương trình liên môn STEM, Lịch sử, Văn hóa: chế tác nhạc cụ cùng nghệ nhân, làm nội dung số/QR thuyết minh rồi chuyển giao qua CLB.';
+    return {
+      bubbles: (askPrice || count) ? [quote] : [intro, quote],
+      chips: ['Tháng này', 'Tháng sau', 'Quy trình đặt đoàn', 'Liên hệ Fanpage FB 📞']
+    };
+  }
+
+  // Các ý riêng (tiếng Việt). Mỗi cụm từ khóa chỉ thuộc đúng một ý.
+  var NEW_INTENTS = [
+    { id: 'time_when', k: ['nen di luc nao', 'di luc nao', 'luc nao', 'khi nao', 'mua nao', 'thang nao', 'thoi diem', 'dip nao'],
+      say: ['Mùa xuân và mùa thu thường dễ chịu nhất ở vùng núi Lạng Sơn 🌤️. Đi buổi sáng sẽ mát và thong thả hơn.',
+            'Ngày thường buổi sáng là vắng nhất. Cuối tuần, đầu năm và mùa lễ hội thì đông, bạn nên đi sớm.',
+            'Đi mùa hè thì nên đi buổi sáng để tránh mưa rào và nắng gắt nha ☀️.'],
+      ask: ['Bạn định đi tháng nào để mình gợi ý cho hợp?', 'Bạn thích đông vui hay yên tĩnh hơn?'],
+      chips: ['Lễ hội ngày nào', 'Chỉ đường', 'Lịch trình 1 ngày'], topic: 'plan' },
+
+    { id: 'festival', k: ['le hoi', 'ngay hoi', 'chinh hoi', 'hoi ngay nao', 'mua hoi', 'hoi den'],
+      say: ['Lễ hội Đền Bắc Lệ thường tổ chức khoảng ngày 18–20 tháng 9 âm lịch 🎉. Dịp này rất đông, bạn nên đi sớm.',
+            'Mùa hội thường rơi vào khoảng 18 đến 20 tháng 9 âm lịch. Bạn xác nhận lịch năm nay qua ' + PAGE + ' trước khi đi cho chắc nha.'],
+      ask: ['Bạn định đi dự hội hay chỉ ghé chơi những ngày thường?'],
+      chips: ['Nên đi lúc nào', 'Chỉ đường', 'Lịch trình 1 ngày'], topic: 'plan' },
+
+    { id: 'weather', k: ['troi sao', 'troi mua', 'thoi tiet', 'troi nang', 'troi lanh', 'co mua khong', 'troi dep khong', 'mua khong'],
+      say: ['Mình không xem được thời tiết trực tiếp ☁️. Mùa hè miền núi hay có mưa rào, mùa đông khá lạnh, nên bạn xem dự báo trước 1–2 ngày nhé.',
+            'Trời miền núi hay đổi lắm ☔ Bạn mang sẵn áo mưa hoặc áo ấm theo mùa, còn dự báo cụ thể thì xem sát ngày đi.'],
+      ask: ['Bạn định đi vào mùa nào để mình gợi ý thêm?'],
+      chips: ['Nên đi lúc nào', 'Chỉ đường', 'Lịch trình 1 ngày'] },
+
+    { id: 'identity', k: ['ban la ai', 'ban ten gi', 'ten gi', 'la nguoi', 'robot', 'chatbot', 'la ai', 'ai vay'],
+      say: ['Mình là trợ lý tự động của dự án Bắc Lệ Sacred Echo, không phải người thật đâu ạ 🤖.',
+            'Mình là chatbot hỗ trợ thông tin cho dự án Bắc Lệ, giúp bạn về đường đi, tour, workshop và quà tặng 🌾.'],
+      ask: ['Bạn muốn hỏi về đường đi hay lịch trình trước?', 'Bạn cần mình gợi ý gì trước nè?'],
+      chips: ['Chỉ đường', 'Lịch trình 1 ngày', 'Gift Box QR 📦'] },
+
+    { id: 'lost', k: ['bi lac', 'lac duong', 'lac mat', 'lac roi', 'khong biet duong', 'mat duong', 'khong tim duong', 'khong tim thay', 'lac'],
+      seq: ['Đừng lo nha bạn 🫂 Bạn dừng ở chỗ an toàn gần đó, mở Google Maps lên và gửi vị trí hiện tại cho ' + PAGE + ' để admin hỗ trợ ngay.',
+            'Nếu đang lạc, bạn hỏi người dân địa phương hoặc nhân viên gần đó là nhanh nhất ạ. Khi có chuyện khẩn cấp thì gọi 113 (công an) hoặc 115 (cấp cứu) nha 📞.',
+            'Bạn đang đi bằng phương tiện gì và gần chỗ nào vậy?'],
+      chips: ['Liên hệ Fanpage FB 📞', 'Chỉ đường'] },
+
+    { id: 'route_hard', k: ['duong kho khong', 'duong xa khong', 'de di khong', 'duong xau', 'duong deo', 'co kho khong', 'kho di khong', 'duong nui', 'duong that kho'],
+      seq: ['Đường đi không quá khó đâu bạn 🛣️. Phần lớn là QL1A hoặc cao tốc, còn đoạn cuối vào xã Tân Thành là đường nhỏ hơn, bạn đi chậm và để ý biển chỉ dẫn nha.',
+            'Để đi thuận tiện: đi ban ngày, đổ đầy xăng trước khi vào đoạn núi và tải sẵn bản đồ offline. Đi xe máy thì nhớ đội mũ bảo hiểm và tránh lúc trời mưa to nha 🌧️.',
+            'Bạn đi bằng phương tiện gì để mình gợi ý thêm?'],
+      chips: ['Đi xe máy', 'Đi xe khách', 'Chỉ đường'], topic: 'route' },
+
+    { id: 'tour_schedule', k: ['lich tour', 'gio tour', 'tour may gio', 'tour bao gio', 'tour chay luc nao', 'lich chay tour', 'tour khi nao'],
+      seq: ['Lịch chạy tour cụ thể (ngày và giờ) mình chưa có thông tin chính thức, bạn nhắn ' + PAGE + ' để được xác nhận nha 🗓️.',
+            'Trong lúc chờ, bạn tham khảo lịch 1 ngày mình gợi ý: sáng lễ Đền, trưa ăn đặc sản, chiều workshop rồi mua quà về nha.',
+            'Bạn định đi ngày nào để mình ghi lại?'],
+      chips: ['Lịch trình 1 ngày', 'Liên hệ Fanpage FB 📞', 'Đăng ký Workshop 🎶'], topic: 'tour' },
+
+    { id: 'hours', k: ['mo cua', 'dong cua', 'may gio', 'gio mo', 'mo may gio', 'dong may gio', 'mo luc nao'],
+      say: ['Giờ mở cửa cụ thể mình chưa có thông tin chính thức. Bạn hỏi ' + PAGE + ' để chắc nha.',
+            'Mình chưa có giờ mở cửa chính thức. Đi buổi sáng là an toàn nhất, còn giờ chính xác bạn kiểm tra với ' + PAGE + ' ạ.'],
+      ask: ['Bạn định ghé vào ngày nào vậy?'],
+      chips: ['Nên đi lúc nào', 'Chỉ đường', 'Liên hệ Fanpage FB 📞'] },
+
+    { id: 'duration', k: ['bao lau', 'mat bao lau', 'may tieng', 'bao nhieu tieng', 'thoi gian tham quan', 'o do bao lau', 'mat thoi gian', 'mat may tieng'],
+      say: ['Thời gian tùy bạn: lễ Đền thường mất vài chục phút, còn workshop thì cả buổi. Mình chưa có con số chính thức nên bạn hỏi ' + PAGE + ' để chắc nha.',
+            'Mình gợi ý dành cả buổi sáng cho lễ Đền và một buổi chiều cho workshop, đường về nên để dư thời gian nha ⏱️.'],
+      ask: ['Bạn định đi một ngày hay chỉ ghé vài tiếng?'],
+      chips: ['Lịch trình 1 ngày', 'Đăng ký Workshop 🎶', 'Chỉ đường'] },
+
+    { id: 'date_pick', k: ['thang nay', 'thang sau', 'cuoi tuan nay', 'tuan sau', 'tuan nay', 'cuoi tuan', 'ngay mai', 'tuan toi', 'thang toi', 'cuoi tuan sau'],
+      say: ['Mình ghi nhận thời gian dự kiến của bạn rồi ạ 📝. Để chắc chỗ và chuẩn bị, bạn nhắn Fanpage kèm ngày cụ thể nha.',
+            'Dạ được, mình lưu lịch dự kiến của bạn rồi. Ngày chính xác thì chốt qua ' + PAGE + ' cho chắc nha.'],
+      ask: ['Bạn đi mấy người để mình ghi kèm luôn?', 'Còn gì khác cần hỏi trước khi chốt không bạn?'],
+      chips: ['Liên hệ Fanpage FB 📞', 'Lịch trình 1 ngày', 'Chỉ đường'], topic: 'date' },
+
+    { id: 'price_cheap', k: ['it tien', 'tien it', 'ko co tien', 'khong co tien', 'tiet kiem', 'gia re', 'mac re', 'sinh vien', 'nghe ngheo', 'it tien lieu', 'ngan sach thap', 'het tien'],
+      say: ['Chi phí vé vào Đền và workshop mình chưa có số chính thức. Gói quà nhẹ nhất khoảng 150–180k.',
+            'Bạn cứ đi được nha 💚. Nếu muốn mang quà về thì bắt đầu từ Gói Tiêu Chuẩn, còn phần tham quan bạn hỏi ' + PAGE + ' để biết giá thật.'],
+      ask: ['Bạn định mua quà hay tham gia workshop trước?'],
+      chips: ['Gói Tiêu Chuẩn (150k-180k)', 'Liên hệ Fanpage FB 📞', 'Lịch trình 1 ngày'], topic: 'price' },
+
+    { id: 'pkg_std', k: ['goi tieu chuan', 'tieu chuan', 'standard set', 'standard'],
+      say: ['Gói Tiêu Chuẩn (150.000–180.000đ) gồm túi thơm thảo mộc, móc khóa búp bê Tày – Nùng, hũ đặc sản Lạng Sơn và thẻ QR thuyết minh 📦.'],
+      ask: ['Bạn định tự dùng hay làm quà nhỏ?'],
+      chips: ['Gói Cao Cấp (250k-350k)', 'Đặt mua Gift Box QR 📦', 'Liên hệ Fanpage FB 📞'], quote: 'gift' },
+
+    { id: 'pkg_prem', k: ['goi cao cap', 'cao cap', 'premium set', 'premium'],
+      say: ['Gói Cao Cấp (250.000–350.000đ) có đàn Tính mini, hộp nông sản OCOP, khăn thêu thổ cẩm và thẻ QR thuyết minh ✨.'],
+      ask: ['Bạn định biếu người lớn hay tự dùng?'],
+      chips: ['Gói Tiêu Chuẩn (150k-180k)', 'Đặt mua Gift Box QR 📦', 'Liên hệ Fanpage FB 📞'], quote: 'gift' },
+
+    { id: 'pkg_compare', k: ['goi cao hon', 'goi nao re', 'khac nhau', 'so sanh', 'khac gi', 'cao hon thi', 'goi nao hon', 're hon', 'so sanh goi'],
+      say: ['Khác nhau chính: <b>Tiêu Chuẩn</b> (150–180k) có túi thơm, móc khóa búp bê, hũ đặc sản và thẻ QR. <b>Cao Cấp</b> (250–350k) thêm đàn Tính mini, hộp OCOP và khăn thêu thổ cẩm.'],
+      ask: ['Bạn định làm quà biếu hay tự dùng?'],
+      chips: ['Gói Tiêu Chuẩn (150k-180k)', 'Gói Cao Cấp (250k-350k)', 'Đặt mua'], quote: 'gift' },
+
+    { id: 'gift_box', k: ['gift box', 'food box', 'gift box qr', 'bo qua', 'bo san pham', 'qua qr', 'bo qua qr'],
+      say: ['Gift Box & Food Box của Bắc Lệ có <b>mã QR thuyết minh</b> để nghe giới thiệu nhiều thứ tiếng 🎁. Có hai gói: Tiêu Chuẩn và Cao Cấp.',
+            'Quà Bắc Lệ là bộ đặc sản kèm thẻ QR: quét là nghe câu chuyện về sản phẩm và nghề truyền thống 📦.'],
+      ask: ['Bạn muốn xem gói nào trước: Tiêu Chuẩn hay Cao Cấp?'],
+      chips: ['Gói Tiêu Chuẩn (150k-180k)', 'Gói Cao Cấp (250k-350k)', 'Mã QR thuyết minh là gì?'], quote: 'gift' },
+
+    { id: 'gift_for_guest', k: ['qua bieu', 'bieu nguoi', 'qua tang', 'qua cho sep', 'qua cho ba me', 'qua cho ban', 'mang qua ve', 'mua qua cho'],
+      say: ['Quà biếu thì gói Cao Cấp sang và đầy đủ hơn ạ 🎁. Nếu cần nhiều phần nhỏ, bạn cân nhắc gói Tiêu Chuẩn.',
+            'Mang về làm quà cho gia đình và bạn bè thì gói Tiêu Chuẩn dễ chia, còn biếu người lớn thì Cao Cấp hợp nhất.'],
+      ask: ['Bạn cần bao nhiêu phần vậy?'],
+      chips: ['Gói Cao Cấp (250k-350k)', 'Gói Tiêu Chuẩn (150k-180k)', 'Liên hệ Fanpage FB 📞'], quote: 'gift' },
+
+    { id: 'place_opinion', k: ['co hay', 'dang di', 'dang di khong', 'co dep', 'dep khong', 'dang de di', 'nen di khong', 'co nen di', 'co dang di'],
+      say: ['Nếu bạn thích văn hóa thì Bắc Lệ rất đáng đi: lễ Đền, hát Then, đàn Tính, Chầu Văn đều có thật 🌿. Muốn thư giãn thì tắm lá người Dao và đi vùng OCOP cũng dễ chịu.',
+            'Đáng đi nha! Đây là nơi giao thoa văn hóa Tày – Nùng với tín ngưỡng thờ Mẫu, và bạn được tự tay làm thử ở workshop 🎶.',
+            'Đẹp hay không còn tùy bạn thích kiểu nào: trầm lắng, chụp ảnh hay tìm hiểu. Mình thấy hợp nhất với người muốn hiểu thêm văn hóa địa phương.'],
+      ask: ['Bạn thích văn hóa hay thư giãn hơn?'],
+      chips: ['Lịch trình 1 ngày', 'Đăng ký Workshop 🎶', 'Gift Box QR 📦'] },
+
+    { id: 'fun', k: ['co gi vui', 'khong co gi vui', 'khong co gi hay', 'co gi choi', 'co gi thu vi', 'vui khong', 'co gi de choi', 'vui the nao', 'co vui khong'],
+      say: ['Có chứ nha! Bạn tự tay làm và gảy thử đàn Tính ở workshop 🎶, mặc đồ Tày – Nùng chụp ảnh, rồi múa Sư tử mèo cùng mọi người nữa.',
+            'Vui lắm nha: sáng lễ Đền, trưa ăn đặc sản, chiều chơi workshop rồi chụp ảnh và chém gió cùng nhóm 😄.',
+            'Phần mình thấy hay nhất là hát Then và Chầu Văn: nghe trực tiếp rồi thử theo sẽ khác hẳn xem video 🎵.'],
+      ask: ['Bạn thích làm đồ thủ công hay chụp ảnh hơn?'],
+      chips: ['Đăng ký Workshop 🎶', 'Đặt mua Gift Box QR 📦', 'Lịch trình 1 ngày'], quote: 'workshop' },
+
+    { id: 'tour_overview', k: ['tour gom gi', 'tour co gi', 'tour gom', 'chuong trinh tour', 'noi dung tour', 'tour nhu the nao', 'tour la gi'],
+      seq: ['Tour "Một Ngày Ở Bắc Lệ" có 2 phần, mình nói rõ nha:<br>• <b>Văn hóa:</b> dâng hương lễ Đền, làm đàn Tính, học hát Then, xem Chầu Văn, múa Sư tử mèo và ăn đặc sản Xứ Lạng.<br>• <b>Sinh thái & sức khỏe:</b> thăm vùng OCOP Tân Thành, tắm lá người Dao, gội đầu dưỡng sinh, ngâm chân thảo dược và mua Gift Box.',
+            'Giá vé, giờ chạy cụ thể và số người tối thiểu thì mình chưa có thông tin chính thức, bạn nhắn ' + PAGE + ' để được xác nhận nha.',
+            'Bạn ưu tiên phần Văn hóa hay Sinh thái hơn?'],
+      chips: ['Đăng ký Workshop 🎶', 'Tắm lá người Dao 🌿', 'Lịch trình 1 ngày'], quote: 'workshop' },
+
+    { id: 'workshop_detail', k: ['workshop lam gi', 'hoc gi', 'lam dan tinh', 'lam nhac cu', 'workshop nhu the nao', 'thoi luong workshop', 'workshop bao lau', 'trong workshop co gi', 'workshop co gi'],
+      say: ['Ở workshop bạn tự tay chế tác đàn Tính, thử trang phục Tày – Nùng, tập hát Then và thử múa Sư tử mèo 🎶. Thời lượng cụ thể bạn hỏi ' + PAGE + ' nhé.',
+            'Có nghệ nhân hướng dẫn từng bước, nên bạn chưa biết gì về nhạc cụ vẫn có thể tham gia 🛠️.'],
+      ask: ['Bạn đăng ký cho cá nhân, gia đình hay đoàn vậy?'],
+      chips: ['Cá nhân / Gia đình 👨‍👩‍👧', 'Đoàn học sinh / Trường học 🎒', 'Khách đoàn du lịch 🚌'],
+      quote: 'workshop', setStep: 'WAITING_GROUP_TYPE' },
+
+    { id: 'booking_need', k: ['can dat truoc', 'phai dat truoc', 'dat truoc khong', 'dat cho truoc', 'can dang ky', 'phai dang ky', 'dang ky truoc', 'can bao truoc'],
+      say: ['Mình chưa có thông tin đặt chỗ chính thức, nhưng nhắn trước qua ' + PAGE + ' để admin chuẩn bị là an toàn nhất 💚.',
+            'Nên báo trước nha, nhất là khi đi đoàn. Bạn nhắn ' + PAGE + ' để được giữ chỗ và sắp xếp.'],
+      ask: ['Bạn đi mấy người và dự định ngày nào?'],
+      chips: ['Liên hệ Fanpage FB 📞', 'Lịch trình 1 ngày', 'Chỉ đường'] },
+
+    { id: 'book', k: ['dat cho', 'dat tour', 'dat lich', 'dang ky tham gia', 'dat mua', 'mua o dau', 'muon dat', 'dat ve', 'dat gio'],
+      say: ['Bạn nhắn ' + PAGE + ' kèm họ tên, số người, ngày dự kiến và nhu cầu (workshop hay Gift Box) nha ✍️.',
+            'Đặt dễ thôi: gửi cho ' + PAGE + ' tên, số người và ngày đi là admin sắp xếp giúp bạn 💚.'],
+      ask: ['Bạn cần workshop hay Gift Box trước?'],
+      chips: ['Gói Tiêu Chuẩn (150k-180k)', 'Heritage Workshop 🎶', 'Liên hệ Fanpage FB 📞'] },
+
+    { id: 'cancel_change', k: ['hoan tien', 'huy ve', 'huy lich', 'doi lich', 'doi ngay', 'bi huy', 'khong di duoc', 'hoan ve', 'doi ngay di'],
+      say: ['Chính sách hoàn hay đổi lịch mình chưa có nội dung chính thức, nên bạn nhắn ' + PAGE + ' trước để được xác nhận nha.',
+            'Nếu có việc đột xuất thì báo sớm cho Fanpage để admin sắp xếp lại, đừng để đến nơi mới báo nha 🙏.'],
+      ask: ['Bạn định đổi sang ngày nào?'],
+      chips: ['Liên hệ Fanpage FB 📞', 'Đặt mua', 'Lịch trình 1 ngày'] },
+
+    { id: 'food_veg', k: ['an chay', 'do chay', 'quan chay', 'khong an thit', 'di ung', 'an kieng'],
+      say: ['Mình chưa có thông tin chính thức về món chay, nên bạn nhắn Fanpage trước để nhờ hỗ trợ nha 🥗.',
+            'Nếu bạn ăn chay hoặc dị ứng, nhớ báo trước để bên tổ chức chuẩn bị. Đặc sản Xứ Lạng thường có thịt nên món chay bạn hỏi trước nha.'],
+      ask: ['Bạn ăn chay hoàn toàn hay chỉ tránh một vài món?'],
+      chips: ['Ăn gì ngon', 'Liên hệ Fanpage FB 📞', 'Chỉ đường'] },
+
+    { id: 'signal', k: ['wifi', 'co song', 'co song khong', 'song khong', 'song dien thoai', 'mang yeu', 'khong co song', 'song yeu', 'ket mang', 'bat mang', 'dien thoai yeu'],
+      say: ['Trên đồi sóng có lúc yếu nha 📶. Bạn lưu sẵn bản đồ và trang QR trước khi vào khu sâu là yên tâm.',
+            'Muốn chắc chắn thì tải sẵn bản đồ offline, còn trang QR thuyết minh bạn lưu lại trước nhé.'],
+      ask: ['Bạn cần mình hướng dẫn cách dùng mã QR thuyết minh không?'],
+      chips: ['Mã QR thuyết minh là gì?', 'Chỉ đường', 'Gift Box QR 📦'] },
+
+    { id: 'photo', k: ['chup anh', 'chup hinh', 'check in', 'len hinh', 'may anh', 'flycam', 'quay phim', 'chup o dau', 'lam dep', 'anh dep'],
+      say: ['Chụp ảnh ngoài sân Đền thoải mái nha 📸. Trong cung thờ thì nhớ xin phép trước ạ.',
+            'Lên hình đẹp nhất là lúc sáng sớm 🌅 hoặc khi bạn mặc trang phục Tày – Nùng chụp cùng nhóm.',
+            'Flycam hay quay phim quy mô lớn thì nên hỏi Ban quản lý khu di tích trước, mình chưa có quy định chính thức nha.'],
+      ask: ['Bạn thích chụp cảnh đền hay chụp với trang phục hơn?'],
+      chips: ['Mặc gì khi đi đền', 'Lịch trình 1 ngày', 'Gift Box QR 📦'] },
+
+    { id: 'solo', k: ['di mot minh', 'di 1 minh', 'di le', 'mot minh', 'di minh toi'],
+      say: ['Đi một mình cũng thoải mái nha 🌿. Ghé lễ Đền rồi thử workshop là đủ một buổi vui rồi.',
+            'Đi một mình thì nên chọn lịch trình gọn, nhớ báo đường đi cho người thân biết nha.'],
+      ask: ['Bạn định đi trong ngày hay ở lại lâu hơn?'],
+      chips: ['Lịch trình 1 ngày', 'Đăng ký Workshop 🎶', 'Chỉ đường'] },
+
+    { id: 'ocop', k: ['nong san', 'ocop', 'san pham dia phuong', 'mua nong san', 'hang dia phuong'],
+      say: ['Vùng OCOP ở Tân Thành có nông sản địa phương, bạn ghé xem và mua về làm quà được 🌾.',
+            'Muốn mua nhiều nông sản cùng lúc, bạn có thể chọn hộp OCOP trong gói Cao Cấp cho gọn 📦.'],
+      ask: ['Bạn muốn xem gói quà hay mua lẻ?'],
+      chips: ['Gói Cao Cấp (250k-350k)', 'Tắm lá người Dao 🌿', 'Chỉ đường'], quote: 'gift' },
+
+    { id: 'access', k: ['xe lan', 'khuyet tat', 'ba bau', 'co thai', 'di lai kho', 'nguoi cao tuoi di kho', 'nguoi khuyet tat'],
+      say: ['Đường vào đền có bậc thềm và đoạn dốc, nên mình chưa có thông tin chắc chắn về việc xe lăn hay người bầu đi lại. Bạn hỏi ' + PAGE + ' để có thông tin chắc nha 🙏.',
+            'Đi cùng người lớn tuổi hoặc người bầu thì chọn giờ mát, đi chậm và nghỉ giữa đường. Lối đi cụ thể bạn hỏi Fanpage nhé.'],
+      ask: ['Bạn đi cùng ai cần hỗ trợ đặc biệt vậy?'],
+      chips: ['Liên hệ Fanpage FB 📞', 'Nên đi lúc nào', 'Lịch trình 1 ngày'] },
+
+    { id: 'capability', k: ['ban lam duoc gi', 'ban giup gi', 'lam duoc gi', 'giup duoc gi', 'co the giup gi', 'biet gi'],
+      say: ['Mình giúp bạn chỉ đường đi Bắc Lệ, giới thiệu tour, workshop, bộ Gift Box QR và báo giá sơ bộ theo ngân sách 🌿.',
+            'Bạn có thể hỏi về lịch trình, đồ ăn, cách đi lễ, hay chuẩn bị cho đoàn học sinh cũng được nha.'],
+      ask: ['Bạn muốn bắt đầu từ đâu?'],
+      chips: ['Tour có gì', 'Chỉ đường', 'Gift Box QR 📦'] },
+
+    { id: 'food', k: ['mon ngon', 'ngon', 'an gi', 'quan an', 'am thuc', 'an uong', 'an gi ngon', 'hom nay an gi', 'an gi hom nay'],
+      say: ['Ở Lạng Sơn có vịt quay, lợn quay, khâu nhục, bánh áp chao; mùa hè thu có na Chi Lăng 😋',
+            'Ăn gì thì tùy khẩu vị, nhưng vịt quay và khâu nhục là hai món bạn nên thử nhất 🍽️'],
+      ask: ['Bạn thích đồ quay nướng hay món nhẹ hơn?'],
+      chips: ['Gift Box QR 📦', 'Lịch trình 1 ngày', 'Chỉ đường'] },
+
+    { id: 'dish', k: ['vit quay', 'lon quay', 'khau nhuc', 'banh ap chao', 'na chi lang'],
+      say: ['Nhắc tới món Xứ Lạng là thèm rồi 😋 Khâu nhục béo mềm, vịt quay thơm, bánh áp chao nóng giòn.',
+            'Na Chi Lăng là đặc sản đúng mùa hè thu, bạn ăn thử cho biết nha 🍈.',
+            'Khâu nhục nên ăn nóng với rau thơm và chút ớt, vị đậm đà lắm 🌶️.',
+            'Bánh áp chao ăn lúc còn nóng giòn là ngon nhất, đừng để nguội nha 🥟.'],
+      ask: ['Bạn định thử món nào trước?', 'Bạn thích món nào để mình gợi ý thêm?', 'Bạn ăn cay được không để mình chọn cho hợp?'],
+      chips: ['Ăn gì ngon', 'Chỉ đường', 'Gift Box QR 📦'] },
+
+    { id: 'partner', k: ['hop tac', 'tai tro', 'lam doi tac', 'doanh nghiep', 'ho tro du an', 'dong gop', 'quyen gop'],
+      say: ['Hợp tác hay tài trợ thì bạn liên hệ trực tiếp Fanpage để admin trao đổi nha 🤝.',
+            'Bạn gửi tên đơn vị và nội dung hợp tác qua ' + PAGE + ' để được chuyển đúng người phụ trách nha.'],
+      ask: ['Bạn đại diện cho đơn vị nào vậy?'],
+      chips: ['Liên hệ Fanpage FB 📞', 'Tour có gì', 'Gift Box QR 📦'] },
+
+    { id: 'foreign', k: ['nguoi nuoc ngoai', 'khach nuoc ngoai', 'nuoc ngoai', 'foreigner', 'tourist'],
+      say: ['Khách nước ngoài vẫn ghé được nha 🌏. Mình hỗ trợ tiếng Anh cơ bản, còn chi tiết bạn nhắn Fanpage để admin hỗ trợ kỹ hơn.'],
+      ask: ['Bạn muốn hỏi về đường đi hay lịch trình trước?'],
+      chips: ['Chỉ đường', 'Lịch trình 1 ngày', 'Liên hệ Fanpage FB 📞'] },
+
+    { id: 'transport_local', k: ['xe om', 'grab', 'taxi', 'thue xe', 'xe cho thue'],
+      say: ['Mình chưa có thông tin về xe ôm hay taxi trong khu vực, bạn kiểm tra trên app đặt xe trước nha 🚕.',
+            'Nếu tự thuê xe, bạn đi theo QL1A rồi rẽ vào Tân Thành. Còn xe khách thì hỏi nhà xe tuyến nào trước nha 🚌.'],
+      ask: ['Bạn định đi bằng phương tiện gì?'],
+      chips: ['Đi xe máy', 'Đi xe khách', 'Chỉ đường'] },
+
+    { id: 'survey_pre', k: ['khao sat truoc', 'truoc trai nghiem', 'khao sat truoc trai nghiem'],
+      say: ['📋 Trước chuyến đi bạn làm khảo sát này nha: ' + link(PRE, 'Khảo sát trước trải nghiệm')],
+      ask: ['Sau chuyến đi bạn cũng có thể góp ý bằng khảo sát khác nữa.'],
+      chips: ['Khảo sát sau trải nghiệm', 'Lịch trình 1 ngày', 'Liên hệ Fanpage FB 📞'] },
+
+    { id: 'survey_post', k: ['khao sat sau', 'sau trai nghiem', 'khao sat sau trai nghiem', 'post survey', 'sau chuyen di'],
+      say: ['⭐ Cảm ơn bạn đã trải nghiệm! Góp ý sau chuyến đi: ' + link(POST, 'Làm khảo sát sau trải nghiệm')],
+      ask: ['Góp ý của bạn giúp dự án làm tốt hơn đó ạ 💚.'],
+      chips: ['Khảo sát trước trải nghiệm', 'Liên hệ Fanpage FB 📞', 'Lịch trình 1 ngày'] },
+
+    { id: 'survey_help', k: ['khao sat', 'survey', 'form', 'google form', 'gop y', 'danh gia', 'feedback'],
+      say: ['Bạn có thể góp ý qua 2 biểu mẫu chính thức của dự án:<br>• ' + link(PRE, 'Khảo sát trước trải nghiệm') + '<br>• ' + link(POST, 'Khảo sát sau trải nghiệm')],
+      ask: ['Bạn muốn làm khảo sát trước hay sau chuyến đi?'],
+      chips: ['Khảo sát trước trải nghiệm', 'Khảo sát sau trải nghiệm', 'Liên hệ Fanpage FB 📞'] }
+  ];
+
+  // Các ý cũ từ nhánh nâng cấp, giữ nguyên nội dung (riêng survey đã nằm ở NEW_INTENTS)
+  var ENGINE = CHAT.map(function(g) { return { id: g.id, k: g.k, say: g.say, ask: g.ask }; })
+    .concat(NEW_INTENTS, UPGRADED_INTENTS.filter(function(u) { return u.id !== 'survey_help'; })
+      .map(function(u) { return { id: u.id, k: u.keys, seq: u.vi, chips: u.chipsVi, topic: u.id }; }));
+
+  var QUOTE_FROM = { gift: 'gift', std: 'gift', premium: 'gift', qr_tech: 'gift', workshop: 'workshop', tour: 'workshop', then: 'workshop', wellness_dao: 'workshop', stem_learning: 'school' };
+  var DEFAULT_CHIPS = ['Tour có gì', 'Chỉ đường', 'Ăn gì ngon', 'Gift Box QR'];
+  var lastIntentId = null;
+  var fbCount = 0;
+
+  function replyFor(g) {
+    lastIntentId = g.id;
+    if (g.topic) ctx.topic = g.topic;
+    if (g.quote) ctx.quoteFor = g.quote;
+    else if (QUOTE_FROM[g.id]) ctx.quoteFor = QUOTE_FROM[g.id];
+    userSession.step = g.setStep || 'IDLE';
+    var bubbles = g.seq ? g.seq.slice() : [pickFresh(g.id, g.say)].concat(g.ask ? [pickFresh(g.id + 'q', g.ask)] : []);
+    if (Math.random() < 0.5) bubbles[0] = warm(bubbles[0]);
+    return { bubbles: bubbles, chips: g.chips || DEFAULT_CHIPS.slice(0, 3) };
+  }
+
+  function engineById(id) {
+    var g = ENGINE.filter(function(x) { return x.id === id; })[0];
+    return g ? replyFor(g) : null;
+  }
+
+  // Chọn ý khớp cụm dài nhất; nếu trùng ý vừa trả lời thì chuyển sang ý khớp kế tiếp
+  function engineReply(t) {
+    var hits = [];
+    ENGINE.forEach(function(g) { var sc = talkScore(t, g.k); if (sc) hits.push({ g: g, sc: sc }); });
+    if (!hits.length) return null;
+    hits.sort(function(a, b) { return b.sc - a.sc; });
+    var pick = hits[0].g;
+    if (pick.id === lastIntentId && hits.length > 1 && hits[1].sc >= 4) pick = hits[1].g;
+    return replyFor(pick);
+  }
+
+  // Số người: "5 người", "45 học sinh"
+  function headcountReply(t) {
+    var m = t.match(/\b(\d{1,3}) (nguoi|ban|khach|em|hoc sinh|nguoi lon|nguoi di)\b/);
+    if (!m) return null;
+    var n = parseInt(m[1], 10);
+    if (m[2] === 'hoc sinh') return schoolReply(false, n, false);
+    ctx.topic = 'group'; userSession.step = 'IDLE'; lastIntentId = 'headcount';
+    var txt = n <= 2 ? 'Đi ' + n + ' người thì chill lắm 💑 Mình gợi ý chụp ảnh trang phục Tày – Nùng và thử làm nhạc cụ cùng nhau.'
+      : n <= 8 ? 'Nhóm ' + n + ' người khá dễ sắp xếp, bạn vừa chơi vừa học được cả workshop lẫn lễ Đền 👨‍👩‍👧.'
+      : n <= 20 ? 'Nhóm khoảng ' + n + ' người nên báo trước qua ' + PAGE + ' để admin chuẩn bị dụng cụ và nghệ nhân ạ 🎶.'
+      : 'Đoàn trên ' + n + ' người nên nhắn ' + PAGE + ' để được báo giá và chương trình riêng nha 🚌.';
+    return { bubbles: [txt, n <= 8 ? 'Đi ngày nào để mình gợi ý thêm?' : 'Đoàn mình đi ngày nào vậy?'],
+      chips: ['Lịch trình 1 ngày', 'Đăng ký Workshop 🎶', 'Liên hệ Fanpage FB 📞'] };
+  }
+
+  function asksPrice(n) {
+    return hasAny(n, ['cho gia', 'gia luon', 'gia sao', 'gia the nao', 'bao nhieu tien', 'het bao nhieu', 'gia ca', 'bao gia', 'price', 'cost', 'quote']) ||
+      /^(gia|bao nhieu)( vay| the| a)?$/.test(n);
+  }
+
+  function fallbackChips() {
+    var p = ['Tour có gì', 'Chỉ đường', 'Ăn gì ngon', 'Gift Box QR 📦', 'Đăng ký Workshop 🎶', 'Liên hệ Fanpage FB 📞'];
+    fbCount++;
+    return [p[fbCount % 6], p[(fbCount + 2) % 6], p[(fbCount + 4) % 6]];
+  }
+
+  var WARM = ['Dạ vâng ạ! ', 'Mình trả lời nha! ', 'Ừ, để mình nói nha. ', 'Dạ được ạ! '];
+  function warm(b) {
+    if (typeof b !== 'string' || !b || b.charAt(0) === b.charAt(0).toLowerCase()) return b;
+    if (/^(Dạ|Vâng|Ừ|Ok|Okie|Chào|Hi|Hihi|Mình)/.test(b)) return b;
+    return pickFresh('warm', WARM) + b;
+  }
+
+  // Vùng theo khoảng cách tới Lạng Sơn (để chỉ hướng chung khi chưa có số km)
+  var PROV_REGION = {};
+  ['Bắc Giang','Bắc Ninh','Thái Nguyên','Bắc Kạn','Cao Bằng','Quảng Ninh','Tuyên Quang','Hà Giang','TP. Lạng Sơn','Lạng Sơn','Hữu Lũng','Chi Lăng','Đồng Đăng'].forEach(function(p){ PROV_REGION[p] = 'near'; });
+  ['Hà Nội','Hải Dương','Hải Phòng','Hưng Yên','Vĩnh Phúc','Hà Nam','Nam Định','Thái Bình','Ninh Bình','Phú Thọ','Hòa Bình','Lào Cai','Yên Bái','Sơn La','Điện Biên','Lai Châu','Nội Bài','Gia Lâm','Mỹ Đình'].forEach(function(p){ PROV_REGION[p] = 'delta'; });
+
+  function routeRegion(o, out) {
+    var r = PROV_REGION[o] || 'far';
+    if (r === 'near') out.push('🧭 Từ ' + o + ', bạn đi theo hướng về Lạng Sơn trên QL1A (có thể kết hợp các tuyến nối với QL1A). Đến khu vực xã Tân Thành thì rẽ vào và đi thêm khoảng 10km là tới Đền.');
+    else if (r === 'delta') out.push('🧭 Từ ' + o + ', bạn đi về Hà Nội hoặc Bắc Ninh, rồi lên cao tốc Hà Nội – Lạng Sơn (CT01) hoặc QL1A. Đến lối rẽ vào xã Tân Thành đi thêm khoảng 10km là tới Đền.');
+    else out.push('🧭 Từ ' + o + ' khá xa, bạn nên đi xe khách, tàu hoặc máy bay về Hà Nội hoặc TP. Lạng Sơn trước, rồi đi tiếp theo QL1A. Đến lối rẽ vào xã Tân Thành đi thêm khoảng 10km là tới Đền.');
+    out.push('💡 Mình chưa có số km chính xác cho tuyến từ ' + o + ', bản đồ bên dưới sẽ cho lộ trình và thời gian thực tế nhất nha.');
+  }
+
+  var _origProcessUserInput = processUserInput;
+  processUserInput = function(userInput) {
+    var norm = normalizeText(userInput);
+    var isEn = currentLang === 'en';
+
+    if (has(norm, 'doi y|huy|khong di nua|cancel|never mind|start over')) {
+      ctx.quoteFor = ctx.headcount = null; lastIntentId = null;
+      return _origProcessUserInput(userInput);
+    }
+
+    if (isEn) {
+      var hitEn = UPGRADED_INTENTS.filter(function(u) { return hasAny(norm, u.keys); })[0];
+      if (hitEn) { ctx.topic = hitEn.id; userSession.step = 'IDLE'; return { bubbles: hitEn.en, chips: hitEn.chipsEn }; }
+      return _origProcessUserInput(userInput);
+    }
+
+    // Đang chờ nhóm (cá nhân/gia đình/đoàn) hoặc ngày thì để luồng cũ xử lý
+    if (userSession.step === 'WAITING_GROUP_TYPE' && hasAny(norm, ['ca nhan', 'gia dinh', 'hoc sinh', 'truong', 'doan', 'du lich', 'student', 'school', 'group', 'individual', 'family', '1', '2'])) {
+      return _origProcessUserInput(userInput);
+    }
+    if (userSession.step === 'WAITING_DATE' && /\b(\d{1,2}|ngay|tuan|thang|cuoi tuan|mai|thu)\b/.test(norm) && !asksPrice(norm)) {
+      return _origProcessUserInput(userInput);
+    }
+
+    // Đoàn học sinh / Trường học được ưu tiên
+    var isSchool = hasAny(norm, ['hoc sinh', 'truong hoc', 'nha truong', 'doan truong', 'student', 'students', 'school']) &&
+      !has(norm, 'du lich|mac gi|an gi|an toan|chi duong|duong di|do xe|o dau|khao sat|clb|hoc tap suot doi|wear|safety|directions|parking');
+    if (isSchool) return schoolReply(false, null, asksPrice(norm));
+    if (ctx.quoteFor === 'school' && /^(khoang |tam )?\d{2,4}$/.test(norm)) return schoolReply(false, norm.match(/\d{2,4}/)[0], asksPrice(norm));
+
+    // Hỏi giá có nhớ ngữ cảnh (đang nói về quà, workshop hay đoàn trường)
+    if (asksPrice(norm) && !hasAny(norm, ['tieu chuan', 'cao cap', 'standard', 'premium'])) {
+      var target = hasAny(norm, ['gift', 'box', 'qua tang', 'mua qua']) ? 'gift'
+        : hasAny(norm, ['workshop', 'tour']) ? 'workshop' : ctx.quoteFor;
+      if (target === 'school') return schoolReply(false, null, true);
+      if (target === 'gift') return engineById('pkg_compare');
+      if (target === 'workshop') return { bubbles: ['🎶 Phí workshop và tour chưa được công bố ở đây. Bạn gửi số người và ngày đi qua ' + PAGE + ' để được báo giá nhé.'], chips: ['Lịch trình 1 ngày', 'Liên hệ Fanpage FB 📞'] };
+      return engineById('price_quote');
+    }
+
+    var hc = headcountReply(norm);
+    if (hc) return hc;
+
+    var eng = engineReply(norm);
+    if (eng) return eng;
+
+    var res = _origProcessUserInput(userInput);
+    if (!res.chips || res.chips.length === 0) res.chips = i18nData[currentLang].default_chips.slice(0, 4);
+    return res;
+  };
+
+  // =====================================================================
+  // BAC LE SACRED ECHO - V10 PLUS LAYER
+  // Lớp bổ sung bảo toàn toàn bộ chatbot v10; không thay thế KB/CHAT/ENGINE.
+  // Chỉ xử lý câu hỏi mới, bổ sung ngữ cảnh và chuyển về bộ não v10 nếu không khớp.
+  // =====================================================================
+  var V10_PLUS_CONTEXT_KEY = 'bacLeSacredEcho_v10_plus_context';
+  var v10PlusMemory = {
+    bookingActive: false,
+    bookingType: '',
+    service: '',
+    groupLabel: '',
+    headcount: '',
+    dateText: '',
+    originText: '',
+    vehicleText: '',
+    needs: []
+  };
+
+  // Chỉ lưu ngữ cảnh không nhạy cảm trong sessionStorage của tab hiện tại.
+  // Nếu trình duyệt chặn storage (ví dụ một số chế độ riêng tư), chatbot vẫn hoạt động.
+  try {
+    var v10SavedContext = sessionStorage.getItem(V10_PLUS_CONTEXT_KEY);
+    if (v10SavedContext) {
+      var v10ParsedContext = JSON.parse(v10SavedContext);
+      Object.keys(v10PlusMemory).forEach(function(k) {
+        if (v10ParsedContext && typeof v10ParsedContext[k] === 'string') v10PlusMemory[k] = v10ParsedContext[k];
+        else if (v10ParsedContext && typeof v10ParsedContext[k] === 'boolean' && k === 'bookingActive') v10PlusMemory[k] = v10ParsedContext[k];
+        else if (v10ParsedContext && Array.isArray(v10ParsedContext[k]) && k === 'needs') v10PlusMemory[k] = v10ParsedContext[k].slice(0, 8);
+      });
+    }
+  } catch (v10StorageReadError) {}
+  if (v10PlusMemory.headcount) ctx.headcount = v10PlusMemory.headcount;
+  if (v10PlusMemory.dateText) ctx.date = v10PlusMemory.dateText;
+  if (v10PlusMemory.originText) ctx.origin = v10PlusMemory.originText;
+  if (v10PlusMemory.groupLabel === 'Đoàn học sinh / Trường học') ctx.groupType = 'doan_hoc_sinh';
+  else if (v10PlusMemory.groupLabel === 'Doanh nghiệp / Tổ chức') ctx.groupType = 'doanh_nghiep';
+  else if (v10PlusMemory.groupLabel === 'Khách đoàn du lịch') ctx.groupType = 'doan_du_lich';
+  else if (v10PlusMemory.groupLabel === 'Cá nhân / Gia đình') ctx.groupType = 'ca_nhan';
+
+  function v10PlusSaveContext() {
+    try { sessionStorage.setItem(V10_PLUS_CONTEXT_KEY, JSON.stringify(v10PlusMemory)); }
+    catch (v10StorageWriteError) {}
+  }
+
+  function v10PlusHasAny(text, values) {
+    return values.some(function(value) {
+      var key = normalizeText(value);
+      return key && (' ' + text + ' ').indexOf(' ' + key + ' ') !== -1;
+    });
+  }
+
+  function v10PlusContainsAny(text, pipeList) {
+    return has(text, pipeList);
+  }
+
+  // Các câu hỏi thường gặp được thêm theo hướng thận trọng:
+  // thông tin nào v10 chưa có xác nhận thì bot nói rõ, không tự tạo giá/lịch/chính sách.
+  var V10_PLUS_FAQ = [
+    {
+      id: 'dress_etiquette_plus', topic: 'visit',
+      keys: ['mac gi khi di den', 'mac gi den den', 'trang phuc di den', 'quan ao di le', 'co can mac kin dao', 'quy tac trang phuc', 'dress code', 'what should i wear', 'clothes for temple'],
+      vi: ['Khi vào không gian thờ tự, bạn nên chọn trang phục lịch sự, kín đáo, gọn gàng và đi giày dép thuận tiện. Nếu tham gia chụp ảnh với trang phục Tày – Nùng, bạn có thể hỏi thêm khu vực trải nghiệm nhé 👘.', 'Mình gợi ý áo có tay, quần hoặc váy dài vừa phải, tránh trang phục quá ngắn hoặc gây bất tiện khi di chuyển. Đây là gợi ý ứng xử chung khi đến nơi thờ tự, không phải quy định riêng do Ban Quản lý công bố.'],
+      en: ['For a temple visit, choose modest, neat and comfortable clothing. If you plan to try Tay–Nung attire, ask the team about the experience area 👘.', 'A covered top and comfortable trousers or a longer skirt are a considerate choice. This is general visitor guidance, not a confirmed venue-specific dress code.'],
+      chipsVi: ['Lưu ý khi đi lễ', 'Chụp ảnh ở đâu?', 'Lịch trình 1 ngày'], chipsEn: ['Temple etiquette', 'Photography', '1-day plan']
+    },
+    {
+      id: 'temple_etiquette_plus', topic: 'visit',
+      keys: ['luu y khi di le', 'noi quy den', 'ung xu khi vao den', 'vao den can lam gi', 'quy tac ung xu', 'temple etiquette', 'temple rules', 'what to do at temple'],
+      vi: ['Khi vào đền, bạn nên giữ giọng nói vừa phải, đi lại nhẹ nhàng, không tự ý chạm vào đồ thờ và làm theo hướng dẫn tại di tích. Nếu chưa rõ nghi thức dâng hương, bạn có thể hỏi người hướng dẫn hoặc Ban Quản lý tại chỗ 🙏.', 'Bạn cứ giữ thái độ trang nghiêm, tôn trọng người đang hành lễ, bỏ rác đúng nơi quy định và hỏi trước khi chụp ảnh ở khu vực thờ tự nhé.'],
+      en: ['Please keep your voice low, move respectfully, avoid touching ritual objects and follow on-site guidance. Ask temple staff if you are unsure about a ritual 🙏.', 'Be considerate of people who are worshipping, dispose of litter properly and ask before photographing worship areas.'],
+      chipsVi: ['Mặc gì khi đi đền?', 'Chụp ảnh ở đâu?', 'Đường đi Bắc Lệ'], chipsEn: ['What to wear', 'Photography', 'Directions']
+    },
+    {
+      id: 'offering_plus', topic: 'visit',
+      keys: ['le vat', 'do cung', 'sam le', 'mang gi di le', 'can chuan bi le', 'huong hoa', 'offering', 'offerings', 'what to bring for worship'],
+      vi: ['Nếu bạn muốn dâng hương, có thể chuẩn bị lễ đơn giản, phù hợp điều kiện của mình; không cần mua sắm quá nhiều. Mình chưa có danh mục lễ vật hay quy định riêng được Ban Quản lý xác nhận, nên bạn hỏi tại đền hoặc Fanpage trước khi chuẩn bị nhé 🙏.', 'Bạn nên ưu tiên sự thành tâm và tìm hiểu quy định tại nơi thờ tự. Nếu cần biết lễ vật cụ thể theo dịp lễ, hãy xác nhận với Ban Quản lý di tích để tránh chuẩn bị không phù hợp.'],
+      en: ['If you wish to make an offering, keep it simple and within your means. We do not have a venue-confirmed offering list, so please check with temple staff or the Fanpage first 🙏.', 'Please follow the temple’s guidance for any specific ceremony rather than assuming a fixed offering list.'],
+      chipsVi: ['Lễ hội ngày nào?', 'Lưu ý khi đi lễ', 'Liên hệ Fanpage FB 📞'], chipsEn: ['Festival dates', 'Temple etiquette', 'Contact Fanpage']
+    },
+    {
+      id: 'parking_confirm_plus', topic: 'facilities',
+      keys: ['bai do xe', 'bai gui xe', 'cho gui xe', 'gui xe o dau', 'co cho de xe', 'do xe o dau', 'co bai xe', 'parking lot', 'where can i park', 'parking available'],
+      vi: ['Mình chưa có thông tin xác nhận mới nhất về vị trí, sức chứa và phí gửi xe tại Đền Bắc Lệ. Bạn nên hỏi Ban Quản lý hoặc nhắn ' + PAGE + ' trước khi đi, nhất là khi đoàn có ô tô lớn/xe khách nhé 🅿️.', 'Với đoàn đi ô tô hoặc xe khách, bạn nên báo trước loại xe và số lượng xe để được hướng dẫn điểm dừng, đỗ phù hợp. Mình không muốn khẳng định bãi đỗ còn chỗ khi chưa có dữ liệu trực tiếp.'],
+      en: ['We do not have confirmed current details about parking location, capacity or fees at Bac Le Temple. Please check with temple staff or the Fanpage before travelling, especially for coaches 🅿️.', 'For cars or coaches, share the vehicle type and number of vehicles with the organisers in advance. I cannot confirm real-time parking availability.'],
+      chipsVi: ['Chỉ đường Bắc Lệ', 'Liên hệ Fanpage FB 📞', 'Đoàn học sinh / Trường học 🎒'], chipsEn: ['Directions', 'Contact Fanpage', 'School groups']
+    },
+    {
+      id: 'toilet_facility_plus', topic: 'facilities',
+      keys: ['nha ve sinh', 'nha ve sinh o dau', 'co nha ve sinh khong', 'wc o dau', 'toilet', 'restroom', 'washroom', 'bathroom facilities'],
+      vi: ['Mình chưa có sơ đồ và thông tin xác nhận về vị trí nhà vệ sinh trong khu di tích. Khi đến nơi, bạn hỏi người phụ trách hoặc Ban Quản lý để được chỉ dẫn chính xác nhé 🚻.', 'Nếu đi cùng trẻ nhỏ hoặc người lớn tuổi, bạn nên hỏi vị trí nhà vệ sinh ngay khi tới nơi để chủ động sắp xếp lịch trình.'],
+      en: ['We do not have a confirmed facility map or restroom location. Please ask temple staff when you arrive 🚻.', 'If travelling with children or older visitors, ask where the nearest restroom is at the start of your visit.'],
+      chipsVi: ['Đi cùng trẻ nhỏ', 'Liên hệ Fanpage FB 📞', 'Lịch trình 1 ngày'], chipsEn: ['Travelling with children', 'Contact Fanpage', '1-day plan']
+    },
+    {
+      id: 'entry_fee_plus', topic: 'price',
+      keys: ['co mat ve khong', 'co thu ve khong', 've vao cua', 'phi vao den', 'gia ve tham quan', 'mien phi khong', 'entrance fee', 'entry ticket', 'is admission free', 'ticket price'],
+      vi: ['Hiện mình chưa có mức phí tham quan/giá vé vào Đền được xác nhận chính thức trong dữ liệu dự án. Bạn vui lòng hỏi Ban Quản lý di tích hoặc nhắn ' + PAGE + ' để kiểm tra thông tin trước chuyến đi nhé.', 'Mình không muốn báo nhầm là miễn phí hay có thu vé khi chưa có thông tin chính thức. Bạn xác nhận trực tiếp với ' + PAGE + ' giúp mình nha.'],
+      en: ['We do not have an officially confirmed temple admission fee in the project information. Please check with temple management or the Fanpage before your visit.', 'I do not want to incorrectly say admission is free or paid without confirmation. Please verify with the Fanpage.'],
+      chipsVi: ['Giá workshop', 'Đường đi Bắc Lệ', 'Liên hệ Fanpage FB 📞'], chipsEn: ['Workshop fees', 'Directions', 'Contact Fanpage']
+    },
+    {
+      id: 'payment_methods_plus', topic: 'payment',
+      keys: ['thanh toan bang gi', 'co chuyen khoan khong', 'quet the duoc khong', 'tien mat hay chuyen khoan', 'nhan tien mat', 'payment method', 'cash or transfer', 'credit card', 'pay by card'],
+      vi: ['Mình chưa có thông tin xác nhận về phương thức thanh toán, tài khoản nhận tiền hay việc có hỗ trợ quẹt thẻ. Bạn chỉ nên thanh toán sau khi đã xác nhận đơn vị nhận tiền, nội dung và số tiền qua Fanpage chính thức nhé 💳.', 'Để tránh chuyển nhầm, bạn hãy hỏi Fanpage về phương thức thanh toán và yêu cầu xác nhận thông tin trước khi giao dịch.'],
+      en: ['We do not have confirmed payment-method or bank-account details. Please verify the recipient, amount and payment instructions through the official Fanpage before paying 💳.', 'To avoid misdirected payments, confirm the payment method and recipient directly with the project team first.'],
+      chipsVi: ['Báo giá Gift Box', 'Quy trình đặt đoàn', 'Liên hệ Fanpage FB 📞'], chipsEn: ['Gift Box quote', 'Group booking', 'Contact Fanpage']
+    },
+    {
+      id: 'booking_advance_plus', topic: 'booking',
+      keys: ['co can dat truoc khong', 'dat truoc bao lau', 'phai dang ky truoc khong', 'co can dang ky truoc', 'co nhan khach le khong', 'can hen truoc', 'book in advance', 'reservation required', 'do i need to book'],
+      vi: ['Với workshop, đoàn trường hoặc khách đoàn, mình khuyên bạn liên hệ trước để dự án kiểm tra lịch nghệ nhân, số lượng dụng cụ và khả năng đón tiếp. Hiện chatbot chưa xem được lịch trống theo thời gian thực, nên chưa thể xác nhận chỗ ngay tại đây 📅.', 'Nếu chỉ ghé lễ Đền, bạn vẫn nên kiểm tra thông tin ngày đi trước khi khởi hành. Riêng workshop/đoàn đông, hãy gửi ngày dự kiến và số người qua ' + PAGE + ' để được xác nhận.'],
+      en: ['For workshops, school visits or larger groups, please contact the team in advance so they can check artisan schedules, materials and capacity. This chatbot cannot see live availability or confirm a reservation 📅.', 'For a temple visit, check the details before travelling. For workshops or groups, send your date and headcount to the Fanpage.'],
+      chipsVi: ['Đăng ký Workshop 🎶', 'Đoàn học sinh / Trường học 🎒', 'Liên hệ Fanpage FB 📞'], chipsEn: ['Heritage Workshop', 'School groups', 'Contact Fanpage']
+    },
+    {
+      id: 'workshop_age_plus', topic: 'workshop',
+      keys: ['tre may tuoi duoc tham gia', 'gioi han do tuoi', 'tre em co lam duoc khong', 'phu hop lop may', 'do tuoi workshop', 'age limit', 'what age can join', 'are workshops suitable for children'],
+      vi: ['Workshop có các hoạt động trải nghiệm văn hóa và thủ công, nhưng mình chưa có quy định độ tuổi tối thiểu hoặc giới hạn số người chính thức. Nếu có trẻ nhỏ, bạn gửi độ tuổi và số lượng cho ' + PAGE + ' để dự án kiểm tra hoạt động phù hợp nhé 🎨.', 'Bạn cho mình biết nhóm có các bé khoảng bao nhiêu tuổi và muốn tham gia hoạt động nào? Mình có thể giúp chuẩn bị câu hỏi để gửi Fanpage; lịch và điều kiện tham gia cần được xác nhận trực tiếp.'],
+      en: ['The workshops include cultural and craft activities, but we do not have a confirmed minimum age or group-size limit. Please share children’s ages and group size with the Fanpage so the team can check suitability 🎨.', 'Tell me the age range and preferred activity. The organisers will need to confirm the exact participation requirements.'],
+      chipsVi: ['Workshop có gì?', 'Đặt trước workshop', 'Liên hệ Fanpage FB 📞'], chipsEn: ['Workshop activities', 'Book in advance', 'Contact Fanpage']
+    },
+    {
+      id: 'workshop_schedule_plus', topic: 'workshop',
+      keys: ['workshop may gio', 'workshop luc nao', 'lich workshop', 'co workshop moi ngay khong', 'workshop dien ra khi nao', 'workshop schedule', 'workshop hours', 'when are workshops held'],
+      vi: ['Mình chưa có lịch tổ chức workshop cố định theo ngày/giờ. Hoạt động cần phối hợp với nghệ nhân và số lượng khách, nên bạn gửi ngày dự kiến, số người và hoạt động muốn thử qua ' + PAGE + ' để được kiểm tra lịch nhé 🎶.', 'Mình có thể giới thiệu nội dung workshop, nhưng không thể xác nhận buổi nào chắc chắn diễn ra nếu chưa có lịch từ ban tổ chức.'],
+      en: ['We do not have a fixed public workshop timetable. Activities depend on artisan coordination and group size, so send your preferred date, headcount and activities to the Fanpage for confirmation 🎶.', 'I can explain the workshop content, but cannot confirm a session without the organisers’ schedule.'],
+      chipsVi: ['Workshop có gì?', 'Đặt trước workshop', 'Liên hệ Fanpage FB 📞'], chipsEn: ['Workshop activities', 'Book in advance', 'Contact Fanpage']
+    },
+    {
+      id: 'photo_permission_plus', topic: 'visit',
+      keys: ['duoc chup anh khong', 'co duoc chup hinh', 'cam chup anh khong', 'quay video duoc khong', 'quay phim co duoc khong', 'chup anh trong den', 'can xin phep chup anh', 'can i take photos', 'photography allowed', 'can i film'],
+      vi: ['Bạn có thể chụp ảnh lưu niệm ở khu vực phù hợp, nhưng với bên trong cung thờ, nghi lễ hoặc lúc người khác đang hành lễ thì nên hỏi người phụ trách trước. Flycam/quay phim phục vụ thương mại cần được xác nhận riêng; mình chưa có quy định chính thức về việc này 📸.', 'Để tôn trọng không gian linh thiêng, bạn nên tránh dùng đèn flash hoặc gây ảnh hưởng người hành lễ và hỏi Ban Quản lý trước khi quay/chụp ở khu vực hạn chế.'],
+      en: ['You may take personal photos in appropriate areas, but ask staff before photographing inside worship spaces, during ceremonies or near people praying. Drone or commercial filming rules are not confirmed 📸.', 'Please avoid disturbing worshippers and check with temple staff before using flash or filming in restricted areas.'],
+      chipsVi: ['Mặc gì khi đi đền?', 'Lưu ý khi đi lễ', 'Liên hệ Fanpage FB 📞'], chipsEn: ['What to wear', 'Temple etiquette', 'Contact Fanpage']
+    },
+    {
+      id: 'accessibility_detail_plus', topic: 'facilities',
+      keys: ['xe lan co vao duoc khong', 'loi di xe lan', 'nguoi khuyet tat', 'loi di cho nguoi gia', 'co ram doc khong', 'di lai kho', 'wheelchair access', 'accessible entrance', 'accessibility', 'disabled access'],
+      vi: ['Mình chưa có sơ đồ lối đi, độ dốc hay thông tin xác nhận về khả năng tiếp cận xe lăn tại Đền. Bạn nên liên hệ Ban Quản lý trước, mô tả nhu cầu hỗ trợ và hỏi rõ điểm dừng xe, bậc thềm, lối đi để tránh bất tiện khi đến nơi ♿.', 'Nếu đoàn có người dùng xe lăn hoặc khó di chuyển, bạn hãy báo trước cho ' + PAGE + ' để hỏi về lối tiếp cận thực tế. Mình không muốn khẳng định nơi đây có lối đi phù hợp khi chưa được xác minh.'],
+      en: ['We do not have a verified access map, slope details or wheelchair-access information for the temple. Please contact temple management in advance and ask about drop-off points, steps and accessible routes ♿.', 'If someone uses a wheelchair or has limited mobility, tell the organisers before travelling so they can confirm what is practical on site.'],
+      chipsVi: ['Liên hệ Fanpage FB 📞', 'Đường đi Bắc Lệ', 'Lịch trình 1 ngày'], chipsEn: ['Contact Fanpage', 'Directions', '1-day plan']
+    },
+    {
+      id: 'pets_plus', topic: 'visit',
+      keys: ['duoc mang thu cung khong', 'mang cho theo duoc khong', 'co cho thu cung khong', 'pet friendly', 'can i bring my dog', 'pets allowed'],
+      vi: ['Mình chưa có quy định chính thức về việc mang thú cưng vào khu di tích. Bạn nên hỏi Ban Quản lý trước khi đi và luôn giữ thú cưng trong tầm kiểm soát, không để ảnh hưởng người đang hành lễ nhé 🐾.', 'Phần này cần xác nhận theo quy định tại di tích, bạn nhắn ' + PAGE + ' trước khi khởi hành giúp mình nha.'],
+      en: ['We do not have a confirmed pet policy for the heritage site. Please check with temple management before travelling and ensure any pet does not disturb worshippers 🐾.', 'Please verify the site’s rules with the Fanpage before your visit.'],
+      chipsVi: ['Lưu ý khi đi lễ', 'Liên hệ Fanpage FB 📞', 'Đường đi Bắc Lệ'], chipsEn: ['Temple etiquette', 'Contact Fanpage', 'Directions']
+    },
+    {
+      id: 'gift_delivery_plus', topic: 'gift',
+      keys: ['ship gift box', 'giao hang gift box', 'gui qua ve nha', 'co ship khong', 'mua online', 'dat online', 'giao hang toan quoc', 'van chuyen qua', 'delivery', 'shipping', 'can you ship', 'buy online'],
+      vi: ['Mình chưa có thông tin xác nhận về phí ship, phạm vi giao hàng, đơn vị vận chuyển hoặc kênh đặt hàng online. Bạn nhắn ' + PAGE + ' để kiểm tra tình trạng sản phẩm, phí giao và thời gian nhận trước khi thanh toán nhé 📦.', 'Nếu bạn muốn gửi quà đi tỉnh khác, hãy hỏi Fanpage về đóng gói, bảo quản sản phẩm và phí vận chuyển theo địa chỉ nhận.'],
+      en: ['We do not have confirmed shipping areas, delivery fees, courier details or an online checkout. Please ask the Fanpage to confirm stock, packaging, delivery time and costs before paying 📦.', 'For delivery outside the area, check packaging and product-storage requirements with the team.'],
+      chipsVi: ['Gói Tiêu Chuẩn', 'Gói Cao Cấp', 'Liên hệ Fanpage FB 📞'], chipsEn: ['Standard Set', 'Premium Set', 'Contact Fanpage']
+    },
+    {
+      id: 'gift_bulk_custom_plus', topic: 'gift',
+      keys: ['dat gift box so luong lon', 'mua si gift box', 'qua tang doanh nghiep', 'in logo len hop qua', 'thiet ke qua rieng', 'tuy chinh hop qua', 'dat qua lam qua tang', 'bulk gift boxes', 'corporate gifts', 'custom gift box', 'wholesale gifts'],
+      vi: ['Dự án có định hướng Gift Box/Food Box mang bản sắc Lạng Sơn và phục vụ khách đoàn, tổ chức. Tuy nhiên, số lượng tối thiểu, khả năng in logo, tùy chỉnh bao bì và chiết khấu chưa có bảng xác nhận. Bạn gửi số lượng dự kiến, ngân sách và thời hạn cần quà qua ' + PAGE + ' để admin kiểm tra nhé 🎁.', 'Với đơn quà tặng doanh nghiệp, bạn nên chuẩn bị: số lượng, ngân sách mỗi phần, ngày cần nhận, địa chỉ giao và yêu cầu cá nhân hóa (nếu có).'],
+      en: ['The project presents heritage Gift Boxes and Food Boxes for groups and organisations. Minimum order, logo printing, custom packaging and discounts are not confirmed. Send quantity, budget and deadline to the Fanpage for review 🎁.', 'For a corporate order, prepare quantity, budget per set, required date, delivery address and any customisation requests.'],
+      chipsVi: ['Gift Box & Food Box QR', 'Liên hệ Fanpage FB 📞', 'Quy trình đặt đoàn'], chipsEn: ['Gift Box & Food Box', 'Contact Fanpage', 'Group booking']
+    },
+    {
+      id: 'qr_languages_plus', topic: 'qr',
+      keys: ['qr co nhung ngon ngu nao', 'thuyet minh tieng anh', 'co tieng trung khong', 'qr tieng anh', 'qr tieng trung', 'ngon ngu thuyet minh', 'what languages qr', 'english audio guide', 'chinese audio guide', 'qr languages'],
+      vi: ['Dự án định hướng thuyết minh QR đa ngôn ngữ, nhưng danh sách ngôn ngữ đã hoàn thiện và đang hoạt động chưa được liệt kê cụ thể trong dữ liệu. Bạn hãy hỏi Fanpage ngôn ngữ nào đang có sẵn tại thời điểm tham quan nhé 🌐.', 'Mã QR được giới thiệu là giải pháp thuyết minh đa ngôn ngữ. Mình chưa thể cam kết đã có đủ tiếng Anh, tiếng Trung hay ngôn ngữ khác nếu chưa được xác nhận.'],
+      en: ['The project is designed for multilingual QR guides, but the exact languages currently available are not listed in our information. Please ask the Fanpage which languages are live 🌐.', 'The QR guide is described as multilingual, but I cannot promise English, Chinese or other versions without confirmation.'],
+      chipsVi: ['Mã QR thuyết minh là gì?', 'Gift Box & Food Box QR', 'Liên hệ Fanpage FB 📞'], chipsEn: ['How QR guides work', 'Gift Box & Food Box', 'Contact Fanpage']
+    },
+    {
+      id: 'qr_internet_plus', topic: 'qr',
+      keys: ['qr co can mang khong', 'quet qr khong co internet', 'qr offline', 'khong co internet co quet qr duoc khong', 'qr can wifi khong', 'does qr need internet', 'qr offline access', 'scan qr without internet'],
+      vi: ['Mã QR thường mở nội dung trên điện thoại, nhưng mình chưa có xác nhận nội dung thuyết minh của dự án có thể tải và dùng ngoại tuyến hay không. Bạn nên chuẩn bị kết nối mạng và hỏi admin xem có bản tải trước không nhé 📱.', 'Nếu khu vực sóng yếu, bạn có thể lưu trước các trang/tư liệu đã mở được. Tuy nhiên, khả năng nghe toàn bộ nội dung QR khi mất mạng cần được dự án xác nhận.'],
+      en: ['QR codes open content on a phone, but we do not have confirmation that the project’s audio guide works offline. Prepare a data connection and ask whether downloadable content is available 📱.', 'You may save pages that have already loaded, but full offline QR audio access needs confirmation.'],
+      chipsVi: ['Mã QR thuyết minh là gì?', 'Sóng điện thoại có yếu không?', 'Liên hệ Fanpage FB 📞'], chipsEn: ['QR guide', 'Mobile signal', 'Contact Fanpage']
+    },
+    {
+      id: 'school_preparation_plus', topic: 'school',
+      keys: ['truong can chuan bi gi', 'thay co can lien he ai', 'to chuc ngoai khoa', 'di trai nghiem cho hoc sinh', 'to chuc cho lop', 'doan truong can gi', 'school trip preparation', 'educational field trip', 'what should a school prepare'],
+      vi: ['Với đoàn trường, thầy cô nên chuẩn bị trước: số lớp/số học sinh, độ tuổi, ngày dự kiến, phương tiện, hoạt động muốn tham gia và yêu cầu ăn uống/hỗ trợ đặc biệt. Dự án có định hướng học tập liên môn STEM, Lịch sử và văn hóa; lịch, sức chứa, nhân sự và báo giá cần được Fanpage xác nhận trước 🎒.', 'Mình gợi ý thầy cô gửi một tin nhắn gồm tên trường, đầu mối liên hệ, sĩ số, ngày đi, mục tiêu học tập và hoạt động mong muốn. Như vậy admin dễ kiểm tra khả năng tổ chức hơn.'],
+      en: ['For a school visit, prepare the school/class name, student count and ages, preferred date, transport, chosen activities and any dietary or accessibility needs. The project focuses on interdisciplinary STEM, history and culture; schedule, capacity, staffing and pricing must be confirmed 🎒.', 'Send the school name, contact person, headcount, date, learning goals and preferred activities to the Fanpage.'],
+      chipsVi: ['Đoàn học sinh / Trường học 🎒', 'Quy trình đặt đoàn', 'Liên hệ Fanpage FB 📞'], chipsEn: ['School groups', 'Group booking', 'Contact Fanpage']
+    },
+    {
+      id: 'corporate_group_plus', topic: 'group',
+      keys: ['cong ty di team building', 'doanh nghiep di tham quan', 'khach doan cong ty', 'to chuc su kien', 'tour rieng cho cong ty', 'company group', 'corporate visit', 'team building', 'private group tour'],
+      vi: ['Với đoàn công ty/tổ chức, dự án có thể trao đổi về trải nghiệm di sản, workshop và Gift Box/Food Box theo nhu cầu. Mình chưa có gói team building, sức chứa hay bảng giá đoàn cố định; bạn gửi số người, ngày đi, mục tiêu chương trình và ngân sách dự kiến qua ' + PAGE + ' để admin kiểm tra nhé 🤝.', 'Để tư vấn nhanh, bạn chuẩn bị số lượng khách, thời lượng mong muốn, hoạt động ưu tiên, yêu cầu ăn uống và ngân sách tham khảo.'],
+      en: ['For company or organisation groups, the project can discuss heritage experiences, workshops and Gift/Food Boxes. We do not have a confirmed team-building package, capacity or fixed group price. Send group size, date, goals and indicative budget to the Fanpage 🤝.', 'Prepare headcount, preferred duration, activities, meal needs and indicative budget for a useful quote.'],
+      chipsVi: ['Tour có gì?', 'Gift Box doanh nghiệp', 'Liên hệ Fanpage FB 📞'], chipsEn: ['Tour overview', 'Corporate Gift Boxes', 'Contact Fanpage']
+    },
+    {
+      id: 'weather_plan_plus', topic: 'plan',
+      keys: ['neu mua thi sao', 'mua thi co di duoc khong', 'troi mua co workshop khong', 'bao thi sao', 'thoi tiet xau', 'what if it rains', 'rainy day plan', 'bad weather'],
+      vi: ['Nếu trời mưa, bạn nên ưu tiên an toàn, tránh đi vào đoạn đường trơn/ngập và hỏi ban tổ chức xem workshop có chuyển địa điểm hoặc đổi lịch được không. Mình chưa có chính sách tổ chức khi thời tiết xấu, nên cần xác nhận qua ' + PAGE + ' trước khi đi ☔.', 'Bạn nên kiểm tra dự báo sát ngày, chuẩn bị áo mưa và chừa thời gian di chuyển. Nếu có cảnh báo thời tiết nguy hiểm, hãy cân nhắc hoãn chuyến đi và liên hệ admin để hỏi phương án.'],
+      en: ['If it rains, prioritise safety and avoid slippery or flooded roads. Ask the organisers whether workshops can move indoors or be rescheduled; we do not have a confirmed bad-weather policy ☔.', 'Check the forecast close to your visit, bring rain protection and allow extra travel time. Follow local weather warnings.'],
+      chipsVi: ['Thời tiết', 'Đổi lịch / hoàn tiền', 'Liên hệ Fanpage FB 📞'], chipsEn: ['Weather', 'Reschedule policy', 'Contact Fanpage']
+    },
+    {
+      id: 'lost_item_plus', topic: 'support',
+      keys: ['mat do o den', 'quen do', 'roi do', 'that lac do', 'mat dien thoai', 'lost and found', 'lost item', 'forgot my item', 'left something behind'],
+      vi: ['Nếu bạn để quên đồ, hãy liên hệ ngay Ban Quản lý/nhân viên tại điểm tham quan và mô tả món đồ, khu vực, thời gian cuối cùng nhìn thấy. Bạn cũng có thể nhắn ' + PAGE + ' để hỏi đầu mối hỗ trợ; chatbot không có quyền truy cập sổ đồ thất lạc nhé.', 'Bạn đừng đăng công khai thông tin cá nhân hoặc giấy tờ nhạy cảm. Hãy liên hệ người phụ trách tại chỗ để xác minh và nhận lại đồ.'],
+      en: ['If you left something behind, contact temple staff as soon as possible and describe the item, location and approximate time. You may also message the Fanpage; this chatbot cannot access a lost-and-found log.', 'Avoid posting personal documents or sensitive details publicly. Verify with the staff before collecting an item.'],
+      chipsVi: ['Liên hệ Fanpage FB 📞', 'Đường đi Bắc Lệ', 'Góp ý / khảo sát'], chipsEn: ['Contact Fanpage', 'Directions', 'Feedback']
+    },
+    {
+      id: 'feedback_complaint_plus', topic: 'feedback',
+      keys: ['phan anh', 'khieu nai', 'khong hai long', 'bao loi dich vu', 'gop y dich vu', 'phan hoi admin', 'complaint', 'not satisfied', 'report a problem', 'service feedback'],
+      vi: ['Mình xin lỗi nếu trải nghiệm của bạn chưa tốt. Bạn có thể gửi góp ý qua ' + link(POST, 'khảo sát sau trải nghiệm') + ' hoặc nhắn trực tiếp ' + PAGE + '. Nếu phản ánh liên quan đến lịch/đặt chỗ/thanh toán, bạn nên gửi mã trao đổi và thông tin cần thiết qua kênh chính thức để admin kiểm tra.', 'Cảm ơn bạn đã nói để dự án có cơ hội cải thiện. Bạn mô tả giúp thời điểm, hoạt động và vấn đề gặp phải; đừng gửi thông tin thanh toán nhạy cảm trong khung chat công khai nhé.'],
+      en: ['I’m sorry your experience may not have met expectations. You can use the ' + link(POST, 'post-visit survey') + ' or message the ' + PAGE + '. For bookings or payments, share the relevant details through the official channel so the admin can review them.', 'Thank you for raising this. Please describe when it happened and which activity was involved; do not post sensitive payment information in a public chat.'],
+      chipsVi: ['Khảo sát sau trải nghiệm', 'Liên hệ Fanpage FB 📞', 'Quy trình đặt đoàn'], chipsEn: ['Post-visit survey', 'Contact Fanpage', 'Group booking']
+    }
+  ];
+
+  function v10PlusFaqScore(text, keys) {
+    var pad = ' ' + text + ' ';
+    var best = 0;
+    for (var i = 0; i < keys.length; i++) {
+      var key = normalizeText(keys[i]);
+      if (!key) continue;
+      if (pad.indexOf(' ' + key + ' ') !== -1) {
+        var score = 30 + key.length + key.split(' ').length * 3;
+        if (score > best) best = score;
+      }
+    }
+    return best;
+  }
+
+  function v10PlusFaqReply(item) {
+    var isEn = currentLang === 'en';
+    var lines = isEn ? item.en : item.vi;
+    var chips = isEn ? item.chipsEn : item.chipsVi;
+    ctx.topic = item.topic || item.id;
+    userSession.step = 'IDLE';
+    var line = pickFresh('v10plus_' + item.id, lines);
+    return { bubbles: [line], chips: chips || (isEn ? ['Directions', '1-day plan', 'Contact Fanpage'] : ['Đường đi Bắc Lệ', 'Lịch trình 1 ngày', 'Liên hệ Fanpage FB 📞']) };
+  }
+
+  function v10PlusFindFaq(text) {
+    var hits = [];
+    V10_PLUS_FAQ.forEach(function(item) {
+      var score = v10PlusFaqScore(text, item.keys);
+      if (score) hits.push({ item: item, score: score });
+    });
+    hits.sort(function(a, b) { return b.score - a.score; });
+    return hits;
+  }
+
+  function v10PlusCaptureContext(raw, norm) {
+    var changed = false;
+    var countMatch = norm.match(/\b(\d{1,4})\s*(nguoi|ban|khach|em|hoc sinh|hoc sinh sinh vien|nguoi lon|nguoi di|students?|people|guests?|pax)\b/);
+    if (countMatch) {
+      v10PlusMemory.headcount = countMatch[1];
+      ctx.headcount = countMatch[1];
+      changed = true;
+    }
+
+    var dateMatch = raw.match(/\b(?:ngày\s*)?([0-3]?\d)\s*[\/\-]\s*([01]?\d)(?:\s*[\/\-]\s*(\d{2,4}))?\b/i) ||
+      raw.match(/\b(?:ngày\s*)?([0-3]?\d)\s+tháng\s+([01]?\d)(?:\s+năm\s+(\d{4}))?\b/i);
+    if (dateMatch) {
+      v10PlusMemory.dateText = dateMatch[1] + '/' + dateMatch[2] + (dateMatch[3] ? '/' + dateMatch[3] : '');
+      ctx.date = v10PlusMemory.dateText;
+      changed = true;
+    } else {
+      var relativeDateLabels = [
+        ['cuoi tuan nay', 'Cuối tuần này'], ['cuoi tuan sau', 'Cuối tuần sau'], ['cuoi tuan', 'Cuối tuần'],
+        ['ngay kia', 'Ngày kia'], ['ngay mai', 'Ngày mai'], ['hom nay', 'Hôm nay'],
+        ['tuan toi', 'Tuần tới'], ['tuan sau', 'Tuần sau'], ['tuan nay', 'Tuần này'],
+        ['thang toi', 'Tháng tới'], ['thang sau', 'Tháng sau'], ['thang nay', 'Tháng này'],
+        ['next weekend', 'Next weekend'], ['this weekend', 'This weekend'], ['next week', 'Next week'],
+        ['next month', 'Next month'], ['this month', 'This month'], ['tomorrow', 'Tomorrow'], ['today', 'Today']
+      ];
+      for (var rd = 0; rd < relativeDateLabels.length; rd++) {
+        if (v10PlusHasAny(norm, [relativeDateLabels[rd][0]])) {
+          v10PlusMemory.dateText = relativeDateLabels[rd][1];
+          ctx.date = v10PlusMemory.dateText;
+          changed = true;
+          break;
+        }
+      }
+    }
+
+    var placeMatches = [];
+    if (typeof PLACES !== 'undefined') {
+      PLACES.forEach(function(place) {
+        if (v10PlusHasAny(norm, [place])) placeMatches.push(place);
+      });
+    }
+    var aliases = [
+      ['sai gon', 'Hồ Chí Minh'], ['tp hcm', 'Hồ Chí Minh'], ['hcm', 'Hồ Chí Minh'],
+      ['ho chi minh', 'Hồ Chí Minh'], ['ha noi', 'Hà Nội'], ['lang son city', 'TP. Lạng Sơn'],
+      ['hue', 'Thừa Thiên Huế']
+    ];
+    aliases.forEach(function(pair) { if (v10PlusHasAny(norm, [pair[0]])) placeMatches.push(pair[1]); });
+    if (placeMatches.length) {
+      placeMatches.sort(function(a, b) { return b.length - a.length; });
+      v10PlusMemory.originText = placeMatches[0];
+      ctx.origin = placeMatches[0];
+      changed = true;
+    }
+
+    var vehicleKeys = Object.keys(VEH || {});
+    for (var vi = 0; vi < vehicleKeys.length; vi++) {
+      var aliasesForVehicle = vehicleKeys[vi].split('|');
+      if (aliasesForVehicle.some(function(alias) { return v10PlusHasAny(norm, [alias]); })) {
+        ctx.vehicle = VEH[vehicleKeys[vi]];
+        v10PlusMemory.vehicleText = ctx.vehicle[0];
+        changed = true;
+        break;
+      }
+    }
+
+    if (v10PlusHasAny(norm, ['hoc sinh','truong hoc','nha truong','doan truong','thay co','lop hoc','school group','students'])) {
+      ctx.groupType = 'doan_hoc_sinh';
+      v10PlusMemory.groupLabel = 'Đoàn học sinh / Trường học';
+      changed = true;
+    } else if (v10PlusHasAny(norm, ['doanh nghiep','cong ty','co quan','to chuc','company','corporate'])) {
+      ctx.groupType = 'doanh_nghiep';
+      v10PlusMemory.groupLabel = 'Doanh nghiệp / Tổ chức';
+      changed = true;
+    } else if (v10PlusHasAny(norm, ['khach doan','doan du lich','tour group','travel group'])) {
+      ctx.groupType = 'doan_du_lich';
+      v10PlusMemory.groupLabel = 'Khách đoàn du lịch';
+      changed = true;
+    } else if (v10PlusHasAny(norm, ['ca nhan','gia dinh','ca nha','family','individual'])) {
+      ctx.groupType = 'ca_nhan';
+      v10PlusMemory.groupLabel = 'Cá nhân / Gia đình';
+      changed = true;
+    }
+
+    if (changed) v10PlusSaveContext();
+    return changed;
+  }
+
+  function v10PlusBookingSummary(isEn) {
+    var lines = [];
+    if (isEn) {
+      lines.push('📝 <b>Here is the request summary:</b>');
+      lines.push('• Service: ' + (v10PlusMemory.service || (ctx.topic === 'school' ? 'School experience programme' : 'Heritage workshop / tour')));
+      if (v10PlusMemory.groupLabel) lines.push('• Group: ' + v10PlusMemory.groupLabel);
+      if (v10PlusMemory.headcount) lines.push('• Group size: ' + v10PlusMemory.headcount);
+      if (v10PlusMemory.dateText) lines.push('• Preferred date: ' + v10PlusMemory.dateText);
+      lines.push('Please send this summary to ' + PAGE + ' so the team can check the schedule and quote. This chatbot has not submitted a booking and no place has been confirmed.');
+      return lines.join('<br>');
+    }
+    lines.push('📝 <b>Mình tổng hợp thông tin bạn vừa cung cấp:</b>');
+    lines.push('• <b>Nhu cầu:</b> ' + (v10PlusMemory.service || (ctx.topic === 'school' ? 'Chương trình trải nghiệm cho trường học' : 'Workshop / Tour di sản')));
+    if (v10PlusMemory.groupLabel) lines.push('• <b>Nhóm khách:</b> ' + v10PlusMemory.groupLabel);
+    if (v10PlusMemory.headcount) lines.push('• <b>Số lượng:</b> ' + v10PlusMemory.headcount + ' người');
+    if (v10PlusMemory.dateText) lines.push('• <b>Ngày dự kiến:</b> ' + v10PlusMemory.dateText);
+    lines.push('Bạn gửi phần tổng hợp này tới ' + PAGE + ' để admin kiểm tra lịch và báo giá nhé. Lưu ý: chatbot chưa gửi yêu cầu, chưa giữ chỗ và đây chưa phải xác nhận đặt dịch vụ ạ.');
+    return lines.join('<br>');
+  }
+
+  function v10PlusBookingReply(isEn) {
+    var missing = [];
+    if (!v10PlusMemory.service) missing.push(isEn ? 'the service you want (workshop, tour or Gift Box)' : 'bạn muốn đăng ký workshop, tour hay đặt Gift Box');
+    if (!v10PlusMemory.groupLabel) missing.push(isEn ? 'the group type' : 'nhóm khách (cá nhân, trường học hay khách đoàn)');
+    if (!v10PlusMemory.headcount) missing.push(isEn ? 'the number of visitors' : 'số lượng người tham gia');
+    if (!v10PlusMemory.dateText) missing.push(isEn ? 'your preferred date' : 'ngày dự kiến');
+    if (missing.length) {
+      return {
+        bubbles: [isEn
+          ? 'I can help organise the details. I still need: <b>' + missing.join('</b>, <b>') + '</b>. You can send them together in one message.'
+          : 'Mình có thể giúp bạn gom thông tin trước ạ. Mình còn cần biết: <b>' + missing.join('</b>, <b>') + '</b>. Bạn có thể gửi gộp các thông tin trong một tin nhắn nhé.'],
+        chips: isEn ? ['School group', 'Family / individual', 'Tour group', 'Contact Fanpage'] : ['Đoàn học sinh / Trường học 🎒', 'Cá nhân / Gia đình', 'Khách đoàn du lịch 🚌', 'Liên hệ Fanpage FB 📞']
+      };
+    }
+    return {
+      bubbles: [v10PlusBookingSummary(isEn)],
+      chips: isEn ? ['Contact Fanpage', '1-day plan', 'Directions'] : ['Liên hệ Fanpage FB 📞', 'Lịch trình 1 ngày', 'Đường đi Bắc Lệ']
+    };
+  }
+
+  var v10OriginalProcessWithPlus = processUserInput;
+  processUserInput = function(userInput) {
+    var norm = clean(userInput);
+    var isEn = currentLang === 'en';
+    var captured = v10PlusCaptureContext(userInput, norm);
+
+    // Lệnh hủy/đổi ý sẽ xóa riêng ngữ cảnh đặt dịch vụ mới, sau đó giữ nguyên cách xử lý của v10.
+    if (v10PlusHasAny(norm, ['doi y','huy','khong di nua','cancel','never mind','start over'])) {
+      v10PlusMemory.bookingActive = false;
+      v10PlusMemory.bookingType = '';
+      v10PlusMemory.service = '';
+      v10PlusMemory.groupLabel = '';
+      v10PlusMemory.headcount = '';
+      v10PlusMemory.dateText = '';
+      v10PlusMemory.originText = '';
+      v10PlusMemory.vehicleText = '';
+      v10PlusMemory.needs = [];
+      try { sessionStorage.removeItem(V10_PLUS_CONTEXT_KEY); } catch (v10StorageClearError) {}
+      return v10OriginalProcessWithPlus(userInput);
+    }
+
+    // Thu thập yêu cầu đặt tour/workshop nhưng không giả vờ đã gửi đơn hoặc giữ chỗ.
+    var asksBooking = v10PlusHasAny(norm, [
+      'dat tour','dat workshop','dang ky workshop','dang ky tour','muon dat','muon dang ky',
+      'to chuc chuyen di','to chuc cho lop','dat cho doan','booking request','book a tour',
+      'book workshop','register for workshop','school trip booking'
+    ]);
+    if (asksBooking) {
+      v10PlusMemory.bookingActive = true;
+      if (v10PlusHasAny(norm, ['gift box','food box','qua tang','mua qua'])) v10PlusMemory.service = 'Gift Box / Food Box QR';
+      else if (v10PlusHasAny(norm, ['tour'])) v10PlusMemory.service = 'Tour trải nghiệm';
+      else v10PlusMemory.service = 'Workshop di sản';
+      if (v10PlusMemory.groupLabel === 'Đoàn học sinh / Trường học') ctx.topic = 'school';
+      else if (v10PlusMemory.service === 'Workshop di sản') ctx.topic = 'workshop';
+      else if (v10PlusMemory.service === 'Tour trải nghiệm') ctx.topic = 'tour';
+      else ctx.topic = 'gift';
+      if (!v10PlusMemory.groupLabel && ctx.groupType) {
+        v10PlusMemory.groupLabel = ctx.groupType === 'doan_hoc_sinh' ? 'Đoàn học sinh / Trường học' : ctx.groupType === 'doan_du_lich' ? 'Khách đoàn du lịch' : 'Cá nhân / Gia đình';
+      }
+      v10PlusMemory.bookingType = 'experience';
+      v10PlusSaveContext();
+      return v10PlusBookingReply(isEn);
+    }
+
+    // Nếu khách đang điền thông tin đặt chỗ ở các lượt tiếp theo, cập nhật và hỏi phần còn thiếu.
+    if (v10PlusMemory.bookingActive && /^\d{1,4}$/.test(norm) && !v10PlusMemory.headcount) {
+      v10PlusMemory.headcount = norm;
+      ctx.headcount = norm;
+      v10PlusSaveContext();
+      return v10PlusBookingReply(isEn);
+    }
+    if (v10PlusMemory.bookingActive && captured && (
+      v10PlusHasAny(norm, ['nguoi','khach','hoc sinh','em','ngay','tuan','thang','cuoi tuan','tomorrow','weekend','people','guests','students',
+        'doan truong','nha truong','ca nhan','gia dinh','doan du lich','doanh nghiep','school group','family','tour group','corporate']) || /^\d/.test(norm)
+    )) {
+      return v10PlusBookingReply(isEn);
+    }
+
+    // Nhận câu hỏi chỉ đường có kèm địa danh (v10 đôi khi bỏ qua vì có cờ named).
+    var routeQuestion = v10PlusHasAny(norm, [
+      'chi duong','duong di','di bang','den bac le','toi bac le','den temple','lam sao den','toi den','den nhu nao','how do i get','tu','den bang gi','xuat phat','tu dau di',
+      'bao xa','may km','how to get','directions','route from','distance from','from ' 
+    ]);
+    var vehicleMentionedNow = v10PlusHasAny(norm, ['xe may','xe khach','xe bus','o to','xe hoi','motorbike','motorcycle','coach','by car','by motorbike']);
+    if (ctx.origin && (routeQuestion || (ctx.topic === 'route' && vehicleMentionedNow))) {
+      ctx.topic = 'route';
+      userSession.step = 'IDLE';
+      var routeLines = route();
+      return { bubbles: routeLines, chips: isEn ? ['By motorbike', 'By coach', 'Parking', 'Contact Fanpage'] : ['Đi xe máy', 'Đi xe khách', 'Bãi đỗ xe', 'Liên hệ Fanpage FB 📞'] };
+    }
+
+    // Bổ sung các câu hỏi phổ biến mà kho cũ chưa có hoặc chưa có câu trả lời an toàn.
+    var faqHits = v10PlusFindFaq(norm);
+    if (faqHits.length) {
+      var chosen = [faqHits[0]];
+      var hasConjunction = v10PlusHasAny(norm, ['va','voi','con','them nua','ngoai ra','and','also']) || /[,;?].+[,;]/.test(userInput);
+      if (hasConjunction && faqHits.length > 1 && faqHits[1].item.id !== faqHits[0].item.id && faqHits[1].score >= 36) chosen.push(faqHits[1]);
+      if (chosen.length === 1) return v10PlusFaqReply(chosen[0].item);
+      var combinedBubbles = [isEn ? 'I’ll answer both points separately:' : 'Mình trả lời lần lượt từng ý nhé:'];
+      var combinedChips = [];
+      chosen.forEach(function(hit) {
+        var part = v10PlusFaqReply(hit.item);
+        combinedBubbles = combinedBubbles.concat(part.bubbles);
+        combinedChips = combinedChips.concat(part.chips || []);
+      });
+      return { bubbles: combinedBubbles, chips: combinedChips.filter(function(v, i, a) { return a.indexOf(v) === i; }).slice(0, 4) };
+    }
+
+    // Nếu khách hỏi tiếp một ý ngắn trong chủ đề vừa trao đổi, dùng ngữ cảnh gần nhất.
+    if (ctx.topic && v10PlusHasAny(norm, ['noi ro hon','chi tiet hon','con nua khong','the con','con cai gi','giai thich them','tell me more','more details'])) {
+      if (ctx.topic === 'school') return schoolReply(isEn, ctx.headcount || null, asksPrice(norm));
+      if (ctx.topic === 'route' && ctx.origin) return { bubbles: route(), chips: isEn ? ['By motorbike', 'By coach', 'Contact Fanpage'] : ['Đi xe máy', 'Đi xe khách', 'Liên hệ Fanpage FB 📞'] };
+    }
+
+    // Không khớp lớp bổ sung: trả toàn quyền xử lý về chatbot v10 nguyên bản.
+    return v10OriginalProcessWithPlus(userInput);
+  };
 
   function handleSend(text) {
     if (!text || isTyping) return;
     addMsg('user', text);
     var response = processUserInput(text);
+    lastExclude = [chipKey(text), response.topic];
     sendMultipleBubbles(response.bubbles, response.chips);
   }
 
@@ -1143,8 +2741,8 @@ var albumData = {
     
     var welcomeBubbles = currentLang === 'en' 
       ? [
-          "Hello! Welcome to Bac Le Sacred Echo 🌿.",
-          "I am the admin of Bac Le Sacred Echo, here to help you explore our living heritage project today!"
+          "Hello! I am the admin of Bac Le Sacred Echo (Tan Thanh Commune, Lang Son) 🌿.",
+          "Are you interested in directions, heritage workshops, QR Gift Boxes, or our Facebook Page?"
         ]
       : [
           "Dạ chào bạn! Mình là admin dự án BẮC LỆ - SACRED ECHO (xã Tân Thành, Lạng Sơn) 🌿.",
@@ -1155,8 +2753,19 @@ var albumData = {
     sendMultipleBubbles(welcomeBubbles, initialChips);
   }
 
+  function openChatWindow() {
+    hideGreetingBubble();
+    chat.hidden = false;
+    greet();
+    if(!isTyping) ci.focus();
+  }
+
   window.refreshBotLanguage = function() {
+    if (fabGreet && fabGreet.classList.contains('show')) {
+      fabGreet.textContent = i18nData[currentLang].fab_greet;
+    }
     if (greeted && !isTyping) {
+      lastExclude = [];
       renderChips(i18nData[currentLang].default_chips);
     }
   };
@@ -1170,16 +2779,21 @@ var albumData = {
   });
 
   fab.addEventListener('click', function(){
-    chat.hidden = !chat.hidden;
-    if (!chat.hidden) {
-      greet();
-      if(!isTyping) ci.focus();
-    }
+    if (chat.hidden) openChatWindow();
+    else chat.hidden = true;
   });
+
+  if (fabGreet) {
+    fabGreet.addEventListener('click', function(){
+      openChatWindow();
+    });
+  }
 
   cx.addEventListener('click', function(){
     chat.hidden = true;
   });
+
+  scheduleGreetingBubble();
 })();
 </script>
 </body>
